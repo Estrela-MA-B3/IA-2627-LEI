@@ -54,7 +54,7 @@ python3 src/correr_simulacao.py --corridas 100        # estatísticas
 | `--animar` | Desenha o mapa e atualiza-o em cada pulso: drones, intrusos, portas abertas/fechadas, bateria, ações e últimos eventos. |
 | `--pausa S` | Segundos entre pulsos na animação (por omissão `0.5`). |
 | `--corridas N` | Corre `N` simulações seguidas e mostra a **média e o desvio-padrão** de cada métrica. |
-| `--seed S` | Semente aleatória (por omissão `1`). A mesma semente dá sempre a mesma simulação. |
+| `--seed S` | Semente aleatória (por omissão `1`). A mesma semente dá sempre a mesma simulação (verificado nos testes). |
 | `--mapa FICHEIRO` | Usa outro mapa, por exemplo `--mapa mapas/mapa_teste.json`. |
 | `--sem-cor` | Desliga as cores (útil para guardar a saída num ficheiro). |
 
@@ -71,11 +71,12 @@ python3 src/correr_simulacao.py --corridas 100 --seed 1 --sem-cor > resultados.t
 |---|---|
 | Etiqueta `D1` com **fundo azul** | drone (por cima do nó onde está, ou a meio do corredor por onde vai) |
 | Etiqueta `I1` com **fundo vermelho** | intruso (por cima do nó onde está, ou a meio do corredor por onde vai) |
-| `[Sv1]` amarelo | sala com bens por roubar (fica branca depois de roubada) |
+| `[Goodies1]` amarelo | sala com bens por roubar (fica branca depois de roubada) |
 | `[R1]` ciano / cinzento | estação de recarga disponível / indisponível |
-| `[Ses1]` magenta | entrada e saída do edifício |
-| `P1` verde / vermelho | porta aberta / fechada (o mesmo para as barreiras `B`) |
-| `C1`, `N1` | corredores |
+| `◉ Neverland`, `◉ Matrix`, `◉ 4th Dimension` | entradas do edifício, que também servem de saída |
+| `Porta1` verde / vermelho | porta aberta / fechada (o mesmo para as barreiras `B1`, `B2`) |
+| `C1`…`C8` | corredor principal (e `C8`, o corredor sul) |
+| `N1`…`N3` | corredor norte |
 
 Ao lado do mapa aparecem o estado de cada **drone** (posição, barra de bateria e
 ação), de cada **intruso** (perfil, valor roubado e estado) e os **últimos eventos**:
@@ -87,8 +88,13 @@ ação), de cada **intruso** (perfil, valor roubado e estado) e os **últimos ev
 python3 src/teste_algoritmos.py
 ```
 
-Verifica o grafo e as regras da formulação e compara todos os algoritmos de procura
-nos mesmos cenários: tempo do caminho, nós expandidos e se encontraram o ótimo.
+Verifica o grafo e as regras da formulação, compara todos os algoritmos de procura
+nos mesmos cenários (pulsos do caminho, nós expandidos, se encontraram o ótimo) e
+verifica propriedades do simulador: reprodutibilidade, rota de fuga sempre garantida,
+bateria nunca negativa e gestão da recarga em missões longas.
+
+Algoritmos: DFS, BFS, Custo Uniforme, Aprofundamento Iterativo, Bidirecional, Gulosa e A\*.
+Heurísticas: nula (referência), linha reta e portas abertas (problema relaxado).
 
 ### Gerar de novo o mapa do edifício
 
@@ -106,6 +112,9 @@ drone e os perfis de intruso estão no topo de `src/agentes.py`.
 | Duração máxima | 180 pulsos (1 pulso = 1 segundo) |
 | Portas / barreiras | mudam com 10% / 2% de probabilidade por pulso, garantindo sempre um caminho até uma saída |
 | Estações de recarga | 1% de probabilidade por pulso de ficarem indisponíveis, durante 30 pulsos |
-| Bateria | 1% por pulso a mover-se, 1% a cada 3 pulsos parado; recarrega com 15% ou menos |
+| Tempo de uma aresta | ⌈distância / velocidade⌉ pulsos (igual na procura e na simulação) |
+| Bateria | 1% por pulso a mover-se, 1% a cada 3 pulsos parado; vai recarregar com 15% ou quando só lhe chega para a estação (com uma margem de um passo); pousa enquanto espera |
+| Portas com agentes | uma porta não fecha com alguém lá dentro; quem vai a caminho pode encontrá-la fechada e tem de voltar |
+| Captura | ocupa o drone durante 1 pulso |
 | Comunicação | drones a 15 m ou menos partilham portas fechadas e intrusos avistados |
 | Validade da informação | uma porta vista fechada volta a contar como aberta passados 20 pulsos |
