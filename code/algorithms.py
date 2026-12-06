@@ -5,11 +5,11 @@ def depth_first_search(grafo, inicio, destino, fechados=frozenset(),bateria=None
     """Depth first search, versão iterativa com uma stack
 
     grafo   -> representado por um dicionário
-    incio   -> nó aonde o drone está quando planeia
+    inicio  -> nó aonde o drone está quando planeia
     destino -> nó que o drone pretende alcançar / teste objetivo
     fechados -> nós (neste caso portas e barreiras) que o drone sabe estarem fechados
-    bateria -> bateria atual do drone, ignora a bateria
-    consumo -> consumo que o drone gasta a percorre os nós distancia / velocidade
+    bateria -> bateria atual do drone; None = ignorar a bateria
+    consumo -> função distância -> bateria gasta (obrigatória se bateria não for None)
 
     Devolve (caminho, nós_expandidos). caminho é None se não houver solução.
     """
@@ -49,8 +49,5 @@ def depth_first_search(grafo, inicio, destino, fechados=frozenset(),bateria=None
                 continue
             pilha.append((vizinho, nova_bat, caminho + [vizinho]))
 
-        return None, expandidos
-
-        
-
-
+    # Fora do while: só chegamos aqui se a pilha esvaziou sem encontrar o destino
+    return None, expandidos

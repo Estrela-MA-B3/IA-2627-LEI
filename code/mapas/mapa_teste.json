@@ -1,0 +1,31 @@
+{
+  "nome": "mapa_teste",
+  "nos": [
+    {"id": "Ses1", "tipo": "entrada_saida"},
+    {"id": "Ses2", "tipo": "entrada_saida"},
+    {"id": "C1",   "tipo": "corredor"},
+    {"id": "C2",   "tipo": "corredor"},
+    {"id": "C3",   "tipo": "corredor"},
+    {"id": "P1",   "tipo": "porta"},
+    {"id": "P2",   "tipo": "porta"},
+    {"id": "B1",   "tipo": "barreira"},
+    {"id": "Sv1",  "tipo": "sala_bens", "valor": 500},
+    {"id": "Sv2",  "tipo": "sala_bens", "valor": 1200},
+    {"id": "S1",   "tipo": "sala"},
+    {"id": "R1",   "tipo": "estacao_recarga"}
+  ],
+  "arestas": [
+    {"origem": "Ses1", "destino": "C1",   "distancia": 5},
+    {"origem": "C1",   "destino": "P1",   "distancia": 4},
+    {"origem": "P1",   "destino": "Sv1",  "distancia": 3},
+    {"origem": "C1",   "destino": "C2",   "distancia": 8},
+    {"origem": "C2",   "destino": "P2",   "distancia": 3},
+    {"origem": "P2",   "destino": "Sv2",  "distancia": 3},
+    {"origem": "C2",   "destino": "B1",   "distancia": 6},
+    {"origem": "B1",   "destino": "C3",   "distancia": 6},
+    {"origem": "C3",   "destino": "Ses2", "distancia": 5},
+    {"origem": "C3",   "destino": "R1",   "distancia": 4},
+    {"origem": "Sv1",  "destino": "S1",   "distancia": 7},
+    {"origem": "S1",   "destino": "C3",   "distancia": 7}
+  ]
+}
