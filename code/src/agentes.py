@@ -1,0 +1,134 @@
+"""Agentes da simulação: drones e intrusos.
+
+Os agentes guardam o seu próprio estado (posição, bateria, o que sabem do mundo)
+e a parte do movimento que está a decorrer. As DECISÕES (para onde ir) são tomadas
+no simulador e na estratégia de coordenação.
+
+Os valores dos tipos e perfis são parâmetros: podem ser mudados aqui ou variados nas
+experiências. As velocidades seguem uma ideia simples: o caçador é o mais rápido mas o
+mais caro; o vigilante é lento e barato (passa o tempo parado); o misto fica no meio.
+"""
+
+from dataclasses import dataclass, field
+
+
+# ======================================================================
+# Tipos de drone e perfis de intruso
+# ======================================================================
+@dataclass(frozen=True)
+class TipoDrone:
+    nome: str
+    velocidade: float          # metros por pulso (= m/s, porque 1 pulso = 1 s)
+    custo_por_pulso: float     # custo operacional por cada pulso em que está ativo
+    vigia: bool                # pode vigiar (ficar num posto e comunicar o que vê)
+    captura: bool              # pode capturar intrusos
+
+
+TIPOS_DRONE = {
+    "vigilante": TipoDrone("vigilante", velocidade=1.5, custo_por_pulso=1.0, vigia=True, captura=False),
+    "cacador":   TipoDrone("caçador",   velocidade=3.0, custo_por_pulso=3.0, vigia=False, captura=True),
+    "misto":     TipoDrone("misto",     velocidade=2.0, custo_por_pulso=2.0, vigia=True, captura=True),
+}
+
+
+@dataclass(frozen=True)
+class PerfilIntruso:
+    nome: str
+    q_min: float | None          # ganancioso: valor (€) que quer roubar antes de fugir; cauteloso: None (basta Q > 0)
+    foge_ao_ver_drone: bool      # cauteloso: ao ver um drone, desiste e foge
+
+
+# Q_min é um valor absoluto: o intruso não conhece o edifício, por isso não pode
+# saber quanto vale tudo o que lá está.
+PERFIS_INTRUSO = {
+    "ganancioso": PerfilIntruso("ganancioso", q_min=1500.0, foge_ao_ver_drone=False),
+    "cauteloso":  PerfilIntruso("cauteloso",  q_min=None, foge_ao_ver_drone=True),
+}
+
+VELOCIDADES_INTRUSO = {"lento": 1.5, "normal": 2.0, "rapido": 2.5}
+
+
+# ======================================================================
+# Estado comum: posição e movimento ao longo das arestas
+# ======================================================================
+@dataclass
+class Agente:
+    id: str
+    no: str                                   # nó onde está (ou de onde partiu, se em trânsito)
+    velocidade: float
+    transito: tuple | None = None             # (nó destino, pulsos que faltam) enquanto atravessa uma aresta
+    plano: list = field(default_factory=list) # próximos nós do caminho planeado
+    destino: str | None = None                # nó para onde o plano leva
+    fechados: dict = field(default_factory=dict)  # F̂: porta/barreira -> pulso em que foi vista fechada
+    distancia: float = 0.0                    # metros percorridos
+    acao: str = ""                            # o que está a fazer neste pulso (para a visualização)
+
+    def em_transito(self):
+        return self.transito is not None
+
+    def fechados_conhecidos(self, pulso, validade):
+        """F̂ com validade: só conta portas vistas fechadas há menos de `validade` pulsos."""
+        return {p for p, visto in self.fechados.items() if pulso - visto < validade}
+
+
+@dataclass
+class Drone(Agente):
+    tipo: TipoDrone = None
+    bateria: int = 100
+    vivo: bool = True
+    posto: str | None = None                  # sala atribuída no início (Sv_menor)
+    a_recarregar: bool = False
+    intrusos_vistos: dict = field(default_factory=dict)  # id intruso -> (nó, pulso em que foi visto)
+    intrusos_capturados: set = field(default_factory=set)  # capturas que este drone conhece (vistas ou comunicadas)
+    ocupado: int = 0                          # pulsos que ainda faltam a uma ação em curso (ex.: capturar)
+    pulsos_parado: int = 0                    # para o consumo ao vigiar (1% a cada 3 pulsos, Config)
+    pulsos_ativo: int = 0
+    replaneamentos: int = 0
+    nos_expandidos: int = 0
+
+
+@dataclass
+class Intruso(Agente):
+    perfil: PerfilIntruso = None
+    estado: str = "ativo"                     # ativo | capturado | fugiu
+    q: float = 0.0                            # valor roubado (Q)
+    conhecidos: set = field(default_factory=set)   # M̂: nós que já conhece
+    visitados: set = field(default_factory=set)
+    a_fugir: bool = False
+    pulso_entrada: int = 0
+    pulso_saida: int | None = None
+
+    def ativo(self):
+        return self.estado == "ativo"
+
+    def objetivo_cumprido(self):
+        """Estado final do intruso, segundo o perfil (formulação)."""
+        if self.perfil.q_min is None:
+            return self.q > 0
+        return self.q >= self.perfil.q_min
+
+
+class MapaConhecido:
+    """Vista do grafo limitada ao que um intruso conhece (M̂).
+
+    Tem a mesma interface que os algoritmos de procura usam (vizinhos, acessivel,
+    tempo, nos), por isso o intruso pode planear com os mesmos algoritmos,
+    mas só sobre a parte do mapa que já descobriu.
+    """
+
+    def __init__(self, grafo, conhecidos):
+        self.grafo = grafo
+        self.conhecidos = conhecidos
+
+    @property
+    def nos(self):
+        return {n: self.grafo.nos[n] for n in sorted(self.conhecidos)}
+
+    def vizinhos(self, no):
+        return [(v, d) for v, d in self.grafo.vizinhos(no) if v in self.conhecidos]
+
+    def acessivel(self, no, fechados_conhecidos=frozenset()):
+        return self.grafo.acessivel(no, fechados_conhecidos)
+
+    def tempo(self, a, b, velocidade):
+        return self.grafo.tempo(a, b, velocidade)

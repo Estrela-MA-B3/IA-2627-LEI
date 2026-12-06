@@ -1,0 +1,337 @@
+"""Testes do grafo e comparação dos algoritmos de procura.
+
+Correr a partir da pasta code/:   python3 src/teste_algoritmos.py
+(ou a partir de code/src/:        python3 teste_algoritmos.py)
+
+Mapa de teste (distâncias em metros):
+
+    Ses1 --5-- C1 --4-- P1 --3-- Sv1 (500€)
+               |                  |
+               |                  7
+               |                  |
+               8                  S1
+               |                  |
+               |                  7
+               |                  |
+               C2 --6-- B1 --6-- C3 --5-- Ses2
+               |                  |
+               3                  4
+               |                  |
+               P2                 R1
+               |
+               3
+               |
+               Sv2 (1200€)
+
+Mapa de armadilhas (para mostrar quando os algoritmos não ótimos falham):
+
+    Ses1 — Sv1 : 20 m   (ligação direta: 1 passo, mas a mais lenta)
+    Ses1 — C1  : 10 m,  C1 — Sv1 : 1 m
+    Ses1 — C2  :  3 m,  C2 — Sv1 : 3 m
+
+    Ótimo: Ses1 → C2 → Sv1 (6 m = 2 + 2 = 4 pulsos). O BFS, o Aprofundamento Iterativo e o
+    Bidirecional preferem o caminho com menos passos (o direto, 20 m). A Gulosa vê
+    que Sv1 está a 0 m do destino e vai direta, sem olhar para o custo da aresta.
+
+Para juntar um algoritmo ou uma heurística nova, basta acrescentá-los a ALGORITMOS (secção 2).
+"""
+import math
+import os
+
+from grafo import Grafo, No, SALA, SALA_BENS, ENTRADA_SAIDA
+from algorithms import (consumo_bateria,
+                        depth_first_search, breadth_first_search, uniform_cost_search,
+                        iterative_deepening_search, bidirectional_search,
+                        greedy_search, a_star_search,
+                        heuristica_nula, heuristica_linha_reta, heuristica_portas_abertas)
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PASTA_MAPAS = os.path.join(AQUI, "..", "mapas")   # code/src/ -> code/mapas/
+MAPA = os.path.join(PASTA_MAPAS, "mapa_teste.json")
+MAPA_ARMADILHAS = os.path.join(PASTA_MAPAS, "mapa_armadilhas.json")
+MAPA_EDIFICIO = os.path.join(PASTA_MAPAS, "mapa_edificio.json")
+VELOCIDADE = 2  # metros por pulso
+
+
+def titulo(texto):
+    print(f"\n{'=' * 78}\n{texto}\n{'=' * 78}")
+
+
+def _mapa_pequeno(com_saida, conexo=True):
+    """Mapa de 3 nós construído à mão, para testar a validação."""
+    g = Grafo("pequeno")
+    g.adicionar_no(No("A", ENTRADA_SAIDA if com_saida else "corredor"))
+    g.adicionar_no(No("B", "corredor"))
+    g.adicionar_no(No("C", "corredor"))
+    g.adicionar_aresta("A", "B", 1)
+    if conexo:
+        g.adicionar_aresta("B", "C", 1)
+    return g
+
+
+# ======================================================================
+# 1. TESTES DO GRAFO
+# ======================================================================
+def testar_grafo():
+    titulo("1. GRAFO E REGRAS DA FORMULAÇÃO")
+    g = Grafo.carregar(MAPA)
+    print(g)
+
+    verificacoes = [
+        ("carrega 12 nós", len(g.nos) == 12),
+        ("entradas/saídas ordenadas", g.nos_do_tipo(ENTRADA_SAIDA) == ["Ses1", "Ses2"]),
+        ("salas com bens ordenadas", g.nos_do_tipo(SALA_BENS) == ["Sv1", "Sv2"]),
+        ("conjunto A = portas e barreiras", sorted(g.portas_e_barreiras()) == ["B1", "P1", "P2"]),
+        ("não dirigido (ida)", ("C1", 5) in g.vizinhos("Ses1")),
+        ("não dirigido (volta)", ("Ses1", 5) in g.vizinhos("C1")),
+        ("tempo = distância / velocidade", g.tempo("C1", "C2", velocidade=4) == 2),
+        ("tempo em pulsos inteiros (5 m a 2 m/pulso = 3)", g.tempo("Ses1", "C1", velocidade=2) == 3),
+        ("F̂: porta desconhecida é acessível", g.acessivel("P1")),
+        ("F̂: porta conhecida fechada", not g.acessivel("P1", fechados_conhecidos={"P1"})),
+        ("F̂: corredor nunca fecha", g.acessivel("C1", fechados_conhecidos={"C1"})),
+    ]
+
+    g.definir_aberto("P1", False)
+    verificacoes += [
+        ("F real: P1 fechada", not g.acessivel_real("P1")),
+        ("F̂: o agente ainda não sabe", g.acessivel("P1")),
+    ]
+    g.definir_aberto("P1", True)
+
+    valor = g.recolher_bens("Sv1")
+    verificacoes += [
+        ("recolher bens devolve o valor", valor == 500),
+        ("sala sem bens passa a SALA", g.nos["Sv1"].tipo == SALA and g.nos_do_tipo(SALA_BENS) == ["Sv2"]),
+    ]
+
+    erros_esperados = [
+        ("deteta nó repetido", lambda: g.adicionar_no(No("C1", "corredor"))),
+        ("deteta tipo inválido", lambda: g.adicionar_no(No("X1", "cozinha"))),
+        ("deteta nó inexistente", lambda: g.adicionar_aresta("C1", "NAO_EXISTE", 3)),
+        ("deteta distância negativa", lambda: g.adicionar_aresta("C1", "C3", -2)),
+        ("deteta lacete (nó ligado a si próprio)", lambda: g.adicionar_aresta("C1", "C1", 3)),
+        ("deteta aresta repetida", lambda: g.adicionar_aresta("C1", "C2", 9)),
+        ("deteta mapa sem entrada/saída", lambda: _mapa_pequeno(com_saida=False).validar()),
+        ("deteta mapa não conexo", lambda: _mapa_pequeno(com_saida=True, conexo=False).validar()),
+    ]
+    for nome, acao in erros_esperados:
+        try:
+            acao()
+            verificacoes.append((nome, False))
+        except ValueError:
+            verificacoes.append((nome, True))
+
+    # Regras de bateria da formulação
+    g = Grafo.carregar(MAPA)
+    verificacoes += [
+        ("consumo: 1% por pulso (5 pulsos -> 5%)", consumo_bateria(5) == 5),
+        ("consumo com outra taxa: 6 pulsos a 1%/5 -> 2%", consumo_bateria(6, pulsos_por_porcento=5) == 2),
+        ("drone lento gasta mais na mesma aresta (10% vs 3%)",
+         uniform_cost_search(g, "Ses1", "C1", 0.5, bateria=10)[0] is None
+         and uniform_cost_search(g, "Ses1", "C1", 2, bateria=10)[0] is not None),
+        ("B > consumo: não pode chegar com 0% (morre)",
+         uniform_cost_search(g, "Ses1", "C1", 2, bateria=3)[0] is None),
+    ]
+
+    for nome, ok in verificacoes:
+        print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
+    falhas = [n for n, ok in verificacoes if not ok]
+    assert not falhas, f"Testes do grafo falharam: {falhas}"
+
+
+# ======================================================================
+# 2. ALGORITMOS A COMPARAR
+#    Todos devolvem (caminho, custo, nós_expandidos). Para juntar um novo,
+#    basta acrescentá-lo a ALGORITMOS.
+# ======================================================================
+def nao_informado(algoritmo):
+    """Adapta um algoritmo não informado à interface comum do teste."""
+    def correr(g, inicio, destino, fechados, bateria):
+        return algoritmo(g, inicio, destino, VELOCIDADE, fechados=fechados, bateria=bateria)
+    return correr
+
+
+def informado(algoritmo, fabrica_heuristica):
+    """Adapta um algoritmo informado: cria a heurística para o destino de cada cenário.
+
+    Os nós expandidos incluem o trabalho de PRÉ-CÁLCULO da heurística (o Dijkstra da
+    heurística das portas abertas), para a comparação com o Custo Uniforme ser justa.
+    """
+    def correr(g, inicio, destino, fechados, bateria):
+        h = fabrica_heuristica(g, destino)
+        caminho, custo, expandidos = algoritmo(g, inicio, destino, VELOCIDADE, h,
+                                               fechados=fechados, bateria=bateria)
+        return caminho, custo, expandidos + getattr(h, "precalculo_expandidos", 0)
+    return correr
+
+
+def h_nula(g, destino):
+    return heuristica_nula
+
+
+def h_linha_reta(g, destino):
+    return heuristica_linha_reta(g, destino, VELOCIDADE)
+
+
+def h_portas_abertas(g, destino):
+    return heuristica_portas_abertas(g, destino, VELOCIDADE)
+
+
+# nome -> (tipo, função, garante o caminho mais rápido?)
+ALGORITMOS = {
+    "DFS":                   ("não informada", nao_informado(depth_first_search), False),
+    "BFS":                   ("não informada", nao_informado(breadth_first_search), False),
+    "Custo Uniforme":        ("não informada", nao_informado(uniform_cost_search), True),
+    "Aprofund. Iterativo":   ("não informada", nao_informado(iterative_deepening_search), False),
+    "Bidirecional":          ("não informada", nao_informado(bidirectional_search), False),
+    "Gulosa (portas ab.)":   ("informada", informado(greedy_search, h_portas_abertas), False),
+    "A* (h=0)":              ("informada", informado(a_star_search, h_nula), True),
+    "A* (linha reta)":       ("informada", informado(a_star_search, h_linha_reta), True),
+    "A* (portas abertas)":   ("informada", informado(a_star_search, h_portas_abertas), True),
+}
+
+
+# ======================================================================
+# 3. CENÁRIOS
+#    custo_otimo = tempo do melhor caminho (calculado à mão); None = sem solução
+# ======================================================================
+CENARIOS = [
+    # Tempos em pulsos inteiros: cada aresta custa ⌈distância / velocidade⌉ (velocidade 2 m/pulso).
+    dict(nome="Tudo aberto",               inicio="Ses1", destino="Sv2",
+         fechados=set(),          bateria=None, custo_otimo=11),
+    dict(nome="Porta P1 fechada",          inicio="Ses1", destino="Sv1",
+         fechados={"P1"},         bateria=None, custo_otimo=21),
+    dict(nome="P1 e B1 fechadas",          inicio="Ses1", destino="Sv1",
+         fechados={"P1", "B1"},   bateria=None, custo_otimo=None),
+    # O desvio demora 21 pulsos e gasta 21% (1% por pulso): com 21% chegaria com 0% e morria.
+    dict(nome="P1 fechada, bateria 21%",   inicio="Ses1", destino="Sv1",
+         fechados={"P1"},         bateria=21,   custo_otimo=None),
+    dict(nome="P1 fechada, bateria 22%",   inicio="Ses1", destino="Sv1",
+         fechados={"P1"},         bateria=22,   custo_otimo=21),
+    dict(nome="Destino é porta fechada",   inicio="Ses1", destino="P1",
+         fechados={"P1"},         bateria=None, custo_otimo=None),
+    dict(nome="Entrada a entrada",         inicio="Ses1", destino="Ses2",
+         fechados=set(),          bateria=None, custo_otimo=16),
+    dict(nome="Armadilhas (outro mapa)",   inicio="Ses1", destino="Sv1", mapa=MAPA_ARMADILHAS,
+         fechados=set(),          bateria=None, custo_otimo=4),
+    # Mapa do edifício (30 nós, com coordenadas): aqui a heurística em linha reta funciona
+    dict(nome="Edifício: de ponta a ponta", inicio="Ses1", destino="Sv4", mapa=MAPA_EDIFICIO,
+         fechados=set(),          bateria=None, custo_otimo=41),
+    dict(nome="Edifício: barreira B1 fechada", inicio="Ses1", destino="Sv4", mapa=MAPA_EDIFICIO,
+         fechados={"B1"},         bateria=None, custo_otimo=42),
+    dict(nome="Edifício: P1 e B1 fechadas", inicio="Ses3", destino="Sv1", mapa=MAPA_EDIFICIO,
+         fechados={"P1", "B1"},   bateria=None, custo_otimo=33),
+]
+
+
+def formatar(valor):
+    return "—" if valor is None else f"{valor:g}"
+
+
+def comparar_algoritmos():
+    titulo("2. COMPARAÇÃO DOS ALGORITMOS  (velocidade = %g m/pulso)" % VELOCIDADE)
+    resumo = {nome: {"expandidos": 0, "otimos": 0, "com_solucao": 0, "nao_suporta": 0}
+              for nome in ALGORITMOS}
+    falhas = []
+
+    for c in CENARIOS:
+        fechados_txt = ", ".join(sorted(c["fechados"])) or "nenhum"
+        bateria_txt = "ignorada" if c["bateria"] is None else f"{c['bateria']}%"
+        mapa = c.get("mapa", MAPA)
+        print(f"\n▶ {c['nome']}: {c['inicio']} → {c['destino']}  "
+              f"(fechados: {fechados_txt}; bateria: {bateria_txt}; ótimo: {formatar(c['custo_otimo'])})")
+        print(f"  {'Algoritmo':<22}{'Pulsos':>7}{'Expand.':>9}{'Ótimo?':>8}   Caminho")
+        print(f"  {'-' * 22}{'-' * 7}{'-' * 9}{'-' * 8}   {'-' * 30}")
+
+        for nome, (_, funcao, garante_otimo) in ALGORITMOS.items():
+            g = Grafo.carregar(mapa)   # grafo novo em cada corrida (nada partilhado)
+            try:
+                caminho, custo, expandidos = funcao(g, c["inicio"], c["destino"], c["fechados"], c["bateria"])
+            except (NotImplementedError, ValueError) as e:
+                motivo = "não suporta bateria" if isinstance(e, NotImplementedError) else "mapa sem coordenadas"
+                print(f"  {nome:<22}{'—':>7}{'—':>9}{'n/a':>8}   {motivo}")
+                resumo[nome]["nao_suporta"] += 1
+                continue
+
+            otimo = (custo is None and c["custo_otimo"] is None) or \
+                    (custo is not None and c["custo_otimo"] is not None
+                     and math.isclose(custo, c["custo_otimo"]))
+            resumo[nome]["expandidos"] += expandidos
+            if c["custo_otimo"] is not None:      # só conta cenários onde há caminho
+                resumo[nome]["com_solucao"] += 1
+                resumo[nome]["otimos"] += otimo
+
+            caminho_txt = " → ".join(caminho) if caminho else "sem caminho"
+            if c["custo_otimo"] is None:       # sem solução: o que interessa é dizer "não há caminho"
+                marca = "certo" if otimo else "ERRADO"
+            else:
+                marca = "sim" if otimo else "NÃO"
+            print(f"  {nome:<22}{formatar(custo):>7}{expandidos:>9}{marca:>8}   {caminho_txt}")
+
+            # Verificações: quem garante o ótimo tem de o encontrar;
+            # todos têm de concordar sobre haver ou não solução.
+            if garante_otimo and not otimo:
+                falhas.append(f"{nome} não encontrou o ótimo em '{c['nome']}'")
+            if (caminho is None) != (c["custo_otimo"] is None):
+                falhas.append(f"{nome} errou a existência de solução em '{c['nome']}'")
+
+    titulo("3. RESUMO")
+    print("  Ótimos = cenários COM solução em que encontrou o caminho mais rápido.")
+    print("  Expandidos dos A* incluem o pré-cálculo da heurística (o Dijkstra das portas abertas).")
+    print(f"  {'Algoritmo':<22}{'Tipo':<16}{'Expandidos (total)':>20}{'Ótimos':>10}   Garante o ótimo?")
+    print(f"  {'-' * 22}{'-' * 16}{'-' * 20}{'-' * 10}   {'-' * 16}")
+    for nome, (tipo, _, garante) in ALGORITMOS.items():
+        r = resumo[nome]
+        nota = f" ({r['nao_suporta']} n/a)" if r["nao_suporta"] else ""
+        print(f"  {nome:<22}{tipo:<16}{r['expandidos']:>20}{r['otimos']:>6}/{r['com_solucao']}"
+              f"   {'sim' if garante else 'não'}{nota}")
+
+    assert not falhas, "\n".join(falhas)
+
+
+# ======================================================================
+# 4. SIMULADOR: propriedades que têm de se verificar sempre
+# ======================================================================
+def testar_simulador():
+    from simulador import Simulacao, Config
+    titulo("4. SIMULADOR")
+    verificacoes = []
+
+    def correr(seed, **kw):
+        sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(**kw), seed=seed)
+        violacoes = 0
+        while not sim.terminou():
+            sim.passo()
+            violacoes += not sim._existe_rota_de_fuga()
+        return sim, sim.resultado(), violacoes
+
+    # Reprodutibilidade: a mesma semente dá exatamente a mesma simulação
+    a, ra, _ = correr(5)
+    b, rb, _ = correr(5)
+    verificacoes.append(("a mesma semente dá a mesma simulação", ra == rb and a.eventos == b.eventos))
+
+    # Garantia de rota de fuga, bateria nunca negativa e mortes raras em missões longas
+    violacoes_total, mortes, bateria_negativa = 0, 0, False
+    longa = dict(max_pulsos=400, intrusos=[(t, "ganancioso", "normal") for t in range(0, 400, 50)])
+    for seed in range(15):
+        sim, r, violacoes = correr(seed, **longa)
+        violacoes_total += violacoes
+        mortes += r.drones_mortos
+        bateria_negativa |= any(d.bateria < 0 for d in sim.drones)
+    verificacoes += [
+        ("há sempre caminho até uma saída (15 missões de 400 pulsos)", violacoes_total == 0),
+        ("a bateria nunca fica negativa", not bateria_negativa),
+        ("os drones gerem a recarga (no máximo 1 morte em 15 missões longas)", mortes <= 1),
+    ]
+
+    for nome, ok in verificacoes:
+        print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
+    falhas = [n for n, ok in verificacoes if not ok]
+    assert not falhas, f"Testes do simulador falharam: {falhas}"
+
+
+if __name__ == "__main__":
+    testar_grafo()
+    comparar_algoritmos()
+    testar_simulador()
+    print("\nTodos os testes passaram.")

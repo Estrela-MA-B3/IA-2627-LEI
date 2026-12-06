@@ -1,0 +1,16 @@
+{
+  "nome": "mapa_armadilhas",
+  "nos": [
+    {"id": "Ses1", "tipo": "entrada_saida"},
+    {"id": "C1",   "tipo": "corredor"},
+    {"id": "C2",   "tipo": "corredor"},
+    {"id": "Sv1",  "tipo": "sala_bens", "valor": 800}
+  ],
+  "arestas": [
+    {"origem": "Ses1", "destino": "Sv1", "distancia": 20},
+    {"origem": "Ses1", "destino": "C1",  "distancia": 10},
+    {"origem": "C1",   "destino": "Sv1", "distancia": 1},
+    {"origem": "Ses1", "destino": "C2",  "distancia": 3},
+    {"origem": "C2",   "destino": "Sv1", "distancia": 3}
+  ]
+}

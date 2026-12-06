@@ -12,6 +12,7 @@ Segue a formulação do relatório:
 """
 
 import json
+import math
 import re
 from dataclasses import dataclass
 
@@ -36,6 +37,8 @@ class No:
     valor: float = 0.0          # valor dos bens (só para salas com bens)
     aberto: bool = True         # F real (só faz sentido para portas e barreiras)
     operacional: bool = True    # só faz sentido para estações de recarga
+    x: float | None = None      # coordenadas em metros (opcionais): usadas pela
+    y: float | None = None      # heurística em linha reta e pela visualização
 
     def abre_e_fecha(self):
         """True se o nó pertence ao conjunto A (porta ou barreira)."""
@@ -65,8 +68,17 @@ class Grafo:
         for n in (origem, destino):
             if n not in self.nos:
                 raise ValueError(f"Aresta {origem}-{destino} usa um nó que não existe: {n}")
+        if origem == destino:
+            raise ValueError(f"Aresta de um nó para si próprio (lacete): {origem}")
+        if destino in self.adj[origem]:
+            raise ValueError(f"Aresta repetida: {origem}-{destino}")
         if distancia <= 0:
             raise ValueError(f"Distância inválida na aresta {origem}-{destino}: {distancia}")
+        reta = self.distancia_em_linha_reta(origem, destino)
+        if reta is not None and distancia < reta - 1e-9:
+            # Um corredor nunca pode ser mais curto do que a linha reta entre os seus extremos
+            raise ValueError(f"Aresta {origem}-{destino} ({distancia} m) mais curta do que "
+                             f"a linha reta entre os nós ({reta:.2f} m)")
         # Não dirigido: guardamos nos dois sentidos
         self.adj[origem][destino] = distancia
         self.adj[destino][origem] = distancia
@@ -85,10 +97,35 @@ class Grafo:
                 valor=n.get("valor", 0.0),
                 aberto=n.get("aberto", True),
                 operacional=n.get("operacional", True),
+                x=n.get("x"),
+                y=n.get("y"),
             ))
         for a in dados["arestas"]:
             grafo.adicionar_aresta(a["origem"], a["destino"], a["distancia"])
+        grafo.validar()
         return grafo
+
+    def validar(self):
+        """Verifica que o mapa faz sentido para a simulação.
+
+        - Tem pelo menos uma entrada/saída (os intrusos precisam de entrar e fugir).
+        - É conexo com todas as portas abertas: qualquer nó chega a qualquer outro.
+          (O enunciado garante sempre uma rota de evacuação; com portas fechadas,
+          isso é responsabilidade do simulador, ao decidir que portas fecha.)
+        """
+        if not self.nos_do_tipo(ENTRADA_SAIDA):
+            raise ValueError(f"O mapa {self.nome!r} não tem nenhuma entrada/saída")
+        inicio = next(iter(self.nos))
+        vistos = {inicio}
+        pilha = [inicio]
+        while pilha:
+            for vizinho in self.adj[pilha.pop()]:
+                if vizinho not in vistos:
+                    vistos.add(vizinho)
+                    pilha.append(vizinho)
+        isolados = set(self.nos) - vistos
+        if isolados:
+            raise ValueError(f"O mapa {self.nome!r} não é conexo; nós inalcançáveis: {sorted(isolados)}")
 
     # ------------------------------------------------------------------
     # Consultas usadas pelos algoritmos de procura
@@ -100,9 +137,25 @@ class Grafo:
     def distancia(self, a, b):
         return self.adj[a][b]
 
+    def tem_coordenadas(self):
+        return all(n.x is not None and n.y is not None for n in self.nos.values())
+
+    def distancia_em_linha_reta(self, a, b):
+        """Distância euclidiana entre dois nós (None se algum não tiver coordenadas)."""
+        na, nb = self.nos[a], self.nos[b]
+        if None in (na.x, na.y, nb.x, nb.y):
+            return None
+        return math.hypot(na.x - nb.x, na.y - nb.y)
+
     def tempo(self, a, b, velocidade):
-        """tempo(N_i, N_f) = distância / velocidade (em pulsos, sem arredondar)."""
-        return self.adj[a][b] / velocidade
+        """tempo(N_i, N_f) = ⌈distância / velocidade⌉, em pulsos inteiros.
+
+        O tempo da simulação é discreto: atravessar uma aresta demora um número
+        inteiro de pulsos. A procura usa este mesmo valor como custo, por isso o
+        caminho "ótimo" da procura é também o mais rápido na simulação.
+        (O 1e-9 evita que erros de vírgula flutuante, como 3.0000000001, subam um pulso.)
+        """
+        return math.ceil(self.adj[a][b] / velocidade - 1e-9)
 
     def acessivel(self, no_id, fechados_conhecidos=frozenset()):
         """acessível(n) segundo o que o AGENTE sabe (F̂).
@@ -150,13 +203,6 @@ class Grafo:
         no.valor = 0.0
         no.tipo = SALA
         return valor
-
-    # ------------------------------------------------------------------
-    # Compatibilidade com o DFS atual (que recebe um dicionário)
-    # ------------------------------------------------------------------
-    def como_dicionario(self):
-        """{nó: [(vizinho, distância), ...]}, o formato que o DFS usa agora."""
-        return {n: self.vizinhos(n) for n in self.nos}
 
     def __repr__(self):
         n_arestas = sum(len(v) for v in self.adj.values()) // 2

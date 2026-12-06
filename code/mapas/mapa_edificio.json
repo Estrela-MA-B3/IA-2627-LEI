@@ -1,0 +1,371 @@
+{
+  "nome": "mapa_edificio",
+  "nos": [
+    {
+      "id": "Ses1",
+      "tipo": "entrada_saida",
+      "x": -8,
+      "y": 20
+    },
+    {
+      "id": "Ses2",
+      "tipo": "entrada_saida",
+      "x": 68,
+      "y": 20
+    },
+    {
+      "id": "Ses3",
+      "tipo": "entrada_saida",
+      "x": 30,
+      "y": -6
+    },
+    {
+      "id": "C1",
+      "tipo": "corredor",
+      "x": 0,
+      "y": 20
+    },
+    {
+      "id": "C2",
+      "tipo": "corredor",
+      "x": 10,
+      "y": 20
+    },
+    {
+      "id": "C3",
+      "tipo": "corredor",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "id": "C4",
+      "tipo": "corredor",
+      "x": 30,
+      "y": 20
+    },
+    {
+      "id": "B1",
+      "tipo": "barreira",
+      "x": 35,
+      "y": 20
+    },
+    {
+      "id": "C5",
+      "tipo": "corredor",
+      "x": 40,
+      "y": 20
+    },
+    {
+      "id": "C6",
+      "tipo": "corredor",
+      "x": 50,
+      "y": 20
+    },
+    {
+      "id": "C7",
+      "tipo": "corredor",
+      "x": 60,
+      "y": 20
+    },
+    {
+      "id": "C8",
+      "tipo": "corredor",
+      "x": 30,
+      "y": 2
+    },
+    {
+      "id": "N1",
+      "tipo": "corredor",
+      "x": 10,
+      "y": 40
+    },
+    {
+      "id": "N2",
+      "tipo": "corredor",
+      "x": 30,
+      "y": 40
+    },
+    {
+      "id": "N3",
+      "tipo": "corredor",
+      "x": 50,
+      "y": 40
+    },
+    {
+      "id": "P1",
+      "tipo": "porta",
+      "x": 10,
+      "y": 26
+    },
+    {
+      "id": "P6",
+      "tipo": "porta",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "id": "P2",
+      "tipo": "porta",
+      "x": 40,
+      "y": 26
+    },
+    {
+      "id": "P3",
+      "tipo": "porta",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "id": "P4",
+      "tipo": "porta",
+      "x": 40,
+      "y": 14
+    },
+    {
+      "id": "B2",
+      "tipo": "barreira",
+      "x": 60,
+      "y": 14
+    },
+    {
+      "id": "Sv1",
+      "tipo": "sala_bens",
+      "x": 10,
+      "y": 32,
+      "valor": 400
+    },
+    {
+      "id": "S1",
+      "tipo": "sala",
+      "x": 20,
+      "y": 32
+    },
+    {
+      "id": "S2",
+      "tipo": "sala",
+      "x": 30,
+      "y": 32
+    },
+    {
+      "id": "Sv2",
+      "tipo": "sala_bens",
+      "x": 40,
+      "y": 32,
+      "valor": 900
+    },
+    {
+      "id": "R1",
+      "tipo": "estacao_recarga",
+      "x": 50,
+      "y": 32
+    },
+    {
+      "id": "R2",
+      "tipo": "estacao_recarga",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "id": "Sv3",
+      "tipo": "sala_bens",
+      "x": 20,
+      "y": 8,
+      "valor": 600
+    },
+    {
+      "id": "S3",
+      "tipo": "sala",
+      "x": 40,
+      "y": 8
+    },
+    {
+      "id": "Sv4",
+      "tipo": "sala_bens",
+      "x": 60,
+      "y": 8,
+      "valor": 1500
+    }
+  ],
+  "arestas": [
+    {
+      "origem": "Ses1",
+      "destino": "C1",
+      "distancia": 8
+    },
+    {
+      "origem": "C1",
+      "destino": "C2",
+      "distancia": 10
+    },
+    {
+      "origem": "C2",
+      "destino": "C3",
+      "distancia": 10
+    },
+    {
+      "origem": "C3",
+      "destino": "C4",
+      "distancia": 10
+    },
+    {
+      "origem": "C4",
+      "destino": "B1",
+      "distancia": 5
+    },
+    {
+      "origem": "B1",
+      "destino": "C5",
+      "distancia": 5
+    },
+    {
+      "origem": "C5",
+      "destino": "C6",
+      "distancia": 10
+    },
+    {
+      "origem": "C6",
+      "destino": "C7",
+      "distancia": 10
+    },
+    {
+      "origem": "C7",
+      "destino": "Ses2",
+      "distancia": 8
+    },
+    {
+      "origem": "C2",
+      "destino": "P1",
+      "distancia": 6
+    },
+    {
+      "origem": "P1",
+      "destino": "Sv1",
+      "distancia": 6
+    },
+    {
+      "origem": "C3",
+      "destino": "S1",
+      "distancia": 12
+    },
+    {
+      "origem": "C4",
+      "destino": "P6",
+      "distancia": 6
+    },
+    {
+      "origem": "P6",
+      "destino": "S2",
+      "distancia": 6
+    },
+    {
+      "origem": "C5",
+      "destino": "P2",
+      "distancia": 6
+    },
+    {
+      "origem": "P2",
+      "destino": "Sv2",
+      "distancia": 6
+    },
+    {
+      "origem": "C6",
+      "destino": "R1",
+      "distancia": 12
+    },
+    {
+      "origem": "Sv1",
+      "destino": "N1",
+      "distancia": 8
+    },
+    {
+      "origem": "S1",
+      "destino": "N1",
+      "distancia": 13
+    },
+    {
+      "origem": "N1",
+      "destino": "N2",
+      "distancia": 20
+    },
+    {
+      "origem": "S2",
+      "destino": "N2",
+      "distancia": 8
+    },
+    {
+      "origem": "N2",
+      "destino": "N3",
+      "distancia": 20
+    },
+    {
+      "origem": "Sv2",
+      "destino": "N3",
+      "distancia": 13
+    },
+    {
+      "origem": "R1",
+      "destino": "N3",
+      "distancia": 8
+    },
+    {
+      "origem": "C1",
+      "destino": "R2",
+      "distancia": 12
+    },
+    {
+      "origem": "R2",
+      "destino": "Sv3",
+      "distancia": 20
+    },
+    {
+      "origem": "C3",
+      "destino": "P3",
+      "distancia": 6
+    },
+    {
+      "origem": "P3",
+      "destino": "Sv3",
+      "distancia": 6
+    },
+    {
+      "origem": "C5",
+      "destino": "P4",
+      "distancia": 6
+    },
+    {
+      "origem": "P4",
+      "destino": "S3",
+      "distancia": 6
+    },
+    {
+      "origem": "C7",
+      "destino": "B2",
+      "distancia": 6
+    },
+    {
+      "origem": "B2",
+      "destino": "Sv4",
+      "distancia": 6
+    },
+    {
+      "origem": "S3",
+      "destino": "Sv4",
+      "distancia": 20
+    },
+    {
+      "origem": "Sv3",
+      "destino": "C8",
+      "distancia": 12
+    },
+    {
+      "origem": "S3",
+      "destino": "C8",
+      "distancia": 12
+    },
+    {
+      "origem": "C8",
+      "destino": "Ses3",
+      "distancia": 8
+    }
+  ]
+}
