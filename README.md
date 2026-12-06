@@ -44,7 +44,7 @@ cd code
 
 ```bash
 python3 src/correr_simulacao.py --animar              # animação pulso a pulso
-python3 src/correr_simulacao.py --animar --pausa 0.3  # mais lenta (boa para a apresentação)
+python3 src/correr_simulacao.py --animar --pausa 1    # mais lenta (boa para a apresentação)
 python3 src/correr_simulacao.py                       # eventos + resultado final
 python3 src/correr_simulacao.py --corridas 100        # estatísticas
 ```
@@ -52,7 +52,7 @@ python3 src/correr_simulacao.py --corridas 100        # estatísticas
 | Opção | O que faz |
 |---|---|
 | `--animar` | Desenha o mapa e atualiza-o em cada pulso: drones, intrusos, portas abertas/fechadas, bateria, ações e últimos eventos. |
-| `--pausa S` | Segundos entre pulsos na animação (por omissão `0.15`). |
+| `--pausa S` | Segundos entre pulsos na animação (por omissão `0.5`). |
 | `--corridas N` | Corre `N` simulações seguidas e mostra a **média e o desvio-padrão** de cada métrica. |
 | `--seed S` | Semente aleatória (por omissão `1`). A mesma semente dá sempre a mesma simulação. |
 | `--mapa FICHEIRO` | Usa outro mapa, por exemplo `--mapa mapas/mapa_teste.json`. |
@@ -61,7 +61,7 @@ python3 src/correr_simulacao.py --corridas 100        # estatísticas
 As opções podem ser combinadas, por exemplo:
 
 ```bash
-python3 src/correr_simulacao.py --animar --pausa 0.3 --seed 7
+python3 src/correr_simulacao.py --animar --pausa 1 --seed 7
 python3 src/correr_simulacao.py --corridas 100 --seed 1 --sem-cor > resultados.txt
 ```
 
@@ -69,16 +69,15 @@ python3 src/correr_simulacao.py --corridas 100 --seed 1 --sem-cor > resultados.t
 
 | No mapa | Significado |
 |---|---|
-| Nó com **fundo azul** | um drone está nesse nó |
-| Nó com **fundo vermelho** | um intruso está nesse nó |
-| Nó com **fundo magenta** | drone e intruso no mesmo nó (captura) |
-| `◆` / `●` | drone / intruso a meio de um corredor |
+| Etiqueta `D1` com **fundo azul** | drone (por cima do nó onde está, ou a meio do corredor por onde vai) |
+| Etiqueta `I1` com **fundo vermelho** | intruso (por cima do nó onde está, ou a meio do corredor por onde vai) |
+| `[Sv1]` amarelo | sala com bens por roubar (fica branca depois de roubada) |
+| `[R1]` ciano / cinzento | estação de recarga disponível / indisponível |
+| `[Ses1]` magenta | entrada e saída do edifício |
 | `P1` verde / vermelho | porta aberta / fechada (o mesmo para as barreiras `B`) |
-| `Sv` amarelo | sala com bens por roubar |
-| `R` ciano / cinzento | estação de recarga disponível / indisponível |
-| `Ses` | entrada e saída do edifício |
+| `C1`, `N1` | corredores |
 
-Por baixo do mapa aparecem o estado de cada **drone** (posição, barra de bateria e
+Ao lado do mapa aparecem o estado de cada **drone** (posição, barra de bateria e
 ação), de cada **intruso** (perfil, valor roubado e estado) e os **últimos eventos**:
 `✓` captura, `✗` fuga, `€` roubo, `◉` avistamento, `⚡` recarga, `✝` drone sem bateria.
 
