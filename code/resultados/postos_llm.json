@@ -1,0 +1,20 @@
+{
+  "mapa_edificio|misto,misto,cacador,vigilante": {
+    "avaliacoes": 16,
+    "chamadas_ao_modelo": 0,
+    "f_teste": 0.5384,
+    "f_treino": 0.5025,
+    "invalidas": 0,
+    "modelo": "llama3.2:3b",
+    "postos": {
+      "D1": "P3",
+      "D2": "Sv1",
+      "D3": "Sv4",
+      "D4": "C8"
+    },
+    "propostas": 25,
+    "recurso_aleatorio": 8,
+    "repetidas": 18,
+    "segundos_no_modelo": 0.0
+  }
+}

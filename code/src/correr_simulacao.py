@@ -7,6 +7,7 @@ Exemplos (a partir da pasta code/):
     python3 src/correr_simulacao.py --seed 7             # outra semente aleatória
     python3 src/correr_simulacao.py --corridas 100       # 100 simulações: média e desvio-padrão
     python3 src/correr_simulacao.py --mapa mapas/mapa_teste.json
+    python3 src/correr_simulacao.py --estrategia referencia --corridas 100   # estratégia de referência
 """
 import argparse
 import os
@@ -15,7 +16,8 @@ import sys
 import time
 
 from grafo import Grafo
-from simulador import Simulacao, Config, EstrategiaPerseguicaoDireta
+from simulador import Simulacao, Config
+from estrategias import ESTRATEGIAS
 from visual import Visualizador
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -35,8 +37,8 @@ METRICAS = [
 ]
 
 
-def nova_simulacao(mapa, seed):
-    return Simulacao(Grafo.carregar(mapa), Config(), EstrategiaPerseguicaoDireta(), seed=seed)
+def nova_simulacao(mapa, seed, estrategia="intercecao"):
+    return Simulacao(Grafo.carregar(mapa), Config(), ESTRATEGIAS[estrategia](), seed=seed)
 
 
 def animar(sim, vis, pausa):
@@ -91,6 +93,8 @@ def main():
     p.add_argument("--corridas", type=int, default=1)
     p.add_argument("--animar", action="store_true", help="mostra o mapa a mudar, pulso a pulso")
     p.add_argument("--pausa", type=float, default=0.5, help="segundos entre pulsos na animação (por omissão 0.5)")
+    p.add_argument("--estrategia", default="intercecao", choices=sorted(ESTRATEGIAS),
+                   help="estratégia de coordenação (por omissão: intercecao, a original)")
     p.add_argument("--sem-cor", action="store_true")
     args = p.parse_args()
     if args.corridas < 1:
@@ -100,24 +104,25 @@ def main():
     cores = False if args.sem_cor else None
 
     if args.corridas == 1:
-        sim = nova_simulacao(args.mapa, args.seed)
+        sim = nova_simulacao(args.mapa, args.seed, args.estrategia)
         vis = Visualizador(sim, cores=cores)
         r = animar(sim, vis, args.pausa) if args.animar else registo(sim, vis)
         print()
         print(vis.resumo(r))
         return
 
-    vis = Visualizador(nova_simulacao(args.mapa, args.seed), cores=cores)
+    sim0 = nova_simulacao(args.mapa, args.seed, args.estrategia)
+    vis = Visualizador(sim0, cores=cores)
     resultados = []
     for s in range(args.seed, args.seed + args.corridas):
-        resultados.append(nova_simulacao(args.mapa, s).correr())
+        resultados.append(nova_simulacao(args.mapa, s, args.estrategia).correr())
         if sys.stdout.isatty():
             print(f"\r  a simular... {len(resultados)}/{args.corridas}", end="", flush=True)
     if sys.stdout.isatty():
         print("\r" + " " * 40 + "\r", end="")
     print(vis.c(f"  {args.corridas} simulações", "negrito")
           + vis.c(f"  (seeds {args.seed}–{args.seed + args.corridas - 1}, estratégia: "
-                  f"{EstrategiaPerseguicaoDireta.nome})", "cinza"))
+                  f"{sim0.estrategia.nome})", "cinza"))
     print(vis.c(f"  {'Métrica':<28}{'Média':>10}{'Desvio-padrão':>16}", "cinza"))
     for chave, nome, fmt in METRICAS:
         valores = [getattr(r, chave) for r in resultados]

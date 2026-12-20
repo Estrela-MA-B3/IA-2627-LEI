@@ -1,0 +1,1801 @@
+caso,algoritmo,origem,destino,fechados,velocidade,expandidos,tempo_ms,custo,otimo
+0,Custo Uniforme,N1,C3,3,3.0,7,0.0669,9.0,1
+0,A* (h nula),N1,C3,3,3.0,7,0.0315,9.0,1
+0,A* (linha reta),N1,C3,3,3.0,5,0.0228,9.0,1
+0,A* (portas abertas),N1,C3,3,3.0,3,0.0104,9.0,1
+0,A* (portas abertas) + pré-cálculo,N1,C3,3,3.0,33,0.0445,9.0,1
+0,Gulosa (portas abertas),N1,C3,3,3.0,3,0.0248,9,1
+1,Custo Uniforme,C2,N2,0,3.0,18,0.0486,14.0,1
+1,A* (h nula),C2,N2,0,3.0,18,0.0463,14.0,1
+1,A* (linha reta),C2,N2,0,3.0,7,0.0258,14.0,1
+1,A* (portas abertas),C2,N2,0,3.0,6,0.0182,14.0,1
+1,A* (portas abertas) + pré-cálculo,C2,N2,0,3.0,36,0.0423,14.0,1
+1,Gulosa (portas abertas),C2,N2,0,3.0,6,0.0206,15,0
+2,Custo Uniforme,C5,B2,0,2.0,16,0.0462,13.0,1
+2,A* (h nula),C5,B2,0,2.0,16,0.0468,13.0,1
+2,A* (linha reta),C5,B2,0,2.0,5,0.0218,13.0,1
+2,A* (portas abertas),C5,B2,0,2.0,4,0.013,13.0,1
+2,A* (portas abertas) + pré-cálculo,C5,B2,0,2.0,34,0.0358,13.0,1
+2,Gulosa (portas abertas),C5,B2,0,2.0,4,0.0133,13,1
+3,Custo Uniforme,P1,C1,1,3.0,5,0.0589,6.0,1
+3,A* (h nula),P1,C1,1,3.0,5,0.0704,6.0,1
+3,A* (linha reta),P1,C1,1,3.0,3,0.0169,6.0,1
+3,A* (portas abertas),P1,C1,1,3.0,3,0.0199,6.0,1
+3,A* (portas abertas) + pré-cálculo,P1,C1,1,3.0,33,0.0368,6.0,1
+3,Gulosa (portas abertas),P1,C1,1,3.0,3,0.0112,6,1
+4,Custo Uniforme,P1,B2,0,1.5,28,0.0696,44.0,1
+4,A* (h nula),P1,B2,0,1.5,28,0.0652,44.0,1
+4,A* (linha reta),P1,B2,0,1.5,13,0.0462,44.0,1
+4,A* (portas abertas),P1,B2,0,1.5,9,0.0283,44.0,1
+4,A* (portas abertas) + pré-cálculo,P1,B2,0,1.5,39,0.0523,44.0,1
+4,Gulosa (portas abertas),P1,B2,0,1.5,9,0.0301,44,1
+5,Custo Uniforme,S1,R1,0,3.0,27,0.0652,20.0,1
+5,A* (h nula),S1,R1,0,3.0,27,0.0612,20.0,1
+5,A* (linha reta),S1,R1,0,3.0,14,0.0502,20.0,1
+5,A* (portas abertas),S1,R1,0,3.0,7,0.0205,20.0,1
+5,A* (portas abertas) + pré-cálculo,S1,R1,0,3.0,37,0.0466,20.0,1
+5,Gulosa (portas abertas),S1,R1,0,3.0,7,0.0212,20,1
+6,Custo Uniforme,R1,N3,0,1.5,2,0.0091,6.0,1
+6,A* (h nula),R1,N3,0,1.5,2,0.0052,6.0,1
+6,A* (linha reta),R1,N3,0,1.5,2,0.0075,6.0,1
+6,A* (portas abertas),R1,N3,0,1.5,2,0.0045,6.0,1
+6,A* (portas abertas) + pré-cálculo,R1,N3,0,1.5,32,0.0246,6.0,1
+6,Gulosa (portas abertas),R1,N3,0,1.5,2,0.0072,6,1
+7,Custo Uniforme,B2,P5,1,2.0,16,0.041,22.0,1
+7,A* (h nula),B2,P5,1,2.0,16,0.0385,22.0,1
+7,A* (linha reta),B2,P5,1,2.0,9,0.0317,22.0,1
+7,A* (portas abertas),B2,P5,1,2.0,7,0.0199,22.0,1
+7,A* (portas abertas) + pré-cálculo,B2,P5,1,2.0,37,0.0431,22.0,1
+7,Gulosa (portas abertas),B2,P5,1,2.0,7,0.0219,22,1
+8,Custo Uniforme,C3,P5,0,3.0,9,0.0254,6.0,1
+8,A* (h nula),C3,P5,0,3.0,9,0.0229,6.0,1
+8,A* (linha reta),C3,P5,0,3.0,3,0.0135,6.0,1
+8,A* (portas abertas),C3,P5,0,3.0,3,0.0092,6.0,1
+8,A* (portas abertas) + pré-cálculo,C3,P5,0,3.0,33,0.0346,6.0,1
+8,Gulosa (portas abertas),C3,P5,0,3.0,3,0.0109,6,1
+9,Custo Uniforme,C8,P5,1,3.0,19,0.047,14.0,1
+9,A* (h nula),C8,P5,1,3.0,19,0.0467,14.0,1
+9,A* (linha reta),C8,P5,1,3.0,11,0.0351,14.0,1
+9,A* (portas abertas),C8,P5,1,3.0,9,0.0243,14.0,1
+9,A* (portas abertas) + pré-cálculo,C8,P5,1,3.0,39,0.0479,14.0,1
+9,Gulosa (portas abertas),C8,P5,1,3.0,6,0.0182,14,1
+10,Custo Uniforme,R1,S1,1,1.5,24,0.0595,38.0,1
+10,A* (h nula),R1,S1,1,1.5,24,0.1134,38.0,1
+10,A* (linha reta),R1,S1,1,1.5,14,0.0471,38.0,1
+10,A* (portas abertas),R1,S1,1,1.5,7,0.0215,38.0,1
+10,A* (portas abertas) + pré-cálculo,R1,S1,1,1.5,37,0.0637,38.0,1
+10,Gulosa (portas abertas),R1,S1,1,1.5,7,0.023,38,1
+11,Custo Uniforme,P5,S3,0,3.0,16,0.0439,10.0,1
+11,A* (h nula),P5,S3,0,3.0,16,0.0395,10.0,1
+11,A* (linha reta),P5,S3,0,3.0,6,0.0188,10.0,1
+11,A* (portas abertas),P5,S3,0,3.0,6,0.0166,10.0,1
+11,A* (portas abertas) + pré-cálculo,P5,S3,0,3.0,36,0.044,10.0,1
+11,Gulosa (portas abertas),P5,S3,0,3.0,6,0.0189,10,1
+12,Custo Uniforme,B2,R2,1,3.0,24,0.0573,24.0,1
+12,A* (h nula),B2,R2,1,3.0,24,0.0586,24.0,1
+12,A* (linha reta),B2,R2,1,3.0,9,0.0336,24.0,1
+12,A* (portas abertas),B2,R2,1,3.0,6,0.0159,24.0,1
+12,A* (portas abertas) + pré-cálculo,B2,R2,1,3.0,36,0.0428,24.0,1
+12,Gulosa (portas abertas),B2,R2,1,3.0,6,0.0174,24,1
+13,Custo Uniforme,P5,P1,2,2.0,13,0.0377,16.0,1
+13,A* (h nula),P5,P1,2,2.0,13,0.0336,16.0,1
+13,A* (linha reta),P5,P1,2,2.0,6,0.02,16.0,1
+13,A* (portas abertas),P5,P1,2,2.0,5,0.0652,16.0,1
+13,A* (portas abertas) + pré-cálculo,P5,P1,2,2.0,35,0.0417,16.0,1
+13,Gulosa (portas abertas),P5,P1,2,2.0,5,0.016,16,1
+14,Custo Uniforme,N2,C8,1,1.5,28,0.0706,47.0,1
+14,A* (h nula),N2,C8,1,1.5,28,0.0607,47.0,1
+14,A* (linha reta),N2,C8,1,1.5,19,0.0587,47.0,1
+14,A* (portas abertas),N2,C8,1,1.5,13,0.0338,47.0,1
+14,A* (portas abertas) + pré-cálculo,N2,C8,1,1.5,43,0.059,47.0,1
+14,Gulosa (portas abertas),N2,C8,1,1.5,8,0.0227,47,1
+15,Custo Uniforme,S3,Ses2,1,3.0,17,0.0433,14.0,1
+15,A* (h nula),S3,Ses2,1,3.0,17,0.0411,14.0,1
+15,A* (linha reta),S3,Ses2,1,3.0,8,0.026,14.0,1
+15,A* (portas abertas),S3,Ses2,1,3.0,8,0.0207,14.0,1
+15,A* (portas abertas) + pré-cálculo,S3,Ses2,1,3.0,38,0.0483,14.0,1
+15,Gulosa (portas abertas),S3,Ses2,1,3.0,5,0.013,14,1
+16,Custo Uniforme,C8,P4,3,2.0,27,0.0555,,1
+16,A* (h nula),C8,P4,3,2.0,27,0.0545,,1
+16,A* (linha reta),C8,P4,3,2.0,27,0.0696,,1
+16,A* (portas abertas),C8,P4,3,2.0,27,0.1424,,1
+16,A* (portas abertas) + pré-cálculo,C8,P4,3,2.0,57,0.0867,,1
+16,Gulosa (portas abertas),C8,P4,3,2.0,27,0.0624,,1
+17,Custo Uniforme,R2,C1,0,3.0,2,0.0049,4.0,1
+17,A* (h nula),R2,C1,0,3.0,2,0.0046,4.0,1
+17,A* (linha reta),R2,C1,0,3.0,2,0.0082,4.0,1
+17,A* (portas abertas),R2,C1,0,3.0,2,0.0036,4.0,1
+17,A* (portas abertas) + pré-cálculo,R2,C1,0,3.0,32,0.0282,4.0,1
+17,Gulosa (portas abertas),R2,C1,0,3.0,2,0.0073,4,1
+18,Custo Uniforme,P1,C4,2,2.0,9,0.0215,13.0,1
+18,A* (h nula),P1,C4,2,2.0,9,0.0218,13.0,1
+18,A* (linha reta),P1,C4,2,2.0,4,0.0152,13.0,1
+18,A* (portas abertas),P1,C4,2,2.0,4,0.0107,13.0,1
+18,A* (portas abertas) + pré-cálculo,P1,C4,2,2.0,34,0.033,13.0,1
+18,Gulosa (portas abertas),P1,C4,2,2.0,4,0.0121,13,1
+19,Custo Uniforme,B2,S2,0,3.0,20,0.0439,18.0,1
+19,A* (h nula),B2,S2,0,3.0,20,0.0432,18.0,1
+19,A* (linha reta),B2,S2,0,3.0,14,0.0431,18.0,1
+19,A* (portas abertas),B2,S2,0,3.0,8,0.0192,18.0,1
+19,A* (portas abertas) + pré-cálculo,B2,S2,0,3.0,38,0.0454,18.0,1
+19,Gulosa (portas abertas),B2,S2,0,3.0,8,0.02,18,1
+20,Custo Uniforme,R1,Ses3,2,2.0,27,0.0898,37.0,1
+20,A* (h nula),R1,Ses3,2,2.0,27,0.0573,37.0,1
+20,A* (linha reta),R1,Ses3,2,2.0,20,0.0597,37.0,1
+20,A* (portas abertas),R1,Ses3,2,2.0,13,0.0326,37.0,1
+20,A* (portas abertas) + pré-cálculo,R1,Ses3,2,2.0,43,0.0563,37.0,1
+20,Gulosa (portas abertas),R1,Ses3,2,2.0,11,0.0313,38,0
+21,Custo Uniforme,R2,P3,3,2.0,6,0.0134,13.0,1
+21,A* (h nula),R2,P3,3,2.0,6,0.0125,13.0,1
+21,A* (linha reta),R2,P3,3,2.0,3,0.0105,13.0,1
+21,A* (portas abertas),R2,P3,3,2.0,3,0.007,13.0,1
+21,A* (portas abertas) + pré-cálculo,R2,P3,3,2.0,33,0.0314,13.0,1
+21,Gulosa (portas abertas),R2,P3,3,2.0,3,0.0087,13,1
+22,Custo Uniforme,S3,S2,0,1.5,19,0.0447,24.0,1
+22,A* (h nula),S3,S2,0,1.5,19,0.0524,24.0,1
+22,A* (linha reta),S3,S2,0,1.5,9,0.029,24.0,1
+22,A* (portas abertas),S3,S2,0,1.5,7,0.0176,24.0,1
+22,A* (portas abertas) + pré-cálculo,S3,S2,0,1.5,37,0.0468,24.0,1
+22,Gulosa (portas abertas),S3,S2,0,1.5,7,0.023,24,1
+23,Custo Uniforme,Ses1,S3,2,3.0,20,0.041,22.0,1
+23,A* (h nula),Ses1,S3,2,3.0,20,0.0403,22.0,1
+23,A* (linha reta),Ses1,S3,2,3.0,11,0.0346,22.0,1
+23,A* (portas abertas),Ses1,S3,2,3.0,8,0.0667,22.0,1
+23,A* (portas abertas) + pré-cálculo,Ses1,S3,2,3.0,38,0.0469,22.0,1
+23,Gulosa (portas abertas),Ses1,S3,2,3.0,15,0.0382,38,0
+24,Custo Uniforme,Sv1,P2,2,3.0,28,0.0603,,1
+24,A* (h nula),Sv1,P2,2,3.0,28,0.0559,,1
+24,A* (linha reta),Sv1,P2,2,3.0,28,0.0723,,1
+24,A* (portas abertas),Sv1,P2,2,3.0,28,0.0615,,1
+24,A* (portas abertas) + pré-cálculo,Sv1,P2,2,3.0,58,0.0815,,1
+24,Gulosa (portas abertas),Sv1,P2,2,3.0,28,0.0599,,1
+25,Custo Uniforme,N2,B1,3,1.5,7,0.0174,18.0,1
+25,A* (h nula),N2,B1,3,1.5,7,0.0171,18.0,1
+25,A* (linha reta),N2,B1,3,1.5,5,0.0154,18.0,1
+25,A* (portas abertas),N2,B1,3,1.5,5,0.0114,18.0,1
+25,A* (portas abertas) + pré-cálculo,N2,B1,3,1.5,35,0.034,18.0,1
+25,Gulosa (portas abertas),N2,B1,3,1.5,5,0.0132,18,1
+26,Custo Uniforme,P3,B2,1,2.0,27,0.0596,27.0,1
+26,A* (h nula),P3,B2,1,2.0,27,0.0574,27.0,1
+26,A* (linha reta),P3,B2,1,2.0,12,0.0401,27.0,1
+26,A* (portas abertas),P3,B2,1,2.0,8,0.0262,27.0,1
+26,A* (portas abertas) + pré-cálculo,P3,B2,1,2.0,38,0.0478,27.0,1
+26,Gulosa (portas abertas),P3,B2,1,2.0,8,0.0247,27,1
+27,Custo Uniforme,C3,Ses1,1,2.0,16,0.038,14.0,1
+27,A* (h nula),C3,Ses1,1,2.0,16,0.036,14.0,1
+27,A* (linha reta),C3,Ses1,1,2.0,4,0.0164,14.0,1
+27,A* (portas abertas),C3,Ses1,1,2.0,4,0.0117,14.0,1
+27,A* (portas abertas) + pré-cálculo,C3,Ses1,1,2.0,34,0.0334,14.0,1
+27,Gulosa (portas abertas),C3,Ses1,1,2.0,4,0.0125,14,1
+28,Custo Uniforme,Sv4,Sv2,3,2.0,21,0.0465,38.0,1
+28,A* (h nula),Sv4,Sv2,3,2.0,21,0.0464,38.0,1
+28,A* (linha reta),Sv4,Sv2,3,2.0,11,0.0322,38.0,1
+28,A* (portas abertas),Sv4,Sv2,3,2.0,9,0.0211,38.0,1
+28,A* (portas abertas) + pré-cálculo,Sv4,Sv2,3,2.0,39,0.04,38.0,1
+28,Gulosa (portas abertas),Sv4,Sv2,3,2.0,8,0.0194,38,1
+29,Custo Uniforme,P5,C7,1,2.0,21,0.0478,19.0,1
+29,A* (h nula),P5,C7,1,2.0,21,0.0471,19.0,1
+29,A* (linha reta),P5,C7,1,2.0,6,0.022,19.0,1
+29,A* (portas abertas),P5,C7,1,2.0,6,0.0151,19.0,1
+29,A* (portas abertas) + pré-cálculo,P5,C7,1,2.0,36,0.0379,19.0,1
+29,Gulosa (portas abertas),P5,C7,1,2.0,6,0.0169,19,1
+30,Custo Uniforme,Sv2,P5,2,2.0,9,0.023,24.0,1
+30,A* (h nula),Sv2,P5,2,2.0,9,0.0211,24.0,1
+30,A* (linha reta),Sv2,P5,2,2.0,6,0.0648,24.0,1
+30,A* (portas abertas),Sv2,P5,2,2.0,5,0.0177,24.0,1
+30,A* (portas abertas) + pré-cálculo,Sv2,P5,2,2.0,35,0.0313,24.0,1
+30,Gulosa (portas abertas),Sv2,P5,2,2.0,5,0.0142,24,1
+31,Custo Uniforme,S2,Sv3,3,1.5,20,0.0438,45.0,1
+31,A* (h nula),S2,Sv3,3,1.5,20,0.0425,45.0,1
+31,A* (linha reta),S2,Sv3,3,1.5,10,0.0297,45.0,1
+31,A* (portas abertas),S2,Sv3,3,1.5,7,0.0159,45.0,1
+31,A* (portas abertas) + pré-cálculo,S2,Sv3,3,1.5,37,0.0415,45.0,1
+31,Gulosa (portas abertas),S2,Sv3,3,1.5,7,0.0182,45,1
+32,Custo Uniforme,C3,C6,1,2.0,24,0.0513,29.0,1
+32,A* (h nula),C3,C6,1,2.0,24,0.0499,29.0,1
+32,A* (linha reta),C3,C6,1,2.0,14,0.0465,29.0,1
+32,A* (portas abertas),C3,C6,1,2.0,13,0.0312,29.0,1
+32,A* (portas abertas) + pré-cálculo,C3,C6,1,2.0,43,0.0517,29.0,1
+32,Gulosa (portas abertas),C3,C6,1,2.0,10,0.0257,35,0
+33,Custo Uniforme,Sv1,R1,1,2.0,15,0.0349,28.0,1
+33,A* (h nula),Sv1,R1,1,2.0,15,0.0345,28.0,1
+33,A* (linha reta),Sv1,R1,1,2.0,7,0.0217,28.0,1
+33,A* (portas abertas),Sv1,R1,1,2.0,5,0.012,28.0,1
+33,A* (portas abertas) + pré-cálculo,Sv1,R1,1,2.0,35,0.0305,28.0,1
+33,Gulosa (portas abertas),Sv1,R1,1,2.0,5,0.0167,28,1
+34,Custo Uniforme,B1,C3,3,3.0,6,0.0137,6.0,1
+34,A* (h nula),B1,C3,3,3.0,6,0.0128,6.0,1
+34,A* (linha reta),B1,C3,3,3.0,3,0.0086,6.0,1
+34,A* (portas abertas),B1,C3,3,3.0,3,0.0064,6.0,1
+34,A* (portas abertas) + pré-cálculo,B1,C3,3,3.0,33,0.0304,6.0,1
+34,Gulosa (portas abertas),B1,C3,3,3.0,3,0.0071,6,1
+35,Custo Uniforme,N1,C3,0,2.0,7,0.0184,13.0,1
+35,A* (h nula),N1,C3,0,2.0,7,0.0294,13.0,1
+35,A* (linha reta),N1,C3,0,2.0,5,0.0141,13.0,1
+35,A* (portas abertas),N1,C3,0,2.0,3,0.0069,13.0,1
+35,A* (portas abertas) + pré-cálculo,N1,C3,0,2.0,33,0.0304,13.0,1
+35,Gulosa (portas abertas),N1,C3,0,2.0,3,0.008,13,1
+36,Custo Uniforme,Sv3,Sv2,3,1.5,27,0.0578,53.0,1
+36,A* (h nula),Sv3,Sv2,3,1.5,27,0.0542,53.0,1
+36,A* (linha reta),Sv3,Sv2,3,1.5,25,0.069,53.0,1
+36,A* (portas abertas),Sv3,Sv2,3,1.5,16,0.0387,53.0,1
+36,A* (portas abertas) + pré-cálculo,Sv3,Sv2,3,1.5,46,0.0604,53.0,1
+36,Gulosa (portas abertas),Sv3,Sv2,3,1.5,12,0.0305,53,1
+37,Custo Uniforme,P3,S1,3,1.5,6,0.0152,12.0,1
+37,A* (h nula),P3,S1,3,1.5,6,0.0142,12.0,1
+37,A* (linha reta),P3,S1,3,1.5,3,0.0114,12.0,1
+37,A* (portas abertas),P3,S1,3,1.5,3,0.0064,12.0,1
+37,A* (portas abertas) + pré-cálculo,P3,S1,3,1.5,33,0.0277,12.0,1
+37,Gulosa (portas abertas),P3,S1,3,1.5,3,0.0092,12,1
+38,Custo Uniforme,P2,C4,0,2.0,7,0.017,9.0,1
+38,A* (h nula),P2,C4,0,2.0,7,0.0146,9.0,1
+38,A* (linha reta),P2,C4,0,2.0,4,0.0125,9.0,1
+38,A* (portas abertas),P2,C4,0,2.0,4,0.013,9.0,1
+38,A* (portas abertas) + pré-cálculo,P2,C4,0,2.0,34,0.0353,9.0,1
+38,Gulosa (portas abertas),P2,C4,0,2.0,4,0.0121,9,1
+39,Custo Uniforme,R2,B2,0,1.5,26,0.0597,48.0,1
+39,A* (h nula),R2,B2,0,1.5,26,0.0537,48.0,1
+39,A* (linha reta),R2,B2,0,1.5,8,0.0259,48.0,1
+39,A* (portas abertas),R2,B2,0,1.5,6,0.0153,48.0,1
+39,A* (portas abertas) + pré-cálculo,R2,B2,0,1.5,36,0.0387,48.0,1
+39,Gulosa (portas abertas),R2,B2,0,1.5,6,0.0175,48,1
+40,Custo Uniforme,R1,C3,0,2.0,18,0.0407,22.0,1
+40,A* (h nula),R1,C3,0,2.0,18,0.0371,22.0,1
+40,A* (linha reta),R1,C3,0,2.0,6,0.0209,22.0,1
+40,A* (portas abertas),R1,C3,0,2.0,6,0.0167,22.0,1
+40,A* (portas abertas) + pré-cálculo,R1,C3,0,2.0,36,0.0402,22.0,1
+40,Gulosa (portas abertas),R1,C3,0,2.0,6,0.0175,22,1
+41,Custo Uniforme,R2,B1,0,1.5,16,0.0339,33.0,1
+41,A* (h nula),R2,B1,0,1.5,16,0.0336,33.0,1
+41,A* (linha reta),R2,B1,0,1.5,8,0.0256,33.0,1
+41,A* (portas abertas),R2,B1,0,1.5,8,0.0206,33.0,1
+41,A* (portas abertas) + pré-cálculo,R2,B1,0,1.5,38,0.0434,33.0,1
+41,Gulosa (portas abertas),R2,B1,0,1.5,6,0.0165,33,1
+42,Custo Uniforme,R2,N3,1,2.0,28,0.054,40.0,1
+42,A* (h nula),R2,N3,1,2.0,28,0.1115,40.0,1
+42,A* (linha reta),R2,N3,1,2.0,19,0.0502,40.0,1
+42,A* (portas abertas),R2,N3,1,2.0,12,0.0259,40.0,1
+42,A* (portas abertas) + pré-cálculo,R2,N3,1,2.0,42,0.0454,40.0,1
+42,Gulosa (portas abertas),R2,N3,1,2.0,10,0.0228,53,0
+43,Custo Uniforme,N2,R2,2,1.5,25,0.0503,43.0,1
+43,A* (h nula),N2,R2,2,1.5,25,0.0518,43.0,1
+43,A* (linha reta),N2,R2,2,1.5,13,0.0365,43.0,1
+43,A* (portas abertas),N2,R2,2,1.5,12,0.0316,43.0,1
+43,A* (portas abertas) + pré-cálculo,N2,R2,2,1.5,42,0.0509,43.0,1
+43,Gulosa (portas abertas),N2,R2,2,1.5,7,0.0185,43,1
+44,Custo Uniforme,Sv2,P3,3,1.5,21,0.0448,49.0,1
+44,A* (h nula),Sv2,P3,3,1.5,21,0.0426,49.0,1
+44,A* (linha reta),Sv2,P3,3,1.5,12,0.0335,49.0,1
+44,A* (portas abertas),Sv2,P3,3,1.5,11,0.0256,49.0,1
+44,A* (portas abertas) + pré-cálculo,Sv2,P3,3,1.5,41,0.0474,49.0,1
+44,Gulosa (portas abertas),Sv2,P3,3,1.5,8,0.0187,58,0
+45,Custo Uniforme,C3,C2,2,2.0,3,0.0086,5.0,1
+45,A* (h nula),C3,C2,2,2.0,3,0.008,5.0,1
+45,A* (linha reta),C3,C2,2,2.0,2,0.0084,5.0,1
+45,A* (portas abertas),C3,C2,2,2.0,2,0.0055,5.0,1
+45,A* (portas abertas) + pré-cálculo,C3,C2,2,2.0,32,0.027,5.0,1
+45,Gulosa (portas abertas),C3,C2,2,2.0,2,0.0057,5,1
+46,Custo Uniforme,Sv1,S3,1,1.5,22,0.1892,38.0,1
+46,A* (h nula),Sv1,S3,1,1.5,22,0.0487,38.0,1
+46,A* (linha reta),Sv1,S3,1,1.5,11,0.0353,38.0,1
+46,A* (portas abertas),Sv1,S3,1,1.5,9,0.0222,38.0,1
+46,A* (portas abertas) + pré-cálculo,Sv1,S3,1,1.5,39,0.0451,38.0,1
+46,Gulosa (portas abertas),Sv1,S3,1,1.5,9,0.0245,38,1
+47,Custo Uniforme,C5,P4,2,3.0,28,0.057,,1
+47,A* (h nula),C5,P4,2,3.0,28,0.0564,,1
+47,A* (linha reta),C5,P4,2,3.0,28,0.0693,,1
+47,A* (portas abertas),C5,P4,2,3.0,28,0.062,,1
+47,A* (portas abertas) + pré-cálculo,C5,P4,2,3.0,58,0.087,,1
+47,Gulosa (portas abertas),C5,P4,2,3.0,28,0.0632,,1
+48,Custo Uniforme,Sv4,B1,2,3.0,28,0.0596,,1
+48,A* (h nula),Sv4,B1,2,3.0,28,0.0978,,1
+48,A* (linha reta),Sv4,B1,2,3.0,28,0.074,,1
+48,A* (portas abertas),Sv4,B1,2,3.0,28,0.0628,,1
+48,A* (portas abertas) + pré-cálculo,Sv4,B1,2,3.0,58,0.0826,,1
+48,Gulosa (portas abertas),Sv4,B1,2,3.0,28,0.0644,,1
+49,Custo Uniforme,Sv2,C7,2,1.5,12,0.0276,22.0,1
+49,A* (h nula),Sv2,C7,2,1.5,12,0.026,22.0,1
+49,A* (linha reta),Sv2,C7,2,1.5,5,0.0179,22.0,1
+49,A* (portas abertas),Sv2,C7,2,1.5,5,0.0124,22.0,1
+49,A* (portas abertas) + pré-cálculo,Sv2,C7,2,1.5,35,0.0339,22.0,1
+49,Gulosa (portas abertas),Sv2,C7,2,1.5,5,0.0165,22,1
+50,Custo Uniforme,P5,Ses2,2,3.0,25,0.054,17.0,1
+50,A* (h nula),P5,Ses2,2,3.0,25,0.0519,17.0,1
+50,A* (linha reta),P5,Ses2,2,3.0,8,0.0214,17.0,1
+50,A* (portas abertas),P5,Ses2,2,3.0,7,0.0148,17.0,1
+50,A* (portas abertas) + pré-cálculo,P5,Ses2,2,3.0,37,0.0389,17.0,1
+50,Gulosa (portas abertas),P5,Ses2,2,3.0,7,0.0187,17,1
+51,Custo Uniforme,Ses3,Ses2,1,1.5,27,0.0586,42.0,1
+51,A* (h nula),Ses3,Ses2,1,1.5,27,0.108,42.0,1
+51,A* (linha reta),Ses3,Ses2,1,1.5,10,0.0344,42.0,1
+51,A* (portas abertas),Ses3,Ses2,1,1.5,10,0.0245,42.0,1
+51,A* (portas abertas) + pré-cálculo,Ses3,Ses2,1,1.5,40,0.0466,42.0,1
+51,Gulosa (portas abertas),Ses3,Ses2,1,1.5,7,0.017,42,1
+52,Custo Uniforme,Sv1,N3,1,3.0,19,0.0432,17.0,1
+52,A* (h nula),Sv1,N3,1,3.0,19,0.0398,17.0,1
+52,A* (linha reta),Sv1,N3,1,3.0,5,0.016,17.0,1
+52,A* (portas abertas),Sv1,N3,1,3.0,4,0.0105,17.0,1
+52,A* (portas abertas) + pré-cálculo,Sv1,N3,1,3.0,34,0.0324,17.0,1
+52,Gulosa (portas abertas),Sv1,N3,1,3.0,4,0.0116,17,1
+53,Custo Uniforme,P3,N2,0,1.5,22,0.0458,25.0,1
+53,A* (h nula),P3,N2,0,1.5,22,0.0453,25.0,1
+53,A* (linha reta),P3,N2,0,1.5,7,0.0197,25.0,1
+53,A* (portas abertas),P3,N2,0,1.5,6,0.0163,25.0,1
+53,A* (portas abertas) + pré-cálculo,P3,N2,0,1.5,36,0.0382,25.0,1
+53,Gulosa (portas abertas),P3,N2,0,1.5,6,0.0169,25,1
+54,Custo Uniforme,Ses3,C7,3,2.0,16,0.0392,26.0,1
+54,A* (h nula),Ses3,C7,3,2.0,16,0.0333,26.0,1
+54,A* (linha reta),Ses3,C7,3,2.0,8,0.0232,26.0,1
+54,A* (portas abertas),Ses3,C7,3,2.0,8,0.0171,26.0,1
+54,A* (portas abertas) + pré-cálculo,Ses3,C7,3,2.0,38,0.0392,26.0,1
+54,Gulosa (portas abertas),Ses3,C7,3,2.0,8,0.0205,26,1
+55,Custo Uniforme,P2,Ses3,2,1.5,14,0.0327,26.0,1
+55,A* (h nula),P2,Ses3,2,1.5,14,0.0811,26.0,1
+55,A* (linha reta),P2,Ses3,2,1.5,6,0.0215,26.0,1
+55,A* (portas abertas),P2,Ses3,2,1.5,6,0.0157,26.0,1
+55,A* (portas abertas) + pré-cálculo,P2,Ses3,2,1.5,36,0.0398,26.0,1
+55,Gulosa (portas abertas),P2,Ses3,2,1.5,6,0.0175,26,1
+56,Custo Uniforme,C2,C6,3,2.0,16,0.0398,21.0,1
+56,A* (h nula),C2,C6,3,2.0,16,0.0373,21.0,1
+56,A* (linha reta),C2,C6,3,2.0,6,0.0214,21.0,1
+56,A* (portas abertas),C2,C6,3,2.0,6,0.0155,21.0,1
+56,A* (portas abertas) + pré-cálculo,C2,C6,3,2.0,36,0.0372,21.0,1
+56,Gulosa (portas abertas),C2,C6,3,2.0,6,0.0175,21,1
+57,Custo Uniforme,R2,Sv3,0,2.0,3,0.0077,10.0,1
+57,A* (h nula),R2,Sv3,0,2.0,3,0.0068,10.0,1
+57,A* (linha reta),R2,Sv3,0,2.0,2,0.0062,10.0,1
+57,A* (portas abertas),R2,Sv3,0,2.0,2,0.004,10.0,1
+57,A* (portas abertas) + pré-cálculo,R2,Sv3,0,2.0,32,0.0277,10.0,1
+57,Gulosa (portas abertas),R2,Sv3,0,2.0,2,0.0055,10,1
+58,Custo Uniforme,Sv4,S1,2,1.5,22,0.0521,45.0,1
+58,A* (h nula),Sv4,S1,2,1.5,22,0.0496,45.0,1
+58,A* (linha reta),Sv4,S1,2,1.5,14,0.0439,45.0,1
+58,A* (portas abertas),Sv4,S1,2,1.5,10,0.0257,45.0,1
+58,A* (portas abertas) + pré-cálculo,Sv4,S1,2,1.5,40,0.0464,45.0,1
+58,Gulosa (portas abertas),Sv4,S1,2,1.5,7,0.0178,46,0
+59,Custo Uniforme,Sv1,S2,0,2.0,14,0.0307,18.0,1
+59,A* (h nula),Sv1,S2,0,2.0,14,0.0284,18.0,1
+59,A* (linha reta),Sv1,S2,0,2.0,7,0.0203,18.0,1
+59,A* (portas abertas),Sv1,S2,0,2.0,4,0.0099,18.0,1
+59,A* (portas abertas) + pré-cálculo,Sv1,S2,0,2.0,34,0.0988,18.0,1
+59,Gulosa (portas abertas),Sv1,S2,0,2.0,4,0.012,18,1
+60,Custo Uniforme,Ses3,S3,1,1.5,4,0.0096,14.0,1
+60,A* (h nula),Ses3,S3,1,1.5,4,0.0082,14.0,1
+60,A* (linha reta),Ses3,S3,1,1.5,3,0.0087,14.0,1
+60,A* (portas abertas),Ses3,S3,1,1.5,3,0.0054,14.0,1
+60,A* (portas abertas) + pré-cálculo,Ses3,S3,1,1.5,33,0.0286,14.0,1
+60,Gulosa (portas abertas),Ses3,S3,1,1.5,3,0.007,14,1
+61,Custo Uniforme,P1,Ses3,2,2.0,17,0.0361,24.0,1
+61,A* (h nula),P1,Ses3,2,2.0,17,0.0379,24.0,1
+61,A* (linha reta),P1,Ses3,2,2.0,7,0.0243,24.0,1
+61,A* (portas abertas),P1,Ses3,2,2.0,7,0.0175,24.0,1
+61,A* (portas abertas) + pré-cálculo,P1,Ses3,2,2.0,37,0.0401,24.0,1
+61,Gulosa (portas abertas),P1,Ses3,2,2.0,7,0.0179,24,1
+62,Custo Uniforme,P2,N3,0,3.0,9,0.0218,7.0,1
+62,A* (h nula),P2,N3,0,3.0,9,0.0198,7.0,1
+62,A* (linha reta),P2,N3,0,3.0,3,0.0085,7.0,1
+62,A* (portas abertas),P2,N3,0,3.0,3,0.0053,7.0,1
+62,A* (portas abertas) + pré-cálculo,P2,N3,0,3.0,33,0.0256,7.0,1
+62,Gulosa (portas abertas),P2,N3,0,3.0,3,0.0088,7,1
+63,Custo Uniforme,C4,C3,0,1.5,4,0.0094,7.0,1
+63,A* (h nula),C4,C3,0,1.5,4,0.0086,7.0,1
+63,A* (linha reta),C4,C3,0,1.5,2,0.0062,7.0,1
+63,A* (portas abertas),C4,C3,0,1.5,2,0.0046,7.0,1
+63,A* (portas abertas) + pré-cálculo,C4,C3,0,1.5,32,0.0273,7.0,1
+63,Gulosa (portas abertas),C4,C3,0,1.5,2,0.0061,7,1
+64,Custo Uniforme,R1,Sv3,3,3.0,19,0.0416,20.0,1
+64,A* (h nula),R1,Sv3,3,3.0,19,0.0398,20.0,1
+64,A* (linha reta),R1,Sv3,3,3.0,11,0.0303,20.0,1
+64,A* (portas abertas),R1,Sv3,3,3.0,8,0.0629,20.0,1
+64,A* (portas abertas) + pré-cálculo,R1,Sv3,3,3.0,38,0.0439,20.0,1
+64,Gulosa (portas abertas),R1,Sv3,3,3.0,8,0.0224,20,1
+65,Custo Uniforme,Sv1,R2,3,3.0,20,0.0465,23.0,1
+65,A* (h nula),Sv1,R2,3,3.0,20,0.0435,23.0,1
+65,A* (linha reta),Sv1,R2,3,3.0,8,0.0264,23.0,1
+65,A* (portas abertas),Sv1,R2,3,3.0,7,0.0175,23.0,1
+65,A* (portas abertas) + pré-cálculo,Sv1,R2,3,3.0,37,0.0392,23.0,1
+65,Gulosa (portas abertas),Sv1,R2,3,3.0,7,0.0171,24,0
+66,Custo Uniforme,P5,C3,0,1.5,6,0.0128,11.0,1
+66,A* (h nula),P5,C3,0,1.5,6,0.0122,11.0,1
+66,A* (linha reta),P5,C3,0,1.5,3,0.0089,11.0,1
+66,A* (portas abertas),P5,C3,0,1.5,3,0.0065,11.0,1
+66,A* (portas abertas) + pré-cálculo,P5,C3,0,1.5,33,0.0288,11.0,1
+66,Gulosa (portas abertas),P5,C3,0,1.5,3,0.0087,11,1
+67,Custo Uniforme,Ses3,Ses1,0,3.0,28,0.0649,21.0,1
+67,A* (h nula),Ses3,Ses1,0,3.0,28,0.0606,21.0,1
+67,A* (linha reta),Ses3,Ses1,0,3.0,9,0.0273,21.0,1
+67,A* (portas abertas),Ses3,Ses1,0,3.0,9,0.0229,21.0,1
+67,A* (portas abertas) + pré-cálculo,Ses3,Ses1,0,3.0,39,0.0467,21.0,1
+67,Gulosa (portas abertas),Ses3,Ses1,0,3.0,6,0.0171,21,1
+68,Custo Uniforme,Ses1,Sv4,1,1.5,28,0.0602,57.0,1
+68,A* (h nula),Ses1,Sv4,1,1.5,28,0.06,57.0,1
+68,A* (linha reta),Ses1,Sv4,1,1.5,18,0.0589,57.0,1
+68,A* (portas abertas),Ses1,Sv4,1,1.5,12,0.0325,57.0,1
+68,A* (portas abertas) + pré-cálculo,Ses1,Sv4,1,1.5,42,0.0532,57.0,1
+68,Gulosa (portas abertas),Ses1,Sv4,1,1.5,11,0.0321,57,1
+69,Custo Uniforme,Sv1,Sv2,1,2.0,21,0.0447,31.0,1
+69,A* (h nula),Sv1,Sv2,1,2.0,21,0.0579,31.0,1
+69,A* (linha reta),Sv1,Sv2,1,2.0,13,0.0402,31.0,1
+69,A* (portas abertas),Sv1,Sv2,1,2.0,9,0.0254,31.0,1
+69,A* (portas abertas) + pré-cálculo,Sv1,Sv2,1,2.0,39,0.046,31.0,1
+69,Gulosa (portas abertas),Sv1,Sv2,1,2.0,10,0.0273,43,0
+70,Custo Uniforme,C5,C8,1,3.0,12,0.0319,8.0,1
+70,A* (h nula),C5,C8,1,3.0,12,0.0298,8.0,1
+70,A* (linha reta),C5,C8,1,3.0,4,0.0143,8.0,1
+70,A* (portas abertas),C5,C8,1,3.0,4,0.0101,8.0,1
+70,A* (portas abertas) + pré-cálculo,C5,C8,1,3.0,34,0.0308,8.0,1
+70,Gulosa (portas abertas),C5,C8,1,3.0,4,0.0114,8,1
+71,Custo Uniforme,N1,C7,3,3.0,25,0.058,25.0,1
+71,A* (h nula),N1,C7,3,3.0,25,0.0545,25.0,1
+71,A* (linha reta),N1,C7,3,3.0,14,0.0416,25.0,1
+71,A* (portas abertas),N1,C7,3,3.0,13,0.077,25.0,1
+71,A* (portas abertas) + pré-cálculo,N1,C7,3,3.0,43,0.0578,25.0,1
+71,Gulosa (portas abertas),N1,C7,3,3.0,6,0.0187,25,1
+72,Custo Uniforme,N2,Sv3,3,2.0,24,0.0542,41.0,1
+72,A* (h nula),N2,Sv3,3,2.0,24,0.0488,41.0,1
+72,A* (linha reta),N2,Sv3,3,2.0,19,0.0507,41.0,1
+72,A* (portas abertas),N2,Sv3,3,2.0,19,0.0419,41.0,1
+72,A* (portas abertas) + pré-cálculo,N2,Sv3,3,2.0,49,0.0762,41.0,1
+72,Gulosa (portas abertas),N2,Sv3,3,2.0,12,0.0291,49,0
+73,Custo Uniforme,Sv1,Sv4,1,1.5,29,0.0578,52.0,1
+73,A* (h nula),Sv1,Sv4,1,1.5,29,0.0602,52.0,1
+73,A* (linha reta),Sv1,Sv4,1,1.5,18,0.0548,52.0,1
+73,A* (portas abertas),Sv1,Sv4,1,1.5,11,0.0281,52.0,1
+73,A* (portas abertas) + pré-cálculo,Sv1,Sv4,1,1.5,41,0.048,52.0,1
+73,Gulosa (portas abertas),Sv1,Sv4,1,1.5,11,0.0308,52,1
+74,Custo Uniforme,P4,B1,3,1.5,4,0.0122,8.0,1
+74,A* (h nula),P4,B1,3,1.5,4,0.01,8.0,1
+74,A* (linha reta),P4,B1,3,1.5,3,0.0101,8.0,1
+74,A* (portas abertas),P4,B1,3,1.5,3,0.0071,8.0,1
+74,A* (portas abertas) + pré-cálculo,P4,B1,3,1.5,33,0.029,8.0,1
+74,Gulosa (portas abertas),P4,B1,3,1.5,3,0.0118,8,1
+75,Custo Uniforme,Ses2,Ses3,1,1.5,21,0.0553,42.0,1
+75,A* (h nula),Ses2,Ses3,1,1.5,21,0.0469,42.0,1
+75,A* (linha reta),Ses2,Ses3,1,1.5,9,0.0265,42.0,1
+75,A* (portas abertas),Ses2,Ses3,1,1.5,8,0.0184,42.0,1
+75,A* (portas abertas) + pré-cálculo,Ses2,Ses3,1,1.5,38,0.0433,42.0,1
+75,Gulosa (portas abertas),Ses2,Ses3,1,1.5,8,0.0219,42,1
+76,Custo Uniforme,P3,R2,0,3.0,11,0.0281,9.0,1
+76,A* (h nula),P3,R2,0,3.0,11,0.0253,9.0,1
+76,A* (linha reta),P3,R2,0,3.0,3,0.0113,9.0,1
+76,A* (portas abertas),P3,R2,0,3.0,3,0.0066,9.0,1
+76,A* (portas abertas) + pré-cálculo,P3,R2,0,3.0,33,0.0309,9.0,1
+76,Gulosa (portas abertas),P3,R2,0,3.0,3,0.0083,9,1
+77,Custo Uniforme,B2,N1,3,1.5,19,0.0392,53.0,1
+77,A* (h nula),B2,N1,3,1.5,19,0.0378,53.0,1
+77,A* (linha reta),B2,N1,3,1.5,14,0.0362,53.0,1
+77,A* (portas abertas),B2,N1,3,1.5,8,0.0196,53.0,1
+77,A* (portas abertas) + pré-cálculo,B2,N1,3,1.5,38,0.0401,53.0,1
+77,Gulosa (portas abertas),B2,N1,3,1.5,8,0.021,53,1
+78,Custo Uniforme,C6,C5,2,3.0,2,0.0055,4.0,1
+78,A* (h nula),C6,C5,2,3.0,2,0.0042,4.0,1
+78,A* (linha reta),C6,C5,2,3.0,2,0.0064,4.0,1
+78,A* (portas abertas),C6,C5,2,3.0,2,0.0047,4.0,1
+78,A* (portas abertas) + pré-cálculo,C6,C5,2,3.0,32,0.0265,4.0,1
+78,Gulosa (portas abertas),C6,C5,2,3.0,2,0.006,4,1
+79,Custo Uniforme,P2,P5,0,1.5,10,0.0631,16.0,1
+79,A* (h nula),P2,P5,0,1.5,10,0.0315,16.0,1
+79,A* (linha reta),P2,P5,0,1.5,6,0.0195,16.0,1
+79,A* (portas abertas),P2,P5,0,1.5,5,0.013,16.0,1
+79,A* (portas abertas) + pré-cálculo,P2,P5,0,1.5,35,0.034,16.0,1
+79,Gulosa (portas abertas),P2,P5,0,1.5,5,0.0158,16,1
+80,Custo Uniforme,P2,N1,1,2.0,25,0.0606,27.0,1
+80,A* (h nula),P2,N1,1,2.0,25,0.0545,27.0,1
+80,A* (linha reta),P2,N1,1,2.0,10,0.0276,27.0,1
+80,A* (portas abertas),P2,N1,1,2.0,7,0.0188,27.0,1
+80,A* (portas abertas) + pré-cálculo,P2,N1,1,2.0,37,0.039,27.0,1
+80,Gulosa (portas abertas),P2,N1,1,2.0,7,0.0206,27,1
+81,Custo Uniforme,P2,P4,3,2.0,5,0.0121,6.0,1
+81,A* (h nula),P2,P4,3,2.0,5,0.0111,6.0,1
+81,A* (linha reta),P2,P4,3,2.0,3,0.0099,6.0,1
+81,A* (portas abertas),P2,P4,3,2.0,3,0.0074,6.0,1
+81,A* (portas abertas) + pré-cálculo,P2,P4,3,2.0,33,0.0332,6.0,1
+81,Gulosa (portas abertas),P2,P4,3,2.0,3,0.0089,6,1
+82,Custo Uniforme,Sv4,P5,1,2.0,29,0.0639,,1
+82,A* (h nula),Sv4,P5,1,2.0,29,0.0611,,1
+82,A* (linha reta),Sv4,P5,1,2.0,29,0.0767,,1
+82,A* (portas abertas),Sv4,P5,1,2.0,29,0.0665,,1
+82,A* (portas abertas) + pré-cálculo,Sv4,P5,1,2.0,59,0.1456,,1
+82,Gulosa (portas abertas),Sv4,P5,1,2.0,29,0.0783,,1
+83,Custo Uniforme,C3,P1,0,2.0,7,0.0196,8.0,1
+83,A* (h nula),C3,P1,0,2.0,7,0.018,8.0,1
+83,A* (linha reta),C3,P1,0,2.0,3,0.0123,8.0,1
+83,A* (portas abertas),C3,P1,0,2.0,3,0.0087,8.0,1
+83,A* (portas abertas) + pré-cálculo,C3,P1,0,2.0,33,0.0324,8.0,1
+83,Gulosa (portas abertas),C3,P1,0,2.0,3,0.0113,8,1
+84,Custo Uniforme,P2,N1,0,3.0,28,0.065,19.0,1
+84,A* (h nula),P2,N1,0,3.0,28,0.0625,19.0,1
+84,A* (linha reta),P2,N1,0,3.0,11,0.0337,19.0,1
+84,A* (portas abertas),P2,N1,0,3.0,7,0.0187,19.0,1
+84,A* (portas abertas) + pré-cálculo,P2,N1,0,3.0,37,0.0435,19.0,1
+84,Gulosa (portas abertas),P2,N1,0,3.0,7,0.0179,19,1
+85,Custo Uniforme,C6,P1,0,1.5,25,0.0554,33.0,1
+85,A* (h nula),C6,P1,0,1.5,25,0.0556,33.0,1
+85,A* (linha reta),C6,P1,0,1.5,10,0.0306,33.0,1
+85,A* (portas abertas),C6,P1,0,1.5,7,0.0197,33.0,1
+85,A* (portas abertas) + pré-cálculo,C6,P1,0,1.5,37,0.0446,33.0,1
+85,Gulosa (portas abertas),C6,P1,0,1.5,7,0.0207,33,1
+86,Custo Uniforme,S2,C8,0,1.5,24,0.1203,31.0,1
+86,A* (h nula),S2,C8,0,1.5,24,0.0574,31.0,1
+86,A* (linha reta),S2,C8,0,1.5,10,0.0349,31.0,1
+86,A* (portas abertas),S2,C8,0,1.5,7,0.0185,31.0,1
+86,A* (portas abertas) + pré-cálculo,S2,C8,0,1.5,37,0.0409,31.0,1
+86,Gulosa (portas abertas),S2,C8,0,1.5,7,0.0195,31,1
+87,Custo Uniforme,S3,S1,2,1.5,24,0.0542,31.0,1
+87,A* (h nula),S3,S1,2,1.5,24,0.0503,31.0,1
+87,A* (linha reta),S3,S1,2,1.5,12,0.0403,31.0,1
+87,A* (portas abertas),S3,S1,2,1.5,7,0.0197,31.0,1
+87,A* (portas abertas) + pré-cálculo,S3,S1,2,1.5,37,0.0407,31.0,1
+87,Gulosa (portas abertas),S3,S1,2,1.5,6,0.0174,32,0
+88,Custo Uniforme,P2,C6,0,2.0,6,0.0138,8.0,1
+88,A* (h nula),P2,C6,0,2.0,6,0.0123,8.0,1
+88,A* (linha reta),P2,C6,0,2.0,3,0.01,8.0,1
+88,A* (portas abertas),P2,C6,0,2.0,3,0.0075,8.0,1
+88,A* (portas abertas) + pré-cálculo,P2,C6,0,2.0,33,0.0303,8.0,1
+88,Gulosa (portas abertas),P2,C6,0,2.0,3,0.0088,8,1
+89,Custo Uniforme,Sv3,P3,1,1.5,2,0.0058,4.0,1
+89,A* (h nula),Sv3,P3,1,1.5,2,0.0043,4.0,1
+89,A* (linha reta),Sv3,P3,1,1.5,2,0.0071,4.0,1
+89,A* (portas abertas),Sv3,P3,1,1.5,2,0.0045,4.0,1
+89,A* (portas abertas) + pré-cálculo,Sv3,P3,1,1.5,32,0.0277,4.0,1
+89,Gulosa (portas abertas),Sv3,P3,1,1.5,2,0.0059,4,1
+90,Custo Uniforme,C4,S3,3,2.0,12,0.0296,12.0,1
+90,A* (h nula),C4,S3,3,2.0,12,0.028,12.0,1
+90,A* (linha reta),C4,S3,3,2.0,5,0.0155,12.0,1
+90,A* (portas abertas),C4,S3,3,2.0,5,0.0722,12.0,1
+90,A* (portas abertas) + pré-cálculo,C4,S3,3,2.0,35,0.0421,12.0,1
+90,Gulosa (portas abertas),C4,S3,3,2.0,5,0.0134,12,1
+91,Custo Uniforme,C5,N2,2,2.0,11,0.0228,23.0,1
+91,A* (h nula),C5,N2,2,2.0,11,0.0221,23.0,1
+91,A* (linha reta),C5,N2,2,2.0,7,0.0188,23.0,1
+91,A* (portas abertas),C5,N2,2,2.0,5,0.0114,23.0,1
+91,A* (portas abertas) + pré-cálculo,C5,N2,2,2.0,35,0.0349,23.0,1
+91,Gulosa (portas abertas),C5,N2,2,2.0,5,0.0128,23,1
+92,Custo Uniforme,B1,N1,3,2.0,23,0.0555,21.0,1
+92,A* (h nula),B1,N1,3,2.0,23,0.0498,21.0,1
+92,A* (linha reta),B1,N1,3,2.0,7,0.0196,21.0,1
+92,A* (portas abertas),B1,N1,3,2.0,5,0.0128,21.0,1
+92,A* (portas abertas) + pré-cálculo,B1,N1,3,2.0,35,0.0352,21.0,1
+92,Gulosa (portas abertas),B1,N1,3,2.0,5,0.0135,21,1
+93,Custo Uniforme,N1,P4,2,1.5,22,0.0509,49.0,1
+93,A* (h nula),N1,P4,2,1.5,22,0.0487,49.0,1
+93,A* (linha reta),N1,P4,2,1.5,17,0.0469,49.0,1
+93,A* (portas abertas),N1,P4,2,1.5,15,0.0363,49.0,1
+93,A* (portas abertas) + pré-cálculo,N1,P4,2,1.5,45,0.0796,49.0,1
+93,Gulosa (portas abertas),N1,P4,2,1.5,11,0.069,49,1
+94,Custo Uniforme,Sv4,Ses3,1,1.5,12,0.0283,28.0,1
+94,A* (h nula),Sv4,Ses3,1,1.5,12,0.0247,28.0,1
+94,A* (linha reta),Sv4,Ses3,1,1.5,4,0.0125,28.0,1
+94,A* (portas abertas),Sv4,Ses3,1,1.5,4,0.0093,28.0,1
+94,A* (portas abertas) + pré-cálculo,Sv4,Ses3,1,1.5,34,0.0318,28.0,1
+94,Gulosa (portas abertas),Sv4,Ses3,1,1.5,4,0.0112,28,1
+95,Custo Uniforme,C7,B2,1,1.5,2,0.0054,4.0,1
+95,A* (h nula),C7,B2,1,1.5,2,0.0049,4.0,1
+95,A* (linha reta),C7,B2,1,1.5,2,0.0066,4.0,1
+95,A* (portas abertas),C7,B2,1,1.5,2,0.0045,4.0,1
+95,A* (portas abertas) + pré-cálculo,C7,B2,1,1.5,32,0.0285,4.0,1
+95,Gulosa (portas abertas),C7,B2,1,1.5,2,0.0065,4,1
+96,Custo Uniforme,Sv1,P1,2,3.0,2,0.0047,2.0,1
+96,A* (h nula),Sv1,P1,2,3.0,2,0.0042,2.0,1
+96,A* (linha reta),Sv1,P1,2,3.0,2,0.0058,2.0,1
+96,A* (portas abertas),Sv1,P1,2,3.0,2,0.0037,2.0,1
+96,A* (portas abertas) + pré-cálculo,Sv1,P1,2,3.0,32,0.0276,2.0,1
+96,Gulosa (portas abertas),Sv1,P1,2,3.0,2,0.0052,2,1
+97,Custo Uniforme,Sv4,P4,3,2.0,27,0.0561,,1
+97,A* (h nula),Sv4,P4,3,2.0,27,0.0563,,1
+97,A* (linha reta),Sv4,P4,3,2.0,27,0.073,,1
+97,A* (portas abertas),Sv4,P4,3,2.0,27,0.0634,,1
+97,A* (portas abertas) + pré-cálculo,Sv4,P4,3,2.0,57,0.0851,,1
+97,Gulosa (portas abertas),Sv4,P4,3,2.0,27,0.0557,,1
+98,Custo Uniforme,B2,Ses3,1,1.5,15,0.0327,32.0,1
+98,A* (h nula),B2,Ses3,1,1.5,15,0.082,32.0,1
+98,A* (linha reta),B2,Ses3,1,1.5,6,0.0215,32.0,1
+98,A* (portas abertas),B2,Ses3,1,1.5,5,0.0125,32.0,1
+98,A* (portas abertas) + pré-cálculo,B2,Ses3,1,1.5,35,0.0364,32.0,1
+98,Gulosa (portas abertas),B2,Ses3,1,1.5,5,0.0148,32,1
+99,Custo Uniforme,C7,B1,0,2.0,8,0.0223,13.0,1
+99,A* (h nula),C7,B1,0,2.0,8,0.0182,13.0,1
+99,A* (linha reta),C7,B1,0,2.0,4,0.0159,13.0,1
+99,A* (portas abertas),C7,B1,0,2.0,4,0.0118,13.0,1
+99,A* (portas abertas) + pré-cálculo,C7,B1,0,2.0,34,0.0346,13.0,1
+99,Gulosa (portas abertas),C7,B1,0,2.0,4,0.013,13,1
+100,Custo Uniforme,C1,R2,1,2.0,4,0.0092,6.0,1
+100,A* (h nula),C1,R2,1,2.0,4,0.0083,6.0,1
+100,A* (linha reta),C1,R2,1,2.0,2,0.0074,6.0,1
+100,A* (portas abertas),C1,R2,1,2.0,2,0.0048,6.0,1
+100,A* (portas abertas) + pré-cálculo,C1,R2,1,2.0,32,0.0267,6.0,1
+100,Gulosa (portas abertas),C1,R2,1,2.0,2,0.0059,6,1
+101,Custo Uniforme,Sv2,C2,3,2.0,25,0.0543,37.0,1
+101,A* (h nula),Sv2,C2,3,2.0,25,0.0521,37.0,1
+101,A* (linha reta),Sv2,C2,3,2.0,18,0.0516,37.0,1
+101,A* (portas abertas),Sv2,C2,3,2.0,18,0.044,37.0,1
+101,A* (portas abertas) + pré-cálculo,Sv2,C2,3,2.0,48,0.0636,37.0,1
+101,Gulosa (portas abertas),Sv2,C2,3,2.0,11,0.0296,45,0
+102,Custo Uniforme,Sv4,C7,1,3.0,3,0.0065,4.0,1
+102,A* (h nula),Sv4,C7,1,3.0,3,0.0056,4.0,1
+102,A* (linha reta),Sv4,C7,1,3.0,3,0.008,4.0,1
+102,A* (portas abertas),Sv4,C7,1,3.0,3,0.0059,4.0,1
+102,A* (portas abertas) + pré-cálculo,Sv4,C7,1,3.0,33,0.0806,4.0,1
+102,Gulosa (portas abertas),Sv4,C7,1,3.0,3,0.0089,4,1
+103,Custo Uniforme,S3,C6,0,1.5,9,0.0219,15.0,1
+103,A* (h nula),S3,C6,0,1.5,9,0.02,15.0,1
+103,A* (linha reta),S3,C6,0,1.5,4,0.0145,15.0,1
+103,A* (portas abertas),S3,C6,0,1.5,4,0.0106,15.0,1
+103,A* (portas abertas) + pré-cálculo,S3,C6,0,1.5,34,0.0334,15.0,1
+103,Gulosa (portas abertas),S3,C6,0,1.5,4,0.0103,15,1
+104,Custo Uniforme,C7,B2,1,2.0,29,0.0677,,1
+104,A* (h nula),C7,B2,1,2.0,29,0.0592,,1
+104,A* (linha reta),C7,B2,1,2.0,29,0.0796,,1
+104,A* (portas abertas),C7,B2,1,2.0,29,0.0656,,1
+104,A* (portas abertas) + pré-cálculo,C7,B2,1,2.0,59,0.0851,,1
+104,Gulosa (portas abertas),C7,B2,1,2.0,29,0.0682,,1
+105,Custo Uniforme,S1,C8,1,2.0,15,0.0361,18.0,1
+105,A* (h nula),S1,C8,1,2.0,15,0.035,18.0,1
+105,A* (linha reta),S1,C8,1,2.0,5,0.0181,18.0,1
+105,A* (portas abertas),S1,C8,1,2.0,5,0.0131,18.0,1
+105,A* (portas abertas) + pré-cálculo,S1,C8,1,2.0,35,0.0362,18.0,1
+105,Gulosa (portas abertas),S1,C8,1,2.0,5,0.0141,18,1
+106,Custo Uniforme,P4,S2,1,2.0,17,0.1132,15.0,1
+106,A* (h nula),P4,S2,1,2.0,17,0.0396,15.0,1
+106,A* (linha reta),P4,S2,1,2.0,8,0.0252,15.0,1
+106,A* (portas abertas),P4,S2,1,2.0,6,0.0161,15.0,1
+106,A* (portas abertas) + pré-cálculo,P4,S2,1,2.0,36,0.0575,15.0,1
+106,Gulosa (portas abertas),P4,S2,1,2.0,6,0.0173,15,1
+107,Custo Uniforme,Ses3,B1,2,1.5,28,0.0611,,1
+107,A* (h nula),Ses3,B1,2,1.5,28,0.0587,,1
+107,A* (linha reta),Ses3,B1,2,1.5,28,0.0712,,1
+107,A* (portas abertas),Ses3,B1,2,1.5,28,0.0608,,1
+107,A* (portas abertas) + pré-cálculo,Ses3,B1,2,1.5,58,0.0822,,1
+107,Gulosa (portas abertas),Ses3,B1,2,1.5,28,0.0633,,1
+108,Custo Uniforme,Ses1,P4,1,2.0,18,0.0406,28.0,1
+108,A* (h nula),Ses1,P4,1,2.0,18,0.0384,28.0,1
+108,A* (linha reta),Ses1,P4,1,2.0,8,0.0247,28.0,1
+108,A* (portas abertas),Ses1,P4,1,2.0,8,0.0599,28.0,1
+108,A* (portas abertas) + pré-cálculo,Ses1,P4,1,2.0,38,0.0474,28.0,1
+108,Gulosa (portas abertas),Ses1,P4,1,2.0,8,0.0241,28,1
+109,Custo Uniforme,C6,Sv4,3,3.0,8,0.0191,8.0,1
+109,A* (h nula),C6,Sv4,3,3.0,8,0.0164,8.0,1
+109,A* (linha reta),C6,Sv4,3,3.0,4,0.0138,8.0,1
+109,A* (portas abertas),C6,Sv4,3,3.0,4,0.0101,8.0,1
+109,A* (portas abertas) + pré-cálculo,C6,Sv4,3,3.0,34,0.0307,8.0,1
+109,Gulosa (portas abertas),C6,Sv4,3,3.0,4,0.0119,8,1
+110,Custo Uniforme,P3,P5,3,1.5,9,0.023,15.0,1
+110,A* (h nula),P3,P5,3,1.5,9,0.0198,15.0,1
+110,A* (linha reta),P3,P5,3,1.5,4,0.0139,15.0,1
+110,A* (portas abertas),P3,P5,3,1.5,4,0.0106,15.0,1
+110,A* (portas abertas) + pré-cálculo,P3,P5,3,1.5,34,0.0322,15.0,1
+110,Gulosa (portas abertas),P3,P5,3,1.5,4,0.011,15,1
+111,Custo Uniforme,N1,C5,1,2.0,19,0.0463,24.0,1
+111,A* (h nula),N1,C5,1,2.0,19,0.0393,24.0,1
+111,A* (linha reta),N1,C5,1,2.0,11,0.0313,24.0,1
+111,A* (portas abertas),N1,C5,1,2.0,6,0.0173,24.0,1
+111,A* (portas abertas) + pré-cálculo,N1,C5,1,2.0,36,0.0393,24.0,1
+111,Gulosa (portas abertas),N1,C5,1,2.0,7,0.0191,26,0
+112,Custo Uniforme,B2,Sv1,1,1.5,28,0.0663,57.0,1
+112,A* (h nula),B2,Sv1,1,1.5,28,0.0618,57.0,1
+112,A* (linha reta),B2,Sv1,1,1.5,21,0.0636,57.0,1
+112,A* (portas abertas),B2,Sv1,1,1.5,18,0.0942,57.0,1
+112,A* (portas abertas) + pré-cálculo,B2,Sv1,1,1.5,48,0.0732,57.0,1
+112,Gulosa (portas abertas),B2,Sv1,1,1.5,11,0.0292,69,0
+113,Custo Uniforme,S1,Ses1,2,1.5,18,0.0427,28.0,1
+113,A* (h nula),S1,Ses1,2,1.5,18,0.0527,28.0,1
+113,A* (linha reta),S1,Ses1,2,1.5,6,0.0234,28.0,1
+113,A* (portas abertas),S1,Ses1,2,1.5,5,0.0124,28.0,1
+113,A* (portas abertas) + pré-cálculo,S1,Ses1,2,1.5,35,0.0358,28.0,1
+113,Gulosa (portas abertas),S1,Ses1,2,1.5,5,0.0136,28,1
+114,Custo Uniforme,C1,S2,3,3.0,26,0.0545,27.0,1
+114,A* (h nula),C1,S2,3,3.0,26,0.0528,27.0,1
+114,A* (linha reta),C1,S2,3,3.0,18,0.0504,27.0,1
+114,A* (portas abertas),C1,S2,3,3.0,13,0.0316,27.0,1
+114,A* (portas abertas) + pré-cálculo,C1,S2,3,3.0,43,0.0551,27.0,1
+114,Gulosa (portas abertas),C1,S2,3,3.0,13,0.0315,27,1
+115,Custo Uniforme,C6,S3,2,1.5,9,0.0199,15.0,1
+115,A* (h nula),C6,S3,2,1.5,9,0.0184,15.0,1
+115,A* (linha reta),C6,S3,2,1.5,4,0.0123,15.0,1
+115,A* (portas abertas),C6,S3,2,1.5,4,0.0095,15.0,1
+115,A* (portas abertas) + pré-cálculo,C6,S3,2,1.5,34,0.0318,15.0,1
+115,Gulosa (portas abertas),C6,S3,2,1.5,4,0.0106,15,1
+116,Custo Uniforme,C4,C7,3,2.0,25,0.1144,35.0,1
+116,A* (h nula),C4,C7,3,2.0,25,0.057,35.0,1
+116,A* (linha reta),C4,C7,3,2.0,15,0.0499,35.0,1
+116,A* (portas abertas),C4,C7,3,2.0,11,0.0257,35.0,1
+116,A* (portas abertas) + pré-cálculo,C4,C7,3,2.0,41,0.0476,35.0,1
+116,Gulosa (portas abertas),C4,C7,3,2.0,11,0.0285,35,1
+117,Custo Uniforme,P5,N1,1,2.0,11,0.0252,17.0,1
+117,A* (h nula),P5,N1,1,2.0,11,0.0261,17.0,1
+117,A* (linha reta),P5,N1,1,2.0,4,0.0124,17.0,1
+117,A* (portas abertas),P5,N1,1,2.0,4,0.0096,17.0,1
+117,A* (portas abertas) + pré-cálculo,P5,N1,1,2.0,34,0.0337,17.0,1
+117,Gulosa (portas abertas),P5,N1,1,2.0,4,0.0103,17,1
+118,Custo Uniforme,C5,N2,1,2.0,17,0.0348,23.0,1
+118,A* (h nula),C5,N2,1,2.0,17,0.0321,23.0,1
+118,A* (linha reta),C5,N2,1,2.0,9,0.0257,23.0,1
+118,A* (portas abertas),C5,N2,1,2.0,6,0.0138,23.0,1
+118,A* (portas abertas) + pré-cálculo,C5,N2,1,2.0,36,0.0337,23.0,1
+118,Gulosa (portas abertas),C5,N2,1,2.0,5,0.0137,23,1
+119,Custo Uniforme,N3,C1,3,1.5,25,0.0541,46.0,1
+119,A* (h nula),N3,C1,3,1.5,25,0.0515,46.0,1
+119,A* (linha reta),N3,C1,3,1.5,15,0.0432,46.0,1
+119,A* (portas abertas),N3,C1,3,1.5,9,0.0254,46.0,1
+119,A* (portas abertas) + pré-cálculo,N3,C1,3,1.5,39,0.1779,46.0,1
+119,Gulosa (portas abertas),N3,C1,3,1.5,8,0.0231,59,0
+120,Custo Uniforme,P4,Ses2,0,1.5,21,0.0489,24.0,1
+120,A* (h nula),P4,Ses2,0,1.5,21,0.0476,24.0,1
+120,A* (linha reta),P4,Ses2,0,1.5,5,0.0206,24.0,1
+120,A* (portas abertas),P4,Ses2,0,1.5,5,0.0149,24.0,1
+120,A* (portas abertas) + pré-cálculo,P4,Ses2,0,1.5,35,0.0364,24.0,1
+120,Gulosa (portas abertas),P4,Ses2,0,1.5,5,0.0159,24,1
+121,Custo Uniforme,C7,Sv1,0,1.5,27,0.0627,44.0,1
+121,A* (h nula),C7,Sv1,0,1.5,27,0.0561,44.0,1
+121,A* (linha reta),C7,Sv1,0,1.5,17,0.05,44.0,1
+121,A* (portas abertas),C7,Sv1,0,1.5,9,0.0246,44.0,1
+121,A* (portas abertas) + pré-cálculo,C7,Sv1,0,1.5,39,0.0488,44.0,1
+121,Gulosa (portas abertas),C7,Sv1,0,1.5,9,0.0264,44,1
+122,Custo Uniforme,N3,R1,0,2.0,2,0.0054,4.0,1
+122,A* (h nula),N3,R1,0,2.0,2,0.0048,4.0,1
+122,A* (linha reta),N3,R1,0,2.0,2,0.0072,4.0,1
+122,A* (portas abertas),N3,R1,0,2.0,2,0.0046,4.0,1
+122,A* (portas abertas) + pré-cálculo,N3,R1,0,2.0,32,0.0278,4.0,1
+122,Gulosa (portas abertas),N3,R1,0,2.0,2,0.0059,4,1
+123,Custo Uniforme,B1,C8,2,1.5,22,0.0461,27.0,1
+123,A* (h nula),B1,C8,2,1.5,22,0.0867,27.0,1
+123,A* (linha reta),B1,C8,2,1.5,9,0.0293,27.0,1
+123,A* (portas abertas),B1,C8,2,1.5,7,0.0191,27.0,1
+123,A* (portas abertas) + pré-cálculo,B1,C8,2,1.5,37,0.0431,27.0,1
+123,Gulosa (portas abertas),B1,C8,2,1.5,8,0.0222,27,1
+124,Custo Uniforme,R1,P4,1,3.0,29,0.0612,,1
+124,A* (h nula),R1,P4,1,3.0,29,0.0623,,1
+124,A* (linha reta),R1,P4,1,3.0,29,0.077,,1
+124,A* (portas abertas),R1,P4,1,3.0,29,0.0618,,1
+124,A* (portas abertas) + pré-cálculo,R1,P4,1,3.0,59,0.0859,,1
+124,Gulosa (portas abertas),R1,P4,1,3.0,29,0.0678,,1
+125,Custo Uniforme,Ses3,Sv3,3,1.5,3,0.0069,14.0,1
+125,A* (h nula),Ses3,Sv3,3,1.5,3,0.0064,14.0,1
+125,A* (linha reta),Ses3,Sv3,3,1.5,3,0.0083,14.0,1
+125,A* (portas abertas),Ses3,Sv3,3,1.5,3,0.0053,14.0,1
+125,A* (portas abertas) + pré-cálculo,Ses3,Sv3,3,1.5,33,0.0275,14.0,1
+125,Gulosa (portas abertas),Ses3,Sv3,3,1.5,3,0.0079,14,1
+126,Custo Uniforme,C8,Ses1,1,3.0,27,0.0622,18.0,1
+126,A* (h nula),C8,Ses1,1,3.0,27,0.1246,18.0,1
+126,A* (linha reta),C8,Ses1,1,3.0,8,0.0285,18.0,1
+126,A* (portas abertas),C8,Ses1,1,3.0,8,0.0193,18.0,1
+126,A* (portas abertas) + pré-cálculo,C8,Ses1,1,3.0,38,0.0432,18.0,1
+126,Gulosa (portas abertas),C8,Ses1,1,3.0,5,0.0142,18,1
+127,Custo Uniforme,Sv3,P4,3,1.5,27,0.061,,1
+127,A* (h nula),Sv3,P4,3,1.5,27,0.0551,,1
+127,A* (linha reta),Sv3,P4,3,1.5,27,0.0728,,1
+127,A* (portas abertas),Sv3,P4,3,1.5,27,0.0626,,1
+127,A* (portas abertas) + pré-cálculo,Sv3,P4,3,1.5,57,0.0855,,1
+127,Gulosa (portas abertas),Sv3,P4,3,1.5,27,0.0654,,1
+128,Custo Uniforme,Sv4,P4,0,3.0,7,0.0166,9.0,1
+128,A* (h nula),Sv4,P4,0,3.0,7,0.0147,9.0,1
+128,A* (linha reta),Sv4,P4,0,3.0,4,0.0126,9.0,1
+128,A* (portas abertas),Sv4,P4,0,3.0,3,0.0071,9.0,1
+128,A* (portas abertas) + pré-cálculo,Sv4,P4,0,3.0,33,0.0311,9.0,1
+128,Gulosa (portas abertas),Sv4,P4,0,3.0,3,0.0085,9,1
+129,Custo Uniforme,R1,Ses3,1,1.5,19,0.0427,37.0,1
+129,A* (h nula),R1,Ses3,1,1.5,19,0.0391,37.0,1
+129,A* (linha reta),R1,Ses3,1,1.5,7,0.023,37.0,1
+129,A* (portas abertas),R1,Ses3,1,1.5,7,0.0222,37.0,1
+129,A* (portas abertas) + pré-cálculo,R1,Ses3,1,1.5,37,0.0426,37.0,1
+129,Gulosa (portas abertas),R1,Ses3,1,1.5,7,0.0204,37,1
+130,Custo Uniforme,B2,C3,2,2.0,17,0.0375,31.0,1
+130,A* (h nula),B2,C3,2,2.0,17,0.0352,31.0,1
+130,A* (linha reta),B2,C3,2,2.0,13,0.0382,31.0,1
+130,A* (portas abertas),B2,C3,2,2.0,12,0.0259,31.0,1
+130,A* (portas abertas) + pré-cálculo,B2,C3,2,2.0,42,0.0515,31.0,1
+130,Gulosa (portas abertas),B2,C3,2,2.0,10,0.0268,37,0
+131,Custo Uniforme,P5,B2,0,3.0,25,0.0564,16.0,1
+131,A* (h nula),P5,B2,0,3.0,25,0.0523,16.0,1
+131,A* (linha reta),P5,B2,0,3.0,10,0.0298,16.0,1
+131,A* (portas abertas),P5,B2,0,3.0,7,0.0168,16.0,1
+131,A* (portas abertas) + pré-cálculo,P5,B2,0,3.0,37,0.0517,16.0,1
+131,Gulosa (portas abertas),P5,B2,0,3.0,7,0.0182,16,1
+132,Custo Uniforme,P5,S2,1,2.0,3,0.0066,3.0,1
+132,A* (h nula),P5,S2,1,2.0,3,0.006,3.0,1
+132,A* (linha reta),P5,S2,1,2.0,2,0.0053,3.0,1
+132,A* (portas abertas),P5,S2,1,2.0,2,0.0038,3.0,1
+132,A* (portas abertas) + pré-cálculo,P5,S2,1,2.0,32,0.0289,3.0,1
+132,Gulosa (portas abertas),P5,S2,1,2.0,2,0.0048,3,1
+133,Custo Uniforme,B1,P2,0,3.0,5,0.0128,4.0,1
+133,A* (h nula),B1,P2,0,3.0,5,0.012,4.0,1
+133,A* (linha reta),B1,P2,0,3.0,3,0.0103,4.0,1
+133,A* (portas abertas),B1,P2,0,3.0,3,0.0076,4.0,1
+133,A* (portas abertas) + pré-cálculo,B1,P2,0,3.0,33,0.0294,4.0,1
+133,Gulosa (portas abertas),B1,P2,0,3.0,3,0.0129,4,1
+134,Custo Uniforme,Sv4,P4,0,3.0,7,0.0281,9.0,1
+134,A* (h nula),Sv4,P4,0,3.0,7,0.0166,9.0,1
+134,A* (linha reta),Sv4,P4,0,3.0,4,0.0124,9.0,1
+134,A* (portas abertas),Sv4,P4,0,3.0,3,0.0071,9.0,1
+134,A* (portas abertas) + pré-cálculo,Sv4,P4,0,3.0,33,0.0296,9.0,1
+134,Gulosa (portas abertas),Sv4,P4,0,3.0,3,0.008,9,1
+135,Custo Uniforme,P4,C1,3,1.5,24,0.0522,42.0,1
+135,A* (h nula),P4,C1,3,1.5,24,0.0492,42.0,1
+135,A* (linha reta),P4,C1,3,1.5,12,0.0381,42.0,1
+135,A* (portas abertas),P4,C1,3,1.5,11,0.0288,42.0,1
+135,A* (portas abertas) + pré-cálculo,P4,C1,3,1.5,41,0.0502,42.0,1
+135,Gulosa (portas abertas),P4,C1,3,1.5,9,0.0216,42,1
+136,Custo Uniforme,Ses1,Ses2,1,3.0,29,0.0616,30.0,1
+136,A* (h nula),Ses1,Ses2,1,3.0,29,0.0606,30.0,1
+136,A* (linha reta),Ses1,Ses2,1,3.0,13,0.0406,30.0,1
+136,A* (portas abertas),Ses1,Ses2,1,3.0,10,0.0274,30.0,1
+136,A* (portas abertas) + pré-cálculo,Ses1,Ses2,1,3.0,40,0.0451,30.0,1
+136,Gulosa (portas abertas),Ses1,Ses2,1,3.0,10,0.0271,30,1
+137,Custo Uniforme,S1,P2,3,2.0,27,0.054,,1
+137,A* (h nula),S1,P2,3,2.0,27,0.1026,,1
+137,A* (linha reta),S1,P2,3,2.0,27,0.071,,1
+137,A* (portas abertas),S1,P2,3,2.0,27,0.0621,,1
+137,A* (portas abertas) + pré-cálculo,S1,P2,3,2.0,57,0.0784,,1
+137,Gulosa (portas abertas),S1,P2,3,2.0,27,0.0587,,1
+138,Custo Uniforme,Sv4,S2,2,3.0,23,0.0525,25.0,1
+138,A* (h nula),Sv4,S2,2,3.0,23,0.0494,25.0,1
+138,A* (linha reta),Sv4,S2,2,3.0,18,0.0576,25.0,1
+138,A* (portas abertas),Sv4,S2,2,3.0,13,0.0308,25.0,1
+138,A* (portas abertas) + pré-cálculo,Sv4,S2,2,3.0,43,0.054,25.0,1
+138,Gulosa (portas abertas),Sv4,S2,2,3.0,10,0.0268,30,0
+139,Custo Uniforme,S1,C5,0,3.0,15,0.0372,12.0,1
+139,A* (h nula),S1,C5,0,3.0,15,0.0469,12.0,1
+139,A* (linha reta),S1,C5,0,3.0,5,0.0194,12.0,1
+139,A* (portas abertas),S1,C5,0,3.0,5,0.0123,12.0,1
+139,A* (portas abertas) + pré-cálculo,S1,C5,0,3.0,35,0.0368,12.0,1
+139,Gulosa (portas abertas),S1,C5,0,3.0,5,0.0508,12,1
+140,Custo Uniforme,C3,N1,2,3.0,13,0.0366,9.0,1
+140,A* (h nula),C3,N1,2,3.0,13,0.0326,9.0,1
+140,A* (linha reta),C3,N1,2,3.0,3,0.0124,9.0,1
+140,A* (portas abertas),C3,N1,2,3.0,3,0.0085,9.0,1
+140,A* (portas abertas) + pré-cálculo,C3,N1,2,3.0,33,0.0295,9.0,1
+140,Gulosa (portas abertas),C3,N1,2,3.0,3,0.0097,9,1
+141,Custo Uniforme,C8,R2,1,2.0,10,0.024,16.0,1
+141,A* (h nula),C8,R2,1,2.0,10,0.0217,16.0,1
+141,A* (linha reta),C8,R2,1,2.0,3,0.0106,16.0,1
+141,A* (portas abertas),C8,R2,1,2.0,3,0.0079,16.0,1
+141,A* (portas abertas) + pré-cálculo,C8,R2,1,2.0,33,0.029,16.0,1
+141,Gulosa (portas abertas),C8,R2,1,2.0,3,0.0084,16,1
+142,Custo Uniforme,B2,P3,2,3.0,15,0.0327,19.0,1
+142,A* (h nula),B2,P3,2,3.0,15,0.0306,19.0,1
+142,A* (linha reta),B2,P3,2,3.0,9,0.0291,19.0,1
+142,A* (portas abertas),B2,P3,2,3.0,9,0.0226,19.0,1
+142,A* (portas abertas) + pré-cálculo,B2,P3,2,3.0,39,0.0469,19.0,1
+142,Gulosa (portas abertas),B2,P3,2,3.0,12,0.0272,19,1
+143,Custo Uniforme,C5,S2,3,2.0,11,0.0288,12.0,1
+143,A* (h nula),C5,S2,3,2.0,11,0.0244,12.0,1
+143,A* (linha reta),C5,S2,3,2.0,7,0.0198,12.0,1
+143,A* (portas abertas),C5,S2,3,2.0,5,0.0121,12.0,1
+143,A* (portas abertas) + pré-cálculo,C5,S2,3,2.0,35,0.0336,12.0,1
+143,Gulosa (portas abertas),C5,S2,3,2.0,5,0.0121,12,1
+144,Custo Uniforme,P2,Ses2,0,3.0,19,0.0466,13.0,1
+144,A* (h nula),P2,Ses2,0,3.0,19,0.0428,13.0,1
+144,A* (linha reta),P2,Ses2,0,3.0,6,0.0206,13.0,1
+144,A* (portas abertas),P2,Ses2,0,3.0,5,0.0189,13.0,1
+144,A* (portas abertas) + pré-cálculo,P2,Ses2,0,3.0,35,0.037,13.0,1
+144,Gulosa (portas abertas),P2,Ses2,0,3.0,5,0.0145,13,1
+145,Custo Uniforme,C5,C8,0,2.0,13,0.0322,12.0,1
+145,A* (h nula),C5,C8,0,2.0,13,0.0354,12.0,1
+145,A* (linha reta),C5,C8,0,2.0,4,0.0143,12.0,1
+145,A* (portas abertas),C5,C8,0,2.0,4,0.0102,12.0,1
+145,A* (portas abertas) + pré-cálculo,C5,C8,0,2.0,34,0.0448,12.0,1
+145,Gulosa (portas abertas),C5,C8,0,2.0,4,0.0114,12,1
+146,Custo Uniforme,B1,C8,3,2.0,15,0.0362,15.0,1
+146,A* (h nula),B1,C8,3,2.0,15,0.0335,15.0,1
+146,A* (linha reta),B1,C8,3,2.0,6,0.0174,15.0,1
+146,A* (portas abertas),B1,C8,3,2.0,5,0.0121,15.0,1
+146,A* (portas abertas) + pré-cálculo,B1,C8,3,2.0,35,0.0349,15.0,1
+146,Gulosa (portas abertas),B1,C8,3,2.0,5,0.0132,15,1
+147,Custo Uniforme,N3,C5,1,3.0,7,0.0178,9.0,1
+147,A* (h nula),N3,C5,1,3.0,7,0.0151,9.0,1
+147,A* (linha reta),N3,C5,1,3.0,5,0.0146,9.0,1
+147,A* (portas abertas),N3,C5,1,3.0,4,0.009,9.0,1
+147,A* (portas abertas) + pré-cálculo,N3,C5,1,3.0,34,0.0328,9.0,1
+147,Gulosa (portas abertas),N3,C5,1,3.0,4,0.0093,9,1
+148,Custo Uniforme,C1,C3,2,3.0,5,0.0108,8.0,1
+148,A* (h nula),C1,C3,2,3.0,5,0.01,8.0,1
+148,A* (linha reta),C1,C3,2,3.0,3,0.0106,8.0,1
+148,A* (portas abertas),C1,C3,2,3.0,3,0.0067,8.0,1
+148,A* (portas abertas) + pré-cálculo,C1,C3,2,3.0,33,0.0295,8.0,1
+148,Gulosa (portas abertas),C1,C3,2,3.0,3,0.0081,8,1
+149,Custo Uniforme,Sv1,S1,2,2.0,5,0.0131,11.0,1
+149,A* (h nula),Sv1,S1,2,2.0,5,0.0116,11.0,1
+149,A* (linha reta),Sv1,S1,2,2.0,4,0.0113,11.0,1
+149,A* (portas abertas),Sv1,S1,2,2.0,3,0.0066,11.0,1
+149,A* (portas abertas) + pré-cálculo,Sv1,S1,2,2.0,33,0.1578,11.0,1
+149,Gulosa (portas abertas),Sv1,S1,2,2.0,3,0.0102,11,1
+150,Custo Uniforme,C6,P3,3,1.5,16,0.0377,35.0,1
+150,A* (h nula),C6,P3,3,1.5,16,0.0377,35.0,1
+150,A* (linha reta),C6,P3,3,1.5,9,0.0311,35.0,1
+150,A* (portas abertas),C6,P3,3,1.5,7,0.02,35.0,1
+150,A* (portas abertas) + pré-cálculo,C6,P3,3,1.5,37,0.0418,35.0,1
+150,Gulosa (portas abertas),C6,P3,3,1.5,7,0.0185,35,1
+151,Custo Uniforme,P3,S2,3,2.0,14,0.035,14.0,1
+151,A* (h nula),P3,S2,3,2.0,14,0.0302,14.0,1
+151,A* (linha reta),P3,S2,3,2.0,6,0.021,14.0,1
+151,A* (portas abertas),P3,S2,3,2.0,5,0.0129,14.0,1
+151,A* (portas abertas) + pré-cálculo,P3,S2,3,2.0,35,0.0348,14.0,1
+151,Gulosa (portas abertas),P3,S2,3,2.0,5,0.0115,14,1
+152,Custo Uniforme,N2,N3,2,1.5,5,0.01,14.0,1
+152,A* (h nula),N2,N3,2,1.5,5,0.0087,14.0,1
+152,A* (linha reta),N2,N3,2,1.5,2,0.0084,14.0,1
+152,A* (portas abertas),N2,N3,2,1.5,2,0.0059,14.0,1
+152,A* (portas abertas) + pré-cálculo,N2,N3,2,1.5,32,0.0319,14.0,1
+152,Gulosa (portas abertas),N2,N3,2,1.5,2,0.0073,14,1
+153,Custo Uniforme,N1,Ses2,2,1.5,27,0.0611,52.0,1
+153,A* (h nula),N1,Ses2,2,1.5,27,0.0758,52.0,1
+153,A* (linha reta),N1,Ses2,2,1.5,15,0.0753,52.0,1
+153,A* (portas abertas),N1,Ses2,2,1.5,9,0.0369,52.0,1
+153,A* (portas abertas) + pré-cálculo,N1,Ses2,2,1.5,39,0.0644,52.0,1
+153,Gulosa (portas abertas),N1,Ses2,2,1.5,7,0.0266,55,0
+154,Custo Uniforme,Sv4,C5,0,3.0,9,0.0281,11.0,1
+154,A* (h nula),Sv4,C5,0,3.0,9,0.0264,11.0,1
+154,A* (linha reta),Sv4,C5,0,3.0,6,0.026,11.0,1
+154,A* (portas abertas),Sv4,C5,0,3.0,6,0.0185,11.0,1
+154,A* (portas abertas) + pré-cálculo,Sv4,C5,0,3.0,36,0.0582,11.0,1
+154,Gulosa (portas abertas),Sv4,C5,0,3.0,4,0.013,11,1
+155,Custo Uniforme,C8,C7,2,2.0,19,0.0581,22.0,1
+155,A* (h nula),C8,C7,2,2.0,19,0.0581,22.0,1
+155,A* (linha reta),C8,C7,2,2.0,8,0.033,22.0,1
+155,A* (portas abertas),C8,C7,2,2.0,8,0.025,22.0,1
+155,A* (portas abertas) + pré-cálculo,C8,C7,2,2.0,38,0.0561,22.0,1
+155,Gulosa (portas abertas),C8,C7,2,2.0,5,0.0156,22,1
+156,Custo Uniforme,Sv2,R1,0,2.0,8,0.0241,11.0,1
+156,A* (h nula),Sv2,R1,0,2.0,8,0.0246,11.0,1
+156,A* (linha reta),Sv2,R1,0,2.0,4,0.0159,11.0,1
+156,A* (portas abertas),Sv2,R1,0,2.0,3,0.0092,11.0,1
+156,A* (portas abertas) + pré-cálculo,Sv2,R1,0,2.0,33,0.0408,11.0,1
+156,Gulosa (portas abertas),Sv2,R1,0,2.0,3,0.0129,11,1
+157,Custo Uniforme,Sv4,P1,2,2.0,24,0.071,36.0,1
+157,A* (h nula),Sv4,P1,2,2.0,24,0.0673,36.0,1
+157,A* (linha reta),Sv4,P1,2,2.0,14,0.0635,36.0,1
+157,A* (portas abertas),Sv4,P1,2,2.0,13,0.049,36.0,1
+157,A* (portas abertas) + pré-cálculo,Sv4,P1,2,2.0,43,0.075,36.0,1
+157,Gulosa (portas abertas),Sv4,P1,2,2.0,8,0.0232,36,1
+158,Custo Uniforme,C2,B2,2,1.5,28,0.0549,,1
+158,A* (h nula),C2,B2,2,1.5,28,0.0539,,1
+158,A* (linha reta),C2,B2,2,1.5,28,0.0705,,1
+158,A* (portas abertas),C2,B2,2,1.5,28,0.0584,,1
+158,A* (portas abertas) + pré-cálculo,C2,B2,2,1.5,58,0.0895,,1
+158,Gulosa (portas abertas),C2,B2,2,1.5,28,0.0613,,1
+159,Custo Uniforme,C7,P1,2,2.0,28,0.0871,,1
+159,A* (h nula),C7,P1,2,2.0,28,0.062,,1
+159,A* (linha reta),C7,P1,2,2.0,28,0.0738,,1
+159,A* (portas abertas),C7,P1,2,2.0,28,0.0549,,1
+159,A* (portas abertas) + pré-cálculo,C7,P1,2,2.0,58,0.0691,,1
+159,Gulosa (portas abertas),C7,P1,2,2.0,28,0.0621,,1
+160,Custo Uniforme,Sv3,B1,3,3.0,10,0.026,14.0,1
+160,A* (h nula),Sv3,B1,3,3.0,10,0.0257,14.0,1
+160,A* (linha reta),Sv3,B1,3,3.0,6,0.0254,14.0,1
+160,A* (portas abertas),Sv3,B1,3,3.0,6,0.0151,14.0,1
+160,A* (portas abertas) + pré-cálculo,Sv3,B1,3,3.0,36,0.0443,14.0,1
+160,Gulosa (portas abertas),Sv3,B1,3,3.0,6,0.0161,14,1
+161,Custo Uniforme,C1,B2,3,3.0,27,0.0559,,1
+161,A* (h nula),C1,B2,3,3.0,27,0.0589,,1
+161,A* (linha reta),C1,B2,3,3.0,27,0.0765,,1
+161,A* (portas abertas),C1,B2,3,3.0,27,0.0581,,1
+161,A* (portas abertas) + pré-cálculo,C1,B2,3,3.0,57,0.1274,,1
+161,Gulosa (portas abertas),C1,B2,3,3.0,27,0.0667,,1
+162,Custo Uniforme,Sv2,C8,3,1.5,11,0.0274,24.0,1
+162,A* (h nula),Sv2,C8,3,1.5,11,0.0257,24.0,1
+162,A* (linha reta),Sv2,C8,3,1.5,6,0.0185,24.0,1
+162,A* (portas abertas),Sv2,C8,3,1.5,6,0.0145,24.0,1
+162,A* (portas abertas) + pré-cálculo,Sv2,C8,3,1.5,36,0.0401,24.0,1
+162,Gulosa (portas abertas),Sv2,C8,3,1.5,6,0.0199,24,1
+163,Custo Uniforme,P3,P1,2,2.0,28,0.0563,,1
+163,A* (h nula),P3,P1,2,2.0,28,0.0518,,1
+163,A* (linha reta),P3,P1,2,2.0,28,0.066,,1
+163,A* (portas abertas),P3,P1,2,2.0,28,0.0538,,1
+163,A* (portas abertas) + pré-cálculo,P3,P1,2,2.0,58,0.073,,1
+163,Gulosa (portas abertas),P3,P1,2,2.0,28,0.0529,,1
+164,Custo Uniforme,Ses1,S1,2,1.5,12,0.0344,28.0,1
+164,A* (h nula),Ses1,S1,2,1.5,12,0.0355,28.0,1
+164,A* (linha reta),Ses1,S1,2,1.5,7,0.0206,28.0,1
+164,A* (portas abertas),Ses1,S1,2,1.5,5,0.0386,28.0,1
+164,A* (portas abertas) + pré-cálculo,Ses1,S1,2,1.5,35,0.0415,28.0,1
+164,Gulosa (portas abertas),Ses1,S1,2,1.5,5,0.0157,28,1
+165,Custo Uniforme,C8,P3,3,1.5,5,0.0106,12.0,1
+165,A* (h nula),C8,P3,3,1.5,5,0.0101,12.0,1
+165,A* (linha reta),C8,P3,3,1.5,3,0.0101,12.0,1
+165,A* (portas abertas),C8,P3,3,1.5,3,0.0071,12.0,1
+165,A* (portas abertas) + pré-cálculo,C8,P3,3,1.5,33,0.0288,12.0,1
+165,Gulosa (portas abertas),C8,P3,3,1.5,3,0.0095,12,1
+166,Custo Uniforme,C5,P4,3,2.0,3,0.0072,3.0,1
+166,A* (h nula),C5,P4,3,2.0,3,0.0064,3.0,1
+166,A* (linha reta),C5,P4,3,2.0,2,0.007,3.0,1
+166,A* (portas abertas),C5,P4,3,2.0,2,0.0052,3.0,1
+166,A* (portas abertas) + pré-cálculo,C5,P4,3,2.0,32,0.0297,3.0,1
+166,Gulosa (portas abertas),C5,P4,3,2.0,2,0.0056,3,1
+167,Custo Uniforme,Ses2,P2,3,1.5,7,0.0156,24.0,1
+167,A* (h nula),Ses2,P2,3,1.5,7,0.0136,24.0,1
+167,A* (linha reta),Ses2,P2,3,1.5,5,0.0142,24.0,1
+167,A* (portas abertas),Ses2,P2,3,1.5,5,0.0143,24.0,1
+167,A* (portas abertas) + pré-cálculo,Ses2,P2,3,1.5,35,0.0333,24.0,1
+167,Gulosa (portas abertas),Ses2,P2,3,1.5,5,0.0123,24,1
+168,Custo Uniforme,C1,C4,2,2.0,8,0.0178,15.0,1
+168,A* (h nula),C1,C4,2,2.0,8,0.0156,15.0,1
+168,A* (linha reta),C1,C4,2,2.0,4,0.0141,15.0,1
+168,A* (portas abertas),C1,C4,2,2.0,4,0.0106,15.0,1
+168,A* (portas abertas) + pré-cálculo,C1,C4,2,2.0,34,0.038,15.0,1
+168,Gulosa (portas abertas),C1,C4,2,2.0,4,0.0125,15,1
+169,Custo Uniforme,C6,N2,2,1.5,17,0.0397,28.0,1
+169,A* (h nula),C6,N2,2,1.5,17,0.0377,28.0,1
+169,A* (linha reta),C6,N2,2,1.5,8,0.0245,28.0,1
+169,A* (portas abertas),C6,N2,2,1.5,6,0.0158,28.0,1
+169,A* (portas abertas) + pré-cálculo,C6,N2,2,1.5,36,0.037,28.0,1
+169,Gulosa (portas abertas),C6,N2,2,1.5,4,0.0104,28,1
+170,Custo Uniforme,Sv3,B1,3,1.5,10,0.0219,28.0,1
+170,A* (h nula),Sv3,B1,3,1.5,10,0.0822,28.0,1
+170,A* (linha reta),Sv3,B1,3,1.5,6,0.0205,28.0,1
+170,A* (portas abertas),Sv3,B1,3,1.5,6,0.0145,28.0,1
+170,A* (portas abertas) + pré-cálculo,Sv3,B1,3,1.5,36,0.0378,28.0,1
+170,Gulosa (portas abertas),Sv3,B1,3,1.5,6,0.0163,28,1
+171,Custo Uniforme,N3,C7,2,2.0,9,0.0225,15.0,1
+171,A* (h nula),N3,C7,2,2.0,9,0.0206,15.0,1
+171,A* (linha reta),N3,C7,2,2.0,4,0.0124,15.0,1
+171,A* (portas abertas),N3,C7,2,2.0,4,0.0169,15.0,1
+171,A* (portas abertas) + pré-cálculo,N3,C7,2,2.0,34,0.0478,15.0,1
+171,Gulosa (portas abertas),N3,C7,2,2.0,4,0.0121,15,1
+172,Custo Uniforme,C7,R1,2,3.0,5,0.0117,8.0,1
+172,A* (h nula),C7,R1,2,3.0,5,0.0101,8.0,1
+172,A* (linha reta),C7,R1,2,3.0,3,0.0106,8.0,1
+172,A* (portas abertas),C7,R1,2,3.0,3,0.0066,8.0,1
+172,A* (portas abertas) + pré-cálculo,C7,R1,2,3.0,33,0.0256,8.0,1
+172,Gulosa (portas abertas),C7,R1,2,3.0,3,0.0085,8,1
+173,Custo Uniforme,P4,S1,1,2.0,22,0.0525,27.0,1
+173,A* (h nula),P4,S1,1,2.0,22,0.0493,27.0,1
+173,A* (linha reta),P4,S1,1,2.0,11,0.036,27.0,1
+173,A* (portas abertas),P4,S1,1,2.0,9,0.0236,27.0,1
+173,A* (portas abertas) + pré-cálculo,P4,S1,1,2.0,39,0.043,27.0,1
+173,Gulosa (portas abertas),P4,S1,1,2.0,10,0.0275,27,1
+174,Custo Uniforme,Sv3,C6,3,2.0,19,0.0883,22.0,1
+174,A* (h nula),Sv3,C6,3,2.0,19,0.0412,22.0,1
+174,A* (linha reta),Sv3,C6,3,2.0,9,0.0315,22.0,1
+174,A* (portas abertas),Sv3,C6,3,2.0,7,0.017,22.0,1
+174,A* (portas abertas) + pré-cálculo,Sv3,C6,3,2.0,37,0.0374,22.0,1
+174,Gulosa (portas abertas),Sv3,C6,3,2.0,7,0.021,33,0
+175,Custo Uniforme,C8,Sv2,0,1.5,17,0.0413,24.0,1
+175,A* (h nula),C8,Sv2,0,1.5,17,0.039,24.0,1
+175,A* (linha reta),C8,Sv2,0,1.5,6,0.0219,24.0,1
+175,A* (portas abertas),C8,Sv2,0,1.5,6,0.0158,24.0,1
+175,A* (portas abertas) + pré-cálculo,C8,Sv2,0,1.5,36,0.0387,24.0,1
+175,Gulosa (portas abertas),C8,Sv2,0,1.5,6,0.0171,24,1
+176,Custo Uniforme,B2,P1,3,1.5,27,0.0586,63.0,1
+176,A* (h nula),B2,P1,3,1.5,27,0.0574,63.0,1
+176,A* (linha reta),B2,P1,3,1.5,21,0.0577,63.0,1
+176,A* (portas abertas),B2,P1,3,1.5,16,0.0373,63.0,1
+176,A* (portas abertas) + pré-cálculo,B2,P1,3,1.5,46,0.0615,63.0,1
+176,Gulosa (portas abertas),B2,P1,3,1.5,12,0.0303,75,0
+177,Custo Uniforme,N3,Sv4,3,1.5,22,0.0472,43.0,1
+177,A* (h nula),N3,Sv4,3,1.5,22,0.045,43.0,1
+177,A* (linha reta),N3,Sv4,3,1.5,10,0.1358,43.0,1
+177,A* (portas abertas),N3,Sv4,3,1.5,10,0.0268,43.0,1
+177,A* (portas abertas) + pré-cálculo,N3,Sv4,3,1.5,40,0.0441,43.0,1
+177,Gulosa (portas abertas),N3,Sv4,3,1.5,9,0.0236,43,1
+178,Custo Uniforme,C3,P4,0,3.0,17,0.0423,10.0,1
+178,A* (h nula),C3,P4,0,3.0,17,0.0479,10.0,1
+178,A* (linha reta),C3,P4,0,3.0,6,0.0222,10.0,1
+178,A* (portas abertas),C3,P4,0,3.0,5,0.0139,10.0,1
+178,A* (portas abertas) + pré-cálculo,C3,P4,0,3.0,35,0.0364,10.0,1
+178,Gulosa (portas abertas),C3,P4,0,3.0,5,0.0155,10,1
+179,Custo Uniforme,S3,S1,3,1.5,27,0.0545,60.0,1
+179,A* (h nula),S3,S1,3,1.5,27,0.0477,60.0,1
+179,A* (linha reta),S3,S1,3,1.5,23,0.0593,60.0,1
+179,A* (portas abertas),S3,S1,3,1.5,18,0.0381,60.0,1
+179,A* (portas abertas) + pré-cálculo,S3,S1,3,1.5,48,0.0619,60.0,1
+179,Gulosa (portas abertas),S3,S1,3,1.5,13,0.0406,60,1
+180,Custo Uniforme,Ses3,C3,1,1.5,19,0.0411,37.0,1
+180,A* (h nula),Ses3,C3,1,1.5,19,0.0378,37.0,1
+180,A* (linha reta),Ses3,C3,1,1.5,9,0.0711,37.0,1
+180,A* (portas abertas),Ses3,C3,1,1.5,9,0.0223,37.0,1
+180,A* (portas abertas) + pré-cálculo,Ses3,C3,1,1.5,39,0.0452,37.0,1
+180,Gulosa (portas abertas),Ses3,C3,1,1.5,9,0.0226,37,1
+181,Custo Uniforme,S1,S3,2,2.0,23,0.0491,24.0,1
+181,A* (h nula),S1,S3,2,2.0,23,0.0475,24.0,1
+181,A* (linha reta),S1,S3,2,2.0,9,0.0304,24.0,1
+181,A* (portas abertas),S1,S3,2,2.0,9,0.0226,24.0,1
+181,A* (portas abertas) + pré-cálculo,S1,S3,2,2.0,39,0.0448,24.0,1
+181,Gulosa (portas abertas),S1,S3,2,2.0,13,0.0332,24,1
+182,Custo Uniforme,P4,S1,3,1.5,22,0.0501,36.0,1
+182,A* (h nula),P4,S1,3,1.5,22,0.045,36.0,1
+182,A* (linha reta),P4,S1,3,1.5,11,0.0377,36.0,1
+182,A* (portas abertas),P4,S1,3,1.5,9,0.0224,36.0,1
+182,A* (portas abertas) + pré-cálculo,P4,S1,3,1.5,39,0.0452,36.0,1
+182,Gulosa (portas abertas),P4,S1,3,1.5,10,0.0262,36,1
+183,Custo Uniforme,C8,P4,1,2.0,6,0.0131,9.0,1
+183,A* (h nula),C8,P4,1,2.0,6,0.0125,9.0,1
+183,A* (linha reta),C8,P4,1,2.0,3,0.0113,9.0,1
+183,A* (portas abertas),C8,P4,1,2.0,3,0.0071,9.0,1
+183,A* (portas abertas) + pré-cálculo,C8,P4,1,2.0,33,0.0321,9.0,1
+183,Gulosa (portas abertas),C8,P4,1,2.0,3,0.0088,9,1
+184,Custo Uniforme,C6,Ses3,0,1.5,22,0.0937,29.0,1
+184,A* (h nula),C6,Ses3,0,1.5,22,0.0541,29.0,1
+184,A* (linha reta),C6,Ses3,0,1.5,7,0.0261,29.0,1
+184,A* (portas abertas),C6,Ses3,0,1.5,6,0.0166,29.0,1
+184,A* (portas abertas) + pré-cálculo,C6,Ses3,0,1.5,36,0.0522,29.0,1
+184,Gulosa (portas abertas),C6,Ses3,0,1.5,6,0.0186,29,1
+185,Custo Uniforme,P5,C8,3,2.0,22,0.0524,20.0,1
+185,A* (h nula),P5,C8,3,2.0,22,0.0518,20.0,1
+185,A* (linha reta),P5,C8,3,2.0,10,0.0317,20.0,1
+185,A* (portas abertas),P5,C8,3,2.0,6,0.0162,20.0,1
+185,A* (portas abertas) + pré-cálculo,P5,C8,3,2.0,36,0.0383,20.0,1
+185,Gulosa (portas abertas),P5,C8,3,2.0,6,0.0175,20,1
+186,Custo Uniforme,P4,C6,1,2.0,5,0.0119,8.0,1
+186,A* (h nula),P4,C6,1,2.0,5,0.0117,8.0,1
+186,A* (linha reta),P4,C6,1,2.0,3,0.0092,8.0,1
+186,A* (portas abertas),P4,C6,1,2.0,3,0.0073,8.0,1
+186,A* (portas abertas) + pré-cálculo,P4,C6,1,2.0,33,0.0308,8.0,1
+186,Gulosa (portas abertas),P4,C6,1,2.0,3,0.0084,8,1
+187,Custo Uniforme,S3,S1,2,1.5,21,0.0438,32.0,1
+187,A* (h nula),S3,S1,2,1.5,21,0.0424,32.0,1
+187,A* (linha reta),S3,S1,2,1.5,10,0.0304,32.0,1
+187,A* (portas abertas),S3,S1,2,1.5,8,0.0216,32.0,1
+187,A* (portas abertas) + pré-cálculo,S3,S1,2,1.5,38,0.0447,32.0,1
+187,Gulosa (portas abertas),S3,S1,2,1.5,6,0.0176,32,1
+188,Custo Uniforme,P3,Sv3,3,3.0,3,0.008,2.0,1
+188,A* (h nula),P3,Sv3,3,3.0,3,0.0074,2.0,1
+188,A* (linha reta),P3,Sv3,3,3.0,2,0.0111,2.0,1
+188,A* (portas abertas),P3,Sv3,3,3.0,2,0.0058,2.0,1
+188,A* (portas abertas) + pré-cálculo,P3,Sv3,3,3.0,32,0.0291,2.0,1
+188,Gulosa (portas abertas),P3,Sv3,3,3.0,2,0.0063,2,1
+189,Custo Uniforme,P1,Sv4,2,1.5,28,0.0622,48.0,1
+189,A* (h nula),P1,Sv4,2,1.5,28,0.0565,48.0,1
+189,A* (linha reta),P1,Sv4,2,1.5,16,0.0509,48.0,1
+189,A* (portas abertas),P1,Sv4,2,1.5,10,0.0256,48.0,1
+189,A* (portas abertas) + pré-cálculo,P1,Sv4,2,1.5,40,0.0472,48.0,1
+189,Gulosa (portas abertas),P1,Sv4,2,1.5,12,0.0283,48,1
+190,Custo Uniforme,S3,N1,3,1.5,22,0.0451,41.0,1
+190,A* (h nula),S3,N1,3,1.5,22,0.046,41.0,1
+190,A* (linha reta),S3,N1,3,1.5,7,0.0239,41.0,1
+190,A* (portas abertas),S3,N1,3,1.5,7,0.0186,41.0,1
+190,A* (portas abertas) + pré-cálculo,S3,N1,3,1.5,37,0.0421,41.0,1
+190,Gulosa (portas abertas),S3,N1,3,1.5,7,0.0197,41,1
+191,Custo Uniforme,B1,Ses3,2,1.5,28,0.0572,54.0,1
+191,A* (h nula),B1,Ses3,2,1.5,28,0.0733,54.0,1
+191,A* (linha reta),B1,Ses3,2,1.5,21,0.0588,54.0,1
+191,A* (portas abertas),B1,Ses3,2,1.5,18,0.1665,54.0,1
+191,A* (portas abertas) + pré-cálculo,B1,Ses3,2,1.5,48,0.0705,54.0,1
+191,Gulosa (portas abertas),B1,Ses3,2,1.5,17,0.0439,54,1
+192,Custo Uniforme,C5,P3,1,1.5,17,0.0394,19.0,1
+192,A* (h nula),C5,P3,1,1.5,17,0.0426,19.0,1
+192,A* (linha reta),C5,P3,1,1.5,6,0.0243,19.0,1
+192,A* (portas abertas),C5,P3,1,1.5,5,0.0132,19.0,1
+192,A* (portas abertas) + pré-cálculo,C5,P3,1,1.5,35,0.0405,19.0,1
+192,Gulosa (portas abertas),C5,P3,1,1.5,5,0.017,19,1
+193,Custo Uniforme,C6,P2,1,2.0,6,0.0161,8.0,1
+193,A* (h nula),C6,P2,1,2.0,6,0.0149,8.0,1
+193,A* (linha reta),C6,P2,1,2.0,3,0.012,8.0,1
+193,A* (portas abertas),C6,P2,1,2.0,3,0.0086,8.0,1
+193,A* (portas abertas) + pré-cálculo,C6,P2,1,2.0,33,0.0341,8.0,1
+193,Gulosa (portas abertas),C6,P2,1,2.0,3,0.01,8,1
+194,Custo Uniforme,C2,R2,3,2.0,9,0.0231,11.0,1
+194,A* (h nula),C2,R2,3,2.0,9,0.021,11.0,1
+194,A* (linha reta),C2,R2,3,2.0,3,0.0118,11.0,1
+194,A* (portas abertas),C2,R2,3,2.0,3,0.0081,11.0,1
+194,A* (portas abertas) + pré-cálculo,C2,R2,3,2.0,33,0.0319,11.0,1
+194,Gulosa (portas abertas),C2,R2,3,2.0,3,0.0087,11,1
+195,Custo Uniforme,P1,Sv4,0,3.0,29,0.0588,25.0,1
+195,A* (h nula),P1,Sv4,0,3.0,29,0.0957,25.0,1
+195,A* (linha reta),P1,Sv4,0,3.0,17,0.0507,25.0,1
+195,A* (portas abertas),P1,Sv4,0,3.0,12,0.0336,25.0,1
+195,A* (portas abertas) + pré-cálculo,P1,Sv4,0,3.0,42,0.0538,25.0,1
+195,Gulosa (portas abertas),P1,Sv4,0,3.0,10,0.0307,26,0
+196,Custo Uniforme,C3,Sv4,3,3.0,20,0.0442,19.0,1
+196,A* (h nula),C3,Sv4,3,3.0,20,0.0419,19.0,1
+196,A* (linha reta),C3,Sv4,3,3.0,7,0.0221,19.0,1
+196,A* (portas abertas),C3,Sv4,3,3.0,7,0.0174,19.0,1
+196,A* (portas abertas) + pré-cálculo,C3,Sv4,3,3.0,37,0.0369,19.0,1
+196,Gulosa (portas abertas),C3,Sv4,3,3.0,7,0.0178,19,1
+197,Custo Uniforme,C3,P1,0,3.0,7,0.0168,6.0,1
+197,A* (h nula),C3,P1,0,3.0,7,0.0177,6.0,1
+197,A* (linha reta),C3,P1,0,3.0,3,0.0115,6.0,1
+197,A* (portas abertas),C3,P1,0,3.0,3,0.0081,6.0,1
+197,A* (portas abertas) + pré-cálculo,C3,P1,0,3.0,33,0.0425,6.0,1
+197,Gulosa (portas abertas),C3,P1,0,3.0,3,0.0101,6,1
+198,Custo Uniforme,B2,C4,3,3.0,12,0.0269,14.0,1
+198,A* (h nula),B2,C4,3,3.0,12,0.0261,14.0,1
+198,A* (linha reta),B2,C4,3,3.0,7,0.0211,14.0,1
+198,A* (portas abertas),B2,C4,3,3.0,6,0.0136,14.0,1
+198,A* (portas abertas) + pré-cálculo,B2,C4,3,3.0,36,0.0341,14.0,1
+198,Gulosa (portas abertas),B2,C4,3,3.0,6,0.0153,14,1
+199,Custo Uniforme,C2,C1,1,1.5,2,0.0042,7.0,1
+199,A* (h nula),C2,C1,1,1.5,2,0.0044,7.0,1
+199,A* (linha reta),C2,C1,1,1.5,2,0.0055,7.0,1
+199,A* (portas abertas),C2,C1,1,1.5,2,0.0038,7.0,1
+199,A* (portas abertas) + pré-cálculo,C2,C1,1,1.5,32,0.0266,7.0,1
+199,Gulosa (portas abertas),C2,C1,1,1.5,2,0.0084,7,1
+200,Custo Uniforme,C4,S1,3,2.0,8,0.0221,11.0,1
+200,A* (h nula),C4,S1,3,2.0,8,0.0176,11.0,1
+200,A* (linha reta),C4,S1,3,2.0,5,0.015,11.0,1
+200,A* (portas abertas),C4,S1,3,2.0,3,0.0074,11.0,1
+200,A* (portas abertas) + pré-cálculo,C4,S1,3,2.0,33,0.0307,11.0,1
+200,Gulosa (portas abertas),C4,S1,3,2.0,3,0.0088,11,1
+201,Custo Uniforme,N1,P2,1,1.5,22,0.0492,41.0,1
+201,A* (h nula),N1,P2,1,1.5,22,0.0453,41.0,1
+201,A* (linha reta),N1,P2,1,1.5,14,0.0396,41.0,1
+201,A* (portas abertas),N1,P2,1,1.5,13,0.0327,41.0,1
+201,A* (portas abertas) + pré-cálculo,N1,P2,1,1.5,43,0.0546,41.0,1
+201,Gulosa (portas abertas),N1,P2,1,1.5,5,0.014,41,1
+202,Custo Uniforme,C1,C7,0,2.0,25,0.0497,31.0,1
+202,A* (h nula),C1,C7,0,2.0,25,0.0494,31.0,1
+202,A* (linha reta),C1,C7,0,2.0,8,0.0303,31.0,1
+202,A* (portas abertas),C1,C7,0,2.0,8,0.0225,31.0,1
+202,A* (portas abertas) + pré-cálculo,C1,C7,0,2.0,38,0.0445,31.0,1
+202,Gulosa (portas abertas),C1,C7,0,2.0,8,0.0317,31,1
+203,Custo Uniforme,P1,Sv3,0,3.0,12,0.0265,10.0,1
+203,A* (h nula),P1,Sv3,0,3.0,12,0.0305,10.0,1
+203,A* (linha reta),P1,Sv3,0,3.0,5,0.0165,10.0,1
+203,A* (portas abertas),P1,Sv3,0,3.0,5,0.0128,10.0,1
+203,A* (portas abertas) + pré-cálculo,P1,Sv3,0,3.0,35,0.0363,10.0,1
+203,Gulosa (portas abertas),P1,Sv3,0,3.0,5,0.016,10,1
+204,Custo Uniforme,Ses2,C5,3,1.5,6,0.0142,20.0,1
+204,A* (h nula),Ses2,C5,3,1.5,6,0.0198,20.0,1
+204,A* (linha reta),Ses2,C5,3,1.5,4,0.0127,20.0,1
+204,A* (portas abertas),Ses2,C5,3,1.5,4,0.0085,20.0,1
+204,A* (portas abertas) + pré-cálculo,Ses2,C5,3,1.5,34,0.0319,20.0,1
+204,Gulosa (portas abertas),Ses2,C5,3,1.5,4,0.011,20,1
+205,Custo Uniforme,B2,S3,3,2.0,6,0.0131,13.0,1
+205,A* (h nula),B2,S3,3,2.0,6,0.0118,13.0,1
+205,A* (linha reta),B2,S3,3,2.0,3,0.0072,13.0,1
+205,A* (portas abertas),B2,S3,3,2.0,3,0.0059,13.0,1
+205,A* (portas abertas) + pré-cálculo,B2,S3,3,2.0,33,0.0288,13.0,1
+205,Gulosa (portas abertas),B2,S3,3,2.0,3,0.0076,13,1
+206,Custo Uniforme,C5,N1,2,1.5,24,0.059,32.0,1
+206,A* (h nula),C5,N1,2,1.5,24,0.0535,32.0,1
+206,A* (linha reta),C5,N1,2,1.5,8,0.0216,32.0,1
+206,A* (portas abertas),C5,N1,2,1.5,6,0.015,32.0,1
+206,A* (portas abertas) + pré-cálculo,C5,N1,2,1.5,36,0.0388,32.0,1
+206,Gulosa (portas abertas),C5,N1,2,1.5,6,0.0161,32,1
+207,Custo Uniforme,S1,P1,1,3.0,9,0.0239,10.0,1
+207,A* (h nula),S1,P1,1,3.0,9,0.0219,10.0,1
+207,A* (linha reta),S1,P1,1,3.0,6,0.0206,10.0,1
+207,A* (portas abertas),S1,P1,1,3.0,6,0.0159,10.0,1
+207,A* (portas abertas) + pré-cálculo,S1,P1,1,3.0,36,0.0379,10.0,1
+207,Gulosa (portas abertas),S1,P1,1,3.0,4,0.0107,10,1
+208,Custo Uniforme,Ses2,N3,0,2.0,11,0.0256,19.0,1
+208,A* (h nula),Ses2,N3,0,2.0,11,0.0263,19.0,1
+208,A* (linha reta),Ses2,N3,0,2.0,5,0.0145,19.0,1
+208,A* (portas abertas),Ses2,N3,0,2.0,5,0.0107,19.0,1
+208,A* (portas abertas) + pré-cálculo,Ses2,N3,0,2.0,35,0.0902,19.0,1
+208,Gulosa (portas abertas),Ses2,N3,0,2.0,5,0.017,19,1
+209,Custo Uniforme,B2,P2,0,1.5,11,0.0256,22.0,1
+209,A* (h nula),B2,P2,0,1.5,11,0.0227,22.0,1
+209,A* (linha reta),B2,P2,0,1.5,6,0.0216,22.0,1
+209,A* (portas abertas),B2,P2,0,1.5,5,0.0143,22.0,1
+209,A* (portas abertas) + pré-cálculo,B2,P2,0,1.5,35,0.0376,22.0,1
+209,Gulosa (portas abertas),B2,P2,0,1.5,5,0.0149,22,1
+210,Custo Uniforme,C7,C5,0,3.0,6,0.0137,8.0,1
+210,A* (h nula),C7,C5,0,3.0,6,0.0125,8.0,1
+210,A* (linha reta),C7,C5,0,3.0,3,0.0107,8.0,1
+210,A* (portas abertas),C7,C5,0,3.0,3,0.0074,8.0,1
+210,A* (portas abertas) + pré-cálculo,C7,C5,0,3.0,33,0.0384,8.0,1
+210,Gulosa (portas abertas),C7,C5,0,3.0,3,0.0092,8,1
+211,Custo Uniforme,N1,N2,2,1.5,4,0.0086,14.0,1
+211,A* (h nula),N1,N2,2,1.5,4,0.0076,14.0,1
+211,A* (linha reta),N1,N2,2,1.5,2,0.0073,14.0,1
+211,A* (portas abertas),N1,N2,2,1.5,2,0.0049,14.0,1
+211,A* (portas abertas) + pré-cálculo,N1,N2,2,1.5,32,0.0257,14.0,1
+211,Gulosa (portas abertas),N1,N2,2,1.5,2,0.0073,14,1
+212,Custo Uniforme,C7,Ses1,2,1.5,26,0.0626,49.0,1
+212,A* (h nula),C7,Ses1,2,1.5,26,0.0557,49.0,1
+212,A* (linha reta),C7,Ses1,2,1.5,9,0.0316,49.0,1
+212,A* (portas abertas),C7,Ses1,2,1.5,9,0.0225,49.0,1
+212,A* (portas abertas) + pré-cálculo,C7,Ses1,2,1.5,39,0.0459,49.0,1
+212,Gulosa (portas abertas),C7,Ses1,2,1.5,9,0.024,49,1
+213,Custo Uniforme,Ses1,Ses2,0,1.5,29,0.1069,55.0,1
+213,A* (h nula),Ses1,Ses2,0,1.5,29,0.0602,55.0,1
+213,A* (linha reta),Ses1,Ses2,0,1.5,10,0.0355,55.0,1
+213,A* (portas abertas),Ses1,Ses2,0,1.5,10,0.0294,55.0,1
+213,A* (portas abertas) + pré-cálculo,Ses1,Ses2,0,1.5,40,0.046,55.0,1
+213,Gulosa (portas abertas),Ses1,Ses2,0,1.5,10,0.0285,55,1
+214,Custo Uniforme,Sv1,C6,0,2.0,22,0.0482,27.0,1
+214,A* (h nula),Sv1,C6,0,2.0,22,0.0506,27.0,1
+214,A* (linha reta),Sv1,C6,0,2.0,9,0.0308,27.0,1
+214,A* (portas abertas),Sv1,C6,0,2.0,8,0.0205,27.0,1
+214,A* (portas abertas) + pré-cálculo,Sv1,C6,0,2.0,38,0.0494,27.0,1
+214,Gulosa (portas abertas),Sv1,C6,0,2.0,8,0.0229,27,1
+215,Custo Uniforme,S3,P2,3,2.0,27,0.0589,,1
+215,A* (h nula),S3,P2,3,2.0,27,0.0544,,1
+215,A* (linha reta),S3,P2,3,2.0,27,0.0713,,1
+215,A* (portas abertas),S3,P2,3,2.0,27,0.059,,1
+215,A* (portas abertas) + pré-cálculo,S3,P2,3,2.0,57,0.1467,,1
+215,Gulosa (portas abertas),S3,P2,3,2.0,27,0.0619,,1
+216,Custo Uniforme,C3,Sv4,3,3.0,22,0.0502,19.0,1
+216,A* (h nula),C3,Sv4,3,3.0,22,0.0481,19.0,1
+216,A* (linha reta),C3,Sv4,3,3.0,8,0.0268,19.0,1
+216,A* (portas abertas),C3,Sv4,3,3.0,7,0.0202,19.0,1
+216,A* (portas abertas) + pré-cálculo,C3,Sv4,3,3.0,37,0.0424,19.0,1
+216,Gulosa (portas abertas),C3,Sv4,3,3.0,8,0.0221,19,1
+217,Custo Uniforme,Ses2,C3,1,2.0,16,0.0367,25.0,1
+217,A* (h nula),Ses2,C3,1,2.0,16,0.0433,25.0,1
+217,A* (linha reta),Ses2,C3,1,2.0,7,0.021,25.0,1
+217,A* (portas abertas),Ses2,C3,1,2.0,7,0.019,25.0,1
+217,A* (portas abertas) + pré-cálculo,Ses2,C3,1,2.0,37,0.0419,25.0,1
+217,Gulosa (portas abertas),Ses2,C3,1,2.0,7,0.0191,25,1
+218,Custo Uniforme,P2,N2,0,3.0,21,0.046,13.0,1
+218,A* (h nula),P2,N2,0,3.0,21,0.0435,13.0,1
+218,A* (linha reta),P2,N2,0,3.0,8,0.0225,13.0,1
+218,A* (portas abertas),P2,N2,0,3.0,8,0.0183,13.0,1
+218,A* (portas abertas) + pré-cálculo,P2,N2,0,3.0,38,0.0421,13.0,1
+218,Gulosa (portas abertas),P2,N2,0,3.0,7,0.0183,13,1
+219,Custo Uniforme,C5,N3,1,2.0,15,0.1161,13.0,1
+219,A* (h nula),C5,N3,1,2.0,15,0.039,13.0,1
+219,A* (linha reta),C5,N3,1,2.0,4,0.0151,13.0,1
+219,A* (portas abertas),C5,N3,1,2.0,4,0.0105,13.0,1
+219,A* (portas abertas) + pré-cálculo,C5,N3,1,2.0,34,0.0329,13.0,1
+219,Gulosa (portas abertas),C5,N3,1,2.0,4,0.0114,13,1
+220,Custo Uniforme,C1,S1,0,2.0,12,0.0281,16.0,1
+220,A* (h nula),C1,S1,0,2.0,12,0.0268,16.0,1
+220,A* (linha reta),C1,S1,0,2.0,6,0.0213,16.0,1
+220,A* (portas abertas),C1,S1,0,2.0,4,0.0114,16.0,1
+220,A* (portas abertas) + pré-cálculo,C1,S1,0,2.0,34,0.0337,16.0,1
+220,Gulosa (portas abertas),C1,S1,0,2.0,4,0.0134,16,1
+221,Custo Uniforme,P5,N1,1,1.5,16,0.0511,24.0,1
+221,A* (h nula),P5,N1,1,1.5,16,0.0414,24.0,1
+221,A* (linha reta),P5,N1,1,1.5,5,0.0163,24.0,1
+221,A* (portas abertas),P5,N1,1,1.5,4,0.0095,24.0,1
+221,A* (portas abertas) + pré-cálculo,P5,N1,1,1.5,34,0.0301,24.0,1
+221,Gulosa (portas abertas),P5,N1,1,1.5,4,0.01,24,1
+222,Custo Uniforme,C1,C7,0,1.5,25,0.0541,43.0,1
+222,A* (h nula),C1,C7,0,1.5,25,0.0567,43.0,1
+222,A* (linha reta),C1,C7,0,1.5,8,0.0294,43.0,1
+222,A* (portas abertas),C1,C7,0,1.5,8,0.0248,43.0,1
+222,A* (portas abertas) + pré-cálculo,C1,C7,0,1.5,38,0.0464,43.0,1
+222,Gulosa (portas abertas),C1,C7,0,1.5,8,0.0244,43,1
+223,Custo Uniforme,C2,P1,3,1.5,2,0.0093,4.0,1
+223,A* (h nula),C2,P1,3,1.5,2,0.0065,4.0,1
+223,A* (linha reta),C2,P1,3,1.5,2,0.0083,4.0,1
+223,A* (portas abertas),C2,P1,3,1.5,2,0.0095,4.0,1
+223,A* (portas abertas) + pré-cálculo,C2,P1,3,1.5,32,0.039,4.0,1
+223,Gulosa (portas abertas),C2,P1,3,1.5,2,0.0075,4,1
+224,Custo Uniforme,C3,P1,3,3.0,5,0.0135,6.0,1
+224,A* (h nula),C3,P1,3,3.0,5,0.0122,6.0,1
+224,A* (linha reta),C3,P1,3,3.0,3,0.0113,6.0,1
+224,A* (portas abertas),C3,P1,3,3.0,3,0.0086,6.0,1
+224,A* (portas abertas) + pré-cálculo,C3,P1,3,3.0,33,0.03,6.0,1
+224,Gulosa (portas abertas),C3,P1,3,3.0,3,0.0092,6,1
+225,Custo Uniforme,P5,Sv2,0,2.0,15,0.0404,15.0,1
+225,A* (h nula),P5,Sv2,0,2.0,15,0.0351,15.0,1
+225,A* (linha reta),P5,Sv2,0,2.0,8,0.0261,15.0,1
+225,A* (portas abertas),P5,Sv2,0,2.0,6,0.0148,15.0,1
+225,A* (portas abertas) + pré-cálculo,P5,Sv2,0,2.0,36,0.0375,15.0,1
+225,Gulosa (portas abertas),P5,Sv2,0,2.0,6,0.0154,15,1
+226,Custo Uniforme,C8,C7,2,3.0,20,0.0466,15.0,1
+226,A* (h nula),C8,C7,2,3.0,20,0.0417,15.0,1
+226,A* (linha reta),C8,C7,2,3.0,7,0.0224,15.0,1
+226,A* (portas abertas),C8,C7,2,3.0,7,0.017,15.0,1
+226,A* (portas abertas) + pré-cálculo,C8,C7,2,3.0,37,0.0475,15.0,1
+226,Gulosa (portas abertas),C8,C7,2,3.0,5,0.0123,15,1
+227,Custo Uniforme,C7,C5,3,1.5,4,0.0084,14.0,1
+227,A* (h nula),C7,C5,3,1.5,4,0.007,14.0,1
+227,A* (linha reta),C7,C5,3,1.5,3,0.0088,14.0,1
+227,A* (portas abertas),C7,C5,3,1.5,3,0.0058,14.0,1
+227,A* (portas abertas) + pré-cálculo,C7,C5,3,1.5,33,0.0267,14.0,1
+227,Gulosa (portas abertas),C7,C5,3,1.5,3,0.0074,14,1
+228,Custo Uniforme,C3,C8,1,1.5,12,0.0729,16.0,1
+228,A* (h nula),C3,C8,1,1.5,12,0.0302,16.0,1
+228,A* (linha reta),C3,C8,1,1.5,4,0.0131,16.0,1
+228,A* (portas abertas),C3,C8,1,1.5,4,0.0096,16.0,1
+228,A* (portas abertas) + pré-cálculo,C3,C8,1,1.5,34,0.029,16.0,1
+228,Gulosa (portas abertas),C3,C8,1,1.5,4,0.0107,16,1
+229,Custo Uniforme,N3,C7,1,3.0,9,0.0209,11.0,1
+229,A* (h nula),N3,C7,1,3.0,9,0.0191,11.0,1
+229,A* (linha reta),N3,C7,1,3.0,4,0.0113,11.0,1
+229,A* (portas abertas),N3,C7,1,3.0,4,0.0083,11.0,1
+229,A* (portas abertas) + pré-cálculo,N3,C7,1,3.0,34,0.026,11.0,1
+229,Gulosa (portas abertas),N3,C7,1,3.0,4,0.0096,11,1
+230,Custo Uniforme,C6,S1,0,3.0,23,0.0478,16.0,1
+230,A* (h nula),C6,S1,0,3.0,23,0.0547,16.0,1
+230,A* (linha reta),C6,S1,0,3.0,12,0.0338,16.0,1
+230,A* (portas abertas),C6,S1,0,3.0,6,0.0171,16.0,1
+230,A* (portas abertas) + pré-cálculo,C6,S1,0,3.0,36,0.0408,16.0,1
+230,Gulosa (portas abertas),C6,S1,0,3.0,6,0.0178,16,1
+231,Custo Uniforme,P2,B2,0,1.5,16,0.0388,22.0,1
+231,A* (h nula),P2,B2,0,1.5,16,0.0336,22.0,1
+231,A* (linha reta),P2,B2,0,1.5,7,0.022,22.0,1
+231,A* (portas abertas),P2,B2,0,1.5,5,0.0128,22.0,1
+231,A* (portas abertas) + pré-cálculo,P2,B2,0,1.5,35,0.0326,22.0,1
+231,Gulosa (portas abertas),P2,B2,0,1.5,5,0.0138,22,1
+232,Custo Uniforme,P3,Sv3,1,2.0,3,0.0077,3.0,1
+232,A* (h nula),P3,Sv3,1,2.0,3,0.0065,3.0,1
+232,A* (linha reta),P3,Sv3,1,2.0,2,0.0052,3.0,1
+232,A* (portas abertas),P3,Sv3,1,2.0,2,0.004,3.0,1
+232,A* (portas abertas) + pré-cálculo,P3,Sv3,1,2.0,32,0.0281,3.0,1
+232,Gulosa (portas abertas),P3,Sv3,1,2.0,2,0.0053,3,1
+233,Custo Uniforme,Sv4,N2,0,2.0,22,0.0939,31.0,1
+233,A* (h nula),Sv4,N2,0,2.0,22,0.0466,31.0,1
+233,A* (linha reta),Sv4,N2,0,2.0,13,0.0368,31.0,1
+233,A* (portas abertas),Sv4,N2,0,2.0,10,0.0241,31.0,1
+233,A* (portas abertas) + pré-cálculo,Sv4,N2,0,2.0,40,0.0455,31.0,1
+233,Gulosa (portas abertas),Sv4,N2,0,2.0,9,0.0253,32,0
+234,Custo Uniforme,C6,C2,0,1.5,21,0.0468,29.0,1
+234,A* (h nula),C6,C2,0,1.5,21,0.0458,29.0,1
+234,A* (linha reta),C6,C2,0,1.5,6,0.0233,29.0,1
+234,A* (portas abertas),C6,C2,0,1.5,6,0.0168,29.0,1
+234,A* (portas abertas) + pré-cálculo,C6,C2,0,1.5,36,0.0387,29.0,1
+234,Gulosa (portas abertas),C6,C2,0,1.5,6,0.0175,29,1
+235,Custo Uniforme,R2,Sv1,1,2.0,10,0.0247,17.0,1
+235,A* (h nula),R2,Sv1,1,2.0,10,0.0214,17.0,1
+235,A* (linha reta),R2,Sv1,1,2.0,5,0.0154,17.0,1
+235,A* (portas abertas),R2,Sv1,1,2.0,5,0.0107,17.0,1
+235,A* (portas abertas) + pré-cálculo,R2,Sv1,1,2.0,35,0.0362,17.0,1
+235,Gulosa (portas abertas),R2,Sv1,1,2.0,5,0.0132,17,1
+236,Custo Uniforme,P4,Sv2,1,3.0,25,0.0566,18.0,1
+236,A* (h nula),P4,Sv2,1,3.0,25,0.0539,18.0,1
+236,A* (linha reta),P4,Sv2,1,3.0,15,0.046,18.0,1
+236,A* (portas abertas),P4,Sv2,1,3.0,11,0.0288,18.0,1
+236,A* (portas abertas) + pré-cálculo,P4,Sv2,1,3.0,41,0.1148,18.0,1
+236,Gulosa (portas abertas),P4,Sv2,1,3.0,7,0.0191,18,1
+237,Custo Uniforme,C7,Ses2,0,1.5,3,0.0073,6.0,1
+237,A* (h nula),C7,Ses2,0,1.5,3,0.0068,6.0,1
+237,A* (linha reta),C7,Ses2,0,1.5,2,0.0081,6.0,1
+237,A* (portas abertas),C7,Ses2,0,1.5,2,0.0052,6.0,1
+237,A* (portas abertas) + pré-cálculo,C7,Ses2,0,1.5,32,0.0265,6.0,1
+237,Gulosa (portas abertas),C7,Ses2,0,1.5,2,0.0061,6,1
+238,Custo Uniforme,S1,R2,2,2.0,16,0.0449,22.0,1
+238,A* (h nula),S1,R2,2,2.0,16,0.0339,22.0,1
+238,A* (linha reta),S1,R2,2,2.0,7,0.0228,22.0,1
+238,A* (portas abertas),S1,R2,2,2.0,7,0.0174,22.0,1
+238,A* (portas abertas) + pré-cálculo,S1,R2,2,2.0,37,0.0387,22.0,1
+238,Gulosa (portas abertas),S1,R2,2,2.0,5,0.0141,22,1
+239,Custo Uniforme,N1,C3,0,1.5,7,0.0163,17.0,1
+239,A* (h nula),N1,C3,0,1.5,7,0.0151,17.0,1
+239,A* (linha reta),N1,C3,0,1.5,4,0.0117,17.0,1
+239,A* (portas abertas),N1,C3,0,1.5,3,0.0065,17.0,1
+239,A* (portas abertas) + pré-cálculo,N1,C3,0,1.5,33,0.0292,17.0,1
+239,Gulosa (portas abertas),N1,C3,0,1.5,3,0.0084,17,1
+240,Custo Uniforme,C7,B2,1,1.5,2,0.0045,4.0,1
+240,A* (h nula),C7,B2,1,1.5,2,0.0039,4.0,1
+240,A* (linha reta),C7,B2,1,1.5,2,0.0066,4.0,1
+240,A* (portas abertas),C7,B2,1,1.5,2,0.0055,4.0,1
+240,A* (portas abertas) + pré-cálculo,C7,B2,1,1.5,32,0.0259,4.0,1
+240,Gulosa (portas abertas),C7,B2,1,1.5,2,0.0054,4,1
+241,Custo Uniforme,Sv1,N1,3,3.0,2,0.0042,3.0,1
+241,A* (h nula),Sv1,N1,3,3.0,2,0.0034,3.0,1
+241,A* (linha reta),Sv1,N1,3,3.0,2,0.005,3.0,1
+241,A* (portas abertas),Sv1,N1,3,3.0,2,0.0032,3.0,1
+241,A* (portas abertas) + pré-cálculo,Sv1,N1,3,3.0,32,0.0253,3.0,1
+241,Gulosa (portas abertas),Sv1,N1,3,3.0,2,0.0042,3,1
+242,Custo Uniforme,C8,C1,1,2.0,20,0.0478,22.0,1
+242,A* (h nula),C8,C1,1,2.0,20,0.043,22.0,1
+242,A* (linha reta),C8,C1,1,2.0,6,0.0761,22.0,1
+242,A* (portas abertas),C8,C1,1,2.0,5,0.0205,22.0,1
+242,A* (portas abertas) + pré-cálculo,C8,C1,1,2.0,35,0.0333,22.0,1
+242,Gulosa (portas abertas),C8,C1,1,2.0,4,0.0123,22,1
+243,Custo Uniforme,P5,P3,0,2.0,8,0.0219,11.0,1
+243,A* (h nula),P5,P3,0,2.0,8,0.0274,11.0,1
+243,A* (linha reta),P5,P3,0,2.0,4,0.0158,11.0,1
+243,A* (portas abertas),P5,P3,0,2.0,4,0.0104,11.0,1
+243,A* (portas abertas) + pré-cálculo,P5,P3,0,2.0,34,0.0324,11.0,1
+243,Gulosa (portas abertas),P5,P3,0,2.0,4,0.0113,11,1
+244,Custo Uniforme,C2,Ses3,3,3.0,24,0.0561,22.0,1
+244,A* (h nula),C2,Ses3,3,3.0,24,0.0528,22.0,1
+244,A* (linha reta),C2,Ses3,3,3.0,14,0.0433,22.0,1
+244,A* (portas abertas),C2,Ses3,3,3.0,10,0.0249,22.0,1
+244,A* (portas abertas) + pré-cálculo,C2,Ses3,3,3.0,40,0.0501,22.0,1
+244,Gulosa (portas abertas),C2,Ses3,3,3.0,16,0.0385,22,1
+245,Custo Uniforme,P5,C1,1,3.0,18,0.0441,14.0,1
+245,A* (h nula),P5,C1,1,3.0,18,0.045,14.0,1
+245,A* (linha reta),P5,C1,1,3.0,6,0.021,14.0,1
+245,A* (portas abertas),P5,C1,1,3.0,5,0.0132,14.0,1
+245,A* (portas abertas) + pré-cálculo,P5,C1,1,3.0,35,0.0341,14.0,1
+245,Gulosa (portas abertas),P5,C1,1,3.0,5,0.0125,14,1
+246,Custo Uniforme,C7,P1,2,2.0,28,0.1016,,1
+246,A* (h nula),C7,P1,2,2.0,28,0.0577,,1
+246,A* (linha reta),C7,P1,2,2.0,28,0.0748,,1
+246,A* (portas abertas),C7,P1,2,2.0,28,0.0625,,1
+246,A* (portas abertas) + pré-cálculo,C7,P1,2,2.0,58,0.0833,,1
+246,Gulosa (portas abertas),C7,P1,2,2.0,28,0.0614,,1
+247,Custo Uniforme,B2,C8,2,1.5,12,0.0268,26.0,1
+247,A* (h nula),B2,C8,2,1.5,12,0.0251,26.0,1
+247,A* (linha reta),B2,C8,2,1.5,4,0.0114,26.0,1
+247,A* (portas abertas),B2,C8,2,1.5,4,0.0078,26.0,1
+247,A* (portas abertas) + pré-cálculo,B2,C8,2,1.5,34,0.0305,26.0,1
+247,Gulosa (portas abertas),B2,C8,2,1.5,4,0.011,26,1
+248,Custo Uniforme,Sv2,Ses2,2,2.0,14,0.0307,20.0,1
+248,A* (h nula),Sv2,Ses2,2,2.0,14,0.0291,20.0,1
+248,A* (linha reta),Sv2,Ses2,2,2.0,6,0.0165,20.0,1
+248,A* (portas abertas),Sv2,Ses2,2,2.0,6,0.0144,20.0,1
+248,A* (portas abertas) + pré-cálculo,Sv2,Ses2,2,2.0,36,0.036,20.0,1
+248,Gulosa (portas abertas),Sv2,Ses2,2,2.0,6,0.0169,20,1
+249,Custo Uniforme,Ses1,N3,1,2.0,21,0.0448,39.0,1
+249,A* (h nula),Ses1,N3,1,2.0,21,0.0434,39.0,1
+249,A* (linha reta),Ses1,N3,1,2.0,14,0.0522,39.0,1
+249,A* (portas abertas),Ses1,N3,1,2.0,12,0.0302,39.0,1
+249,A* (portas abertas) + pré-cálculo,Ses1,N3,1,2.0,42,0.0598,39.0,1
+249,Gulosa (portas abertas),Ses1,N3,1,2.0,9,0.0236,39,1
+250,Custo Uniforme,Sv3,C4,3,3.0,9,0.0209,8.0,1
+250,A* (h nula),Sv3,C4,3,3.0,9,0.0244,8.0,1
+250,A* (linha reta),Sv3,C4,3,3.0,4,0.0155,8.0,1
+250,A* (portas abertas),Sv3,C4,3,3.0,4,0.0094,8.0,1
+250,A* (portas abertas) + pré-cálculo,Sv3,C4,3,3.0,34,0.0372,8.0,1
+250,Gulosa (portas abertas),Sv3,C4,3,3.0,4,0.0108,8,1
+251,Custo Uniforme,Sv3,N2,3,1.5,24,0.0516,39.0,1
+251,A* (h nula),Sv3,N2,3,1.5,24,0.0501,39.0,1
+251,A* (linha reta),Sv3,N2,3,1.5,15,0.0453,39.0,1
+251,A* (portas abertas),Sv3,N2,3,1.5,8,0.0192,39.0,1
+251,A* (portas abertas) + pré-cálculo,Sv3,N2,3,1.5,38,0.0435,39.0,1
+251,Gulosa (portas abertas),Sv3,N2,3,1.5,9,0.0223,39,1
+252,Custo Uniforme,B2,P5,1,2.0,15,0.0351,22.0,1
+252,A* (h nula),B2,P5,1,2.0,15,0.033,22.0,1
+252,A* (linha reta),B2,P5,1,2.0,9,0.0263,22.0,1
+252,A* (portas abertas),B2,P5,1,2.0,7,0.0204,22.0,1
+252,A* (portas abertas) + pré-cálculo,B2,P5,1,2.0,37,0.0381,22.0,1
+252,Gulosa (portas abertas),B2,P5,1,2.0,7,0.0192,22,1
+253,Custo Uniforme,C1,R1,2,1.5,24,0.062,44.0,1
+253,A* (h nula),C1,R1,2,1.5,24,0.0492,44.0,1
+253,A* (linha reta),C1,R1,2,1.5,15,0.0477,44.0,1
+253,A* (portas abertas),C1,R1,2,1.5,8,0.0234,44.0,1
+253,A* (portas abertas) + pré-cálculo,C1,R1,2,1.5,38,0.0466,44.0,1
+253,Gulosa (portas abertas),C1,R1,2,1.5,8,0.0267,44,1
+254,Custo Uniforme,C3,N2,2,1.5,16,0.0348,21.0,1
+254,A* (h nula),C3,N2,2,1.5,16,0.0353,21.0,1
+254,A* (linha reta),C3,N2,2,1.5,6,0.0178,21.0,1
+254,A* (portas abertas),C3,N2,2,1.5,5,0.0125,21.0,1
+254,A* (portas abertas) + pré-cálculo,C3,N2,2,1.5,35,0.0367,21.0,1
+254,Gulosa (portas abertas),C3,N2,2,1.5,5,0.0129,21,1
+255,Custo Uniforme,Sv4,C1,0,2.0,27,0.0617,37.0,1
+255,A* (h nula),Sv4,C1,0,2.0,27,0.057,37.0,1
+255,A* (linha reta),Sv4,C1,0,2.0,15,0.0463,37.0,1
+255,A* (portas abertas),Sv4,C1,0,2.0,12,0.0296,37.0,1
+255,A* (portas abertas) + pré-cálculo,Sv4,C1,0,2.0,42,0.0554,37.0,1
+255,Gulosa (portas abertas),Sv4,C1,0,2.0,6,0.0161,38,0
+256,Custo Uniforme,P3,Ses2,1,1.5,29,0.0595,39.0,1
+256,A* (h nula),P3,Ses2,1,1.5,29,0.216,39.0,1
+256,A* (linha reta),P3,Ses2,1,1.5,9,0.0351,39.0,1
+256,A* (portas abertas),P3,Ses2,1,1.5,8,0.0232,39.0,1
+256,A* (portas abertas) + pré-cálculo,P3,Ses2,1,1.5,38,0.0436,39.0,1
+256,Gulosa (portas abertas),P3,Ses2,1,1.5,8,0.0246,39,1
+257,Custo Uniforme,Sv1,B2,3,3.0,21,0.0472,30.0,1
+257,A* (h nula),Sv1,B2,3,3.0,21,0.0438,30.0,1
+257,A* (linha reta),Sv1,B2,3,3.0,13,0.036,30.0,1
+257,A* (portas abertas),Sv1,B2,3,3.0,13,0.0301,30.0,1
+257,A* (portas abertas) + pré-cálculo,Sv1,B2,3,3.0,43,0.0546,30.0,1
+257,Gulosa (portas abertas),Sv1,B2,3,3.0,8,0.0228,30,1
+258,Custo Uniforme,N3,C1,1,1.5,25,0.0552,46.0,1
+258,A* (h nula),N3,C1,1,1.5,25,0.0516,46.0,1
+258,A* (linha reta),N3,C1,1,1.5,16,0.0424,46.0,1
+258,A* (portas abertas),N3,C1,1,1.5,9,0.0388,46.0,1
+258,A* (portas abertas) + pré-cálculo,N3,C1,1,1.5,39,0.0481,46.0,1
+258,Gulosa (portas abertas),N3,C1,1,1.5,7,0.0638,49,0
+259,Custo Uniforme,R2,N3,1,2.0,28,0.0559,40.0,1
+259,A* (h nula),R2,N3,1,2.0,28,0.0504,40.0,1
+259,A* (linha reta),R2,N3,1,2.0,18,0.0499,40.0,1
+259,A* (portas abertas),R2,N3,1,2.0,12,0.026,40.0,1
+259,A* (portas abertas) + pré-cálculo,R2,N3,1,2.0,42,0.0473,40.0,1
+259,Gulosa (portas abertas),R2,N3,1,2.0,9,0.0234,41,0
+260,Custo Uniforme,C4,R1,1,2.0,20,0.0451,24.0,1
+260,A* (h nula),C4,R1,1,2.0,20,0.0434,24.0,1
+260,A* (linha reta),C4,R1,1,2.0,7,0.0243,24.0,1
+260,A* (portas abertas),C4,R1,1,2.0,6,0.0136,24.0,1
+260,A* (portas abertas) + pré-cálculo,C4,R1,1,2.0,36,0.0353,24.0,1
+260,Gulosa (portas abertas),C4,R1,1,2.0,6,0.0151,24,1
+261,Custo Uniforme,P4,C4,3,1.5,20,0.0436,35.0,1
+261,A* (h nula),P4,C4,3,1.5,20,0.0419,35.0,1
+261,A* (linha reta),P4,C4,3,1.5,12,0.0368,35.0,1
+261,A* (portas abertas),P4,C4,3,1.5,11,0.0275,35.0,1
+261,A* (portas abertas) + pré-cálculo,P4,C4,3,1.5,41,0.0607,35.0,1
+261,Gulosa (portas abertas),P4,C4,3,1.5,13,0.0321,35,1
+262,Custo Uniforme,Ses1,Sv1,1,3.0,7,0.0178,11.0,1
+262,A* (h nula),Ses1,Sv1,1,3.0,7,0.0154,11.0,1
+262,A* (linha reta),Ses1,Sv1,1,3.0,5,0.0135,11.0,1
+262,A* (portas abertas),Ses1,Sv1,1,3.0,5,0.0139,11.0,1
+262,A* (portas abertas) + pré-cálculo,Ses1,Sv1,1,3.0,35,0.0398,11.0,1
+262,Gulosa (portas abertas),Ses1,Sv1,1,3.0,5,0.012,11,1
+263,Custo Uniforme,Sv1,Ses2,0,3.0,30,0.0652,27.0,1
+263,A* (h nula),Sv1,Ses2,0,3.0,30,0.059,27.0,1
+263,A* (linha reta),Sv1,Ses2,0,3.0,17,0.0514,27.0,1
+263,A* (portas abertas),Sv1,Ses2,0,3.0,10,0.0267,27.0,1
+263,A* (portas abertas) + pré-cálculo,Sv1,Ses2,0,3.0,40,0.0466,27.0,1
+263,Gulosa (portas abertas),Sv1,Ses2,0,3.0,10,0.0272,27,1
+264,Custo Uniforme,Sv1,N1,0,2.0,3,0.0068,4.0,1
+264,A* (h nula),Sv1,N1,0,2.0,3,0.006,4.0,1
+264,A* (linha reta),Sv1,N1,0,2.0,2,0.0062,4.0,1
+264,A* (portas abertas),Sv1,N1,0,2.0,2,0.004,4.0,1
+264,A* (portas abertas) + pré-cálculo,Sv1,N1,0,2.0,32,0.025,4.0,1
+264,Gulosa (portas abertas),Sv1,N1,0,2.0,2,0.0054,4,1
+265,Custo Uniforme,R2,P2,2,2.0,28,0.0591,,1
+265,A* (h nula),R2,P2,2,2.0,28,0.0559,,1
+265,A* (linha reta),R2,P2,2,2.0,28,0.0701,,1
+265,A* (portas abertas),R2,P2,2,2.0,28,0.062,,1
+265,A* (portas abertas) + pré-cálculo,R2,P2,2,2.0,58,0.0785,,1
+265,Gulosa (portas abertas),R2,P2,2,2.0,28,0.0647,,1
+266,Custo Uniforme,R1,C6,3,2.0,3,0.0079,6.0,1
+266,A* (h nula),R1,C6,3,2.0,3,0.0076,6.0,1
+266,A* (linha reta),R1,C6,3,2.0,2,0.0063,6.0,1
+266,A* (portas abertas),R1,C6,3,2.0,2,0.0037,6.0,1
+266,A* (portas abertas) + pré-cálculo,R1,C6,3,2.0,32,0.0232,6.0,1
+266,Gulosa (portas abertas),R1,C6,3,2.0,2,0.0077,6,1
+267,Custo Uniforme,P4,P2,1,1.5,4,0.0105,8.0,1
+267,A* (h nula),P4,P2,1,1.5,4,0.0089,8.0,1
+267,A* (linha reta),P4,P2,1,1.5,3,0.0095,8.0,1
+267,A* (portas abertas),P4,P2,1,1.5,3,0.0067,8.0,1
+267,A* (portas abertas) + pré-cálculo,P4,P2,1,1.5,33,0.0287,8.0,1
+267,Gulosa (portas abertas),P4,P2,1,1.5,3,0.0081,8,1
+268,Custo Uniforme,R2,P3,3,2.0,27,0.0578,,1
+268,A* (h nula),R2,P3,3,2.0,27,0.0556,,1
+268,A* (linha reta),R2,P3,3,2.0,27,0.0704,,1
+268,A* (portas abertas),R2,P3,3,2.0,27,0.0562,,1
+268,A* (portas abertas) + pré-cálculo,R2,P3,3,2.0,57,0.0827,,1
+268,Gulosa (portas abertas),R2,P3,3,2.0,27,0.0594,,1
+269,Custo Uniforme,Sv1,C4,3,1.5,11,0.0248,22.0,1
+269,A* (h nula),Sv1,C4,3,1.5,11,0.0447,22.0,1
+269,A* (linha reta),Sv1,C4,3,1.5,5,0.0161,22.0,1
+269,A* (portas abertas),Sv1,C4,3,1.5,5,0.0117,22.0,1
+269,A* (portas abertas) + pré-cálculo,Sv1,C4,3,1.5,35,0.0917,22.0,1
+269,Gulosa (portas abertas),Sv1,C4,3,1.5,5,0.0192,22,1
+270,Custo Uniforme,N2,P1,2,3.0,12,0.0285,12.0,1
+270,A* (h nula),N2,P1,2,3.0,12,0.0263,12.0,1
+270,A* (linha reta),N2,P1,2,3.0,6,0.0179,12.0,1
+270,A* (portas abertas),N2,P1,2,3.0,4,0.0098,12.0,1
+270,A* (portas abertas) + pré-cálculo,N2,P1,2,3.0,34,0.0326,12.0,1
+270,Gulosa (portas abertas),N2,P1,2,3.0,4,0.0119,12,1
+271,Custo Uniforme,P4,S2,0,1.5,17,0.0425,20.0,1
+271,A* (h nula),P4,S2,0,1.5,17,0.0411,20.0,1
+271,A* (linha reta),P4,S2,0,1.5,8,0.0216,20.0,1
+271,A* (portas abertas),P4,S2,0,1.5,6,0.014,20.0,1
+271,A* (portas abertas) + pré-cálculo,P4,S2,0,1.5,36,0.0359,20.0,1
+271,Gulosa (portas abertas),P4,S2,0,1.5,6,0.0154,20,1
+272,Custo Uniforme,S1,C3,0,3.0,2,0.0046,4.0,1
+272,A* (h nula),S1,C3,0,3.0,2,0.004,4.0,1
+272,A* (linha reta),S1,C3,0,3.0,2,0.0057,4.0,1
+272,A* (portas abertas),S1,C3,0,3.0,2,0.0029,4.0,1
+272,A* (portas abertas) + pré-cálculo,S1,C3,0,3.0,32,0.0246,4.0,1
+272,Gulosa (portas abertas),S1,C3,0,3.0,2,0.0052,4,1
+273,Custo Uniforme,N1,Ses2,0,1.5,29,0.0669,52.0,1
+273,A* (h nula),N1,Ses2,0,1.5,29,0.0645,52.0,1
+273,A* (linha reta),N1,Ses2,0,1.5,16,0.0509,52.0,1
+273,A* (portas abertas),N1,Ses2,0,1.5,9,0.0272,52.0,1
+273,A* (portas abertas) + pré-cálculo,N1,Ses2,0,1.5,39,0.0741,52.0,1
+273,Gulosa (portas abertas),N1,Ses2,0,1.5,7,0.0234,55,0
+274,Custo Uniforme,Ses2,P4,3,1.5,27,0.0557,,1
+274,A* (h nula),Ses2,P4,3,1.5,27,0.0561,,1
+274,A* (linha reta),Ses2,P4,3,1.5,27,0.0699,,1
+274,A* (portas abertas),Ses2,P4,3,1.5,27,0.0601,,1
+274,A* (portas abertas) + pré-cálculo,Ses2,P4,3,1.5,57,0.0843,,1
+274,Gulosa (portas abertas),Ses2,P4,3,1.5,27,0.0569,,1
+275,Custo Uniforme,R2,Ses1,0,1.5,4,0.0101,14.0,1
+275,A* (h nula),R2,Ses1,0,1.5,4,0.0083,14.0,1
+275,A* (linha reta),R2,Ses1,0,1.5,3,0.009,14.0,1
+275,A* (portas abertas),R2,Ses1,0,1.5,3,0.0066,14.0,1
+275,A* (portas abertas) + pré-cálculo,R2,Ses1,0,1.5,33,0.0795,14.0,1
+275,Gulosa (portas abertas),R2,Ses1,0,1.5,3,0.0084,14,1
+276,Custo Uniforme,C3,Sv3,3,1.5,6,0.0158,8.0,1
+276,A* (h nula),C3,Sv3,3,1.5,6,0.0137,8.0,1
+276,A* (linha reta),C3,Sv3,3,1.5,3,0.0103,8.0,1
+276,A* (portas abertas),C3,Sv3,3,1.5,3,0.0082,8.0,1
+276,A* (portas abertas) + pré-cálculo,C3,Sv3,3,1.5,33,0.0294,8.0,1
+276,Gulosa (portas abertas),C3,Sv3,3,1.5,3,0.008,8,1
+277,Custo Uniforme,Sv1,N2,2,3.0,4,0.0079,10.0,1
+277,A* (h nula),Sv1,N2,2,3.0,4,0.0074,10.0,1
+277,A* (linha reta),Sv1,N2,2,3.0,3,0.0081,10.0,1
+277,A* (portas abertas),Sv1,N2,2,3.0,3,0.006,10.0,1
+277,A* (portas abertas) + pré-cálculo,Sv1,N2,2,3.0,33,0.028,10.0,1
+277,Gulosa (portas abertas),Sv1,N2,2,3.0,3,0.0077,10,1
+278,Custo Uniforme,C7,Sv3,3,2.0,22,0.0893,28.0,1
+278,A* (h nula),C7,Sv3,3,2.0,22,0.0468,28.0,1
+278,A* (linha reta),C7,Sv3,3,2.0,11,0.0374,28.0,1
+278,A* (portas abertas),C7,Sv3,3,2.0,10,0.0263,28.0,1
+278,A* (portas abertas) + pré-cálculo,C7,Sv3,3,2.0,40,0.0471,28.0,1
+278,Gulosa (portas abertas),C7,Sv3,3,2.0,13,0.0325,28,1
+279,Custo Uniforme,C5,R1,2,1.5,10,0.0224,15.0,1
+279,A* (h nula),C5,R1,2,1.5,10,0.0199,15.0,1
+279,A* (linha reta),C5,R1,2,1.5,5,0.0168,15.0,1
+279,A* (portas abertas),C5,R1,2,1.5,3,0.0082,15.0,1
+279,A* (portas abertas) + pré-cálculo,C5,R1,2,1.5,33,0.03,15.0,1
+279,Gulosa (portas abertas),C5,R1,2,1.5,3,0.0097,15,1
+280,Custo Uniforme,N1,N2,0,1.5,5,0.0108,14.0,1
+280,A* (h nula),N1,N2,0,1.5,5,0.0101,14.0,1
+280,A* (linha reta),N1,N2,0,1.5,2,0.007,14.0,1
+280,A* (portas abertas),N1,N2,0,1.5,2,0.0049,14.0,1
+280,A* (portas abertas) + pré-cálculo,N1,N2,0,1.5,32,0.0283,14.0,1
+280,Gulosa (portas abertas),N1,N2,0,1.5,2,0.0057,14,1
+281,Custo Uniforme,C4,N3,1,2.0,22,0.0545,19.0,1
+281,A* (h nula),C4,N3,1,2.0,22,0.0509,19.0,1
+281,A* (linha reta),C4,N3,1,2.0,8,0.0232,19.0,1
+281,A* (portas abertas),C4,N3,1,2.0,6,0.0137,19.0,1
+281,A* (portas abertas) + pré-cálculo,C4,N3,1,2.0,36,0.0358,19.0,1
+281,Gulosa (portas abertas),C4,N3,1,2.0,6,0.015,19,1
+282,Custo Uniforme,S2,N1,3,3.0,6,0.0152,10.0,1
+282,A* (h nula),S2,N1,3,3.0,6,0.0223,10.0,1
+282,A* (linha reta),S2,N1,3,3.0,3,0.009,10.0,1
+282,A* (portas abertas),S2,N1,3,3.0,3,0.0067,10.0,1
+282,A* (portas abertas) + pré-cálculo,S2,N1,3,3.0,33,0.0881,10.0,1
+282,Gulosa (portas abertas),S2,N1,3,3.0,3,0.0096,10,1
+283,Custo Uniforme,B2,S1,2,3.0,21,0.0497,22.0,1
+283,A* (h nula),B2,S1,2,3.0,21,0.0459,22.0,1
+283,A* (linha reta),B2,S1,2,3.0,13,0.0398,22.0,1
+283,A* (portas abertas),B2,S1,2,3.0,8,0.0204,22.0,1
+283,A* (portas abertas) + pré-cálculo,B2,S1,2,3.0,38,0.0443,22.0,1
+283,Gulosa (portas abertas),B2,S1,2,3.0,8,0.0282,22,1
+284,Custo Uniforme,P4,R1,0,2.0,14,0.0309,14.0,1
+284,A* (h nula),P4,R1,0,2.0,14,0.0302,14.0,1
+284,A* (linha reta),P4,R1,0,2.0,6,0.0177,14.0,1
+284,A* (portas abertas),P4,R1,0,2.0,4,0.0109,14.0,1
+284,A* (portas abertas) + pré-cálculo,P4,R1,0,2.0,34,0.0344,14.0,1
+284,Gulosa (portas abertas),P4,R1,0,2.0,4,0.0122,14,1
+285,Custo Uniforme,P5,S1,3,2.0,11,0.0299,14.0,1
+285,A* (h nula),P5,S1,3,2.0,11,0.0256,14.0,1
+285,A* (linha reta),P5,S1,3,2.0,6,0.0208,14.0,1
+285,A* (portas abertas),P5,S1,3,2.0,4,0.0105,14.0,1
+285,A* (portas abertas) + pré-cálculo,P5,S1,3,2.0,34,0.0339,14.0,1
+285,Gulosa (portas abertas),P5,S1,3,2.0,4,0.0114,14,1
+286,Custo Uniforme,N2,R1,1,2.0,9,0.0218,14.0,1
+286,A* (h nula),N2,R1,1,2.0,9,0.0208,14.0,1
+286,A* (linha reta),N2,R1,1,2.0,4,0.013,14.0,1
+286,A* (portas abertas),N2,R1,1,2.0,3,0.0085,14.0,1
+286,A* (portas abertas) + pré-cálculo,N2,R1,1,2.0,33,0.0308,14.0,1
+286,Gulosa (portas abertas),N2,R1,1,2.0,3,0.0086,14,1
+287,Custo Uniforme,Ses2,C1,3,3.0,23,0.1421,27.0,1
+287,A* (h nula),Ses2,C1,3,3.0,23,0.0575,27.0,1
+287,A* (linha reta),Ses2,C1,3,3.0,11,0.0336,27.0,1
+287,A* (portas abertas),Ses2,C1,3,3.0,9,0.0238,27.0,1
+287,A* (portas abertas) + pré-cálculo,Ses2,C1,3,3.0,39,0.0476,27.0,1
+287,Gulosa (portas abertas),Ses2,C1,3,3.0,9,0.023,27,1
+288,Custo Uniforme,B2,C8,2,3.0,11,0.0235,13.0,1
+288,A* (h nula),B2,C8,2,3.0,11,0.0222,13.0,1
+288,A* (linha reta),B2,C8,2,3.0,4,0.0099,13.0,1
+288,A* (portas abertas),B2,C8,2,3.0,4,0.0071,13.0,1
+288,A* (portas abertas) + pré-cálculo,B2,C8,2,3.0,34,0.0378,13.0,1
+288,Gulosa (portas abertas),B2,C8,2,3.0,4,0.0094,13,1
+289,Custo Uniforme,Sv4,S2,2,3.0,22,0.0491,25.0,1
+289,A* (h nula),Sv4,S2,2,3.0,22,0.0478,25.0,1
+289,A* (linha reta),Sv4,S2,2,3.0,17,0.0493,25.0,1
+289,A* (portas abertas),Sv4,S2,2,3.0,12,0.0266,25.0,1
+289,A* (portas abertas) + pré-cálculo,Sv4,S2,2,3.0,42,0.0485,25.0,1
+289,Gulosa (portas abertas),Sv4,S2,2,3.0,9,0.0226,27,0
+290,Custo Uniforme,B2,C6,1,3.0,5,0.0103,6.0,1
+290,A* (h nula),B2,C6,1,3.0,5,0.0093,6.0,1
+290,A* (linha reta),B2,C6,1,3.0,3,0.0093,6.0,1
+290,A* (portas abertas),B2,C6,1,3.0,3,0.0064,6.0,1
+290,A* (portas abertas) + pré-cálculo,B2,C6,1,3.0,33,0.0295,6.0,1
+290,Gulosa (portas abertas),B2,C6,1,3.0,3,0.0073,6,1
+291,Custo Uniforme,S1,P1,3,1.5,27,0.0608,,1
+291,A* (h nula),S1,P1,3,1.5,27,0.0564,,1
+291,A* (linha reta),S1,P1,3,1.5,27,0.0697,,1
+291,A* (portas abertas),S1,P1,3,1.5,27,0.059,,1
+291,A* (portas abertas) + pré-cálculo,S1,P1,3,1.5,57,0.0756,,1
+291,Gulosa (portas abertas),S1,P1,3,1.5,27,0.0535,,1
+292,Custo Uniforme,P3,C6,0,1.5,23,0.0478,26.0,1
+292,A* (h nula),P3,C6,0,1.5,23,0.0458,26.0,1
+292,A* (linha reta),P3,C6,0,1.5,7,0.0234,26.0,1
+292,A* (portas abertas),P3,C6,0,1.5,6,0.0157,26.0,1
+292,A* (portas abertas) + pré-cálculo,P3,C6,0,1.5,36,0.0379,26.0,1
+292,Gulosa (portas abertas),P3,C6,0,1.5,6,0.0179,26,1
+293,Custo Uniforme,B2,B1,2,3.0,28,0.056,,1
+293,A* (h nula),B2,B1,2,3.0,28,0.0576,,1
+293,A* (linha reta),B2,B1,2,3.0,28,0.0746,,1
+293,A* (portas abertas),B2,B1,2,3.0,28,0.1187,,1
+293,A* (portas abertas) + pré-cálculo,B2,B1,2,3.0,58,0.0835,,1
+293,Gulosa (portas abertas),B2,B1,2,3.0,28,0.064,,1
+294,Custo Uniforme,N2,P5,1,3.0,3,0.0083,5.0,1
+294,A* (h nula),N2,P5,1,3.0,3,0.0069,5.0,1
+294,A* (linha reta),N2,P5,1,3.0,3,0.0113,5.0,1
+294,A* (portas abertas),N2,P5,1,3.0,3,0.0063,5.0,1
+294,A* (portas abertas) + pré-cálculo,N2,P5,1,3.0,33,0.0283,5.0,1
+294,Gulosa (portas abertas),N2,P5,1,3.0,3,0.01,5,1
+295,Custo Uniforme,C8,R1,1,2.0,22,0.0481,23.0,1
+295,A* (h nula),C8,R1,1,2.0,22,0.0552,23.0,1
+295,A* (linha reta),C8,R1,1,2.0,8,0.0246,23.0,1
+295,A* (portas abertas),C8,R1,1,2.0,6,0.0169,23.0,1
+295,A* (portas abertas) + pré-cálculo,C8,R1,1,2.0,36,0.0421,23.0,1
+295,Gulosa (portas abertas),C8,R1,1,2.0,6,0.0179,23,1
+296,Custo Uniforme,R2,Sv1,3,1.5,10,0.0212,23.0,1
+296,A* (h nula),R2,Sv1,3,1.5,10,0.0217,23.0,1
+296,A* (linha reta),R2,Sv1,3,1.5,5,0.0177,23.0,1
+296,A* (portas abertas),R2,Sv1,3,1.5,5,0.0117,23.0,1
+296,A* (portas abertas) + pré-cálculo,R2,Sv1,3,1.5,35,0.0371,23.0,1
+296,Gulosa (portas abertas),R2,Sv1,3,1.5,5,0.0128,23,1
+297,Custo Uniforme,S3,C3,3,3.0,14,0.032,12.0,1
+297,A* (h nula),S3,C3,3,3.0,14,0.0311,12.0,1
+297,A* (linha reta),S3,C3,3,3.0,7,0.0254,12.0,1
+297,A* (portas abertas),S3,C3,3,3.0,7,0.0719,12.0,1
+297,A* (portas abertas) + pré-cálculo,S3,C3,3,3.0,37,0.0514,12.0,1
+297,Gulosa (portas abertas),S3,C3,3,3.0,5,0.0145,12,1
+298,Custo Uniforme,Ses3,C7,3,1.5,19,0.0447,36.0,1
+298,A* (h nula),Ses3,C7,3,1.5,19,0.0417,36.0,1
+298,A* (linha reta),Ses3,C7,3,1.5,8,0.0251,36.0,1
+298,A* (portas abertas),Ses3,C7,3,1.5,8,0.0188,36.0,1
+298,A* (portas abertas) + pré-cálculo,Ses3,C7,3,1.5,38,0.0408,36.0,1
+298,Gulosa (portas abertas),Ses3,C7,3,1.5,6,0.0138,36,1
+299,Custo Uniforme,S1,Sv1,2,3.0,6,0.0162,8.0,1
+299,A* (h nula),S1,Sv1,2,3.0,6,0.0151,8.0,1
+299,A* (linha reta),S1,Sv1,2,3.0,3,0.0097,8.0,1
+299,A* (portas abertas),S1,Sv1,2,3.0,3,0.0066,8.0,1
+299,A* (portas abertas) + pré-cálculo,S1,Sv1,2,3.0,33,0.0292,8.0,1
+299,Gulosa (portas abertas),S1,Sv1,2,3.0,3,0.0082,8,1

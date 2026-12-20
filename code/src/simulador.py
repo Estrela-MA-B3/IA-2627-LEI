@@ -45,6 +45,9 @@ class Config:
     pulsos_por_porcento_mover: int = 1
     pulsos_por_porcento_vigiar: int = 3
     pulsos_captura: int = 1                  # a captura ocupa o drone durante 1 pulso
+    # Heurística do A* dos drones: "portas_abertas" (problema relaxado, tabela pré-calculada),
+    # "linha_reta" (precisa de coordenadas) ou "nula" (o A* fica igual ao Custo Uniforme).
+    heuristica: str = "portas_abertas"
     drones: list = field(default_factory=lambda: ["misto", "misto", "cacador", "vigilante"])
     # (pulso de entrada, perfil, velocidade)
     intrusos: list = field(default_factory=lambda: [(0, "ganancioso", "normal"),
@@ -121,6 +124,9 @@ class Simulacao:
             sala = min(salas, key=lambda s: contagem[s])   # min devolve o primeiro em caso de empate
             contagem[sala] += 1
             drones.append(Drone(id=f"D{i}", no=sala, velocidade=tipo.velocidade, tipo=tipo, posto=sala))
+        # O plano de colocação inicial é conhecido por todos (faz parte da missão)
+        for d in drones:
+            d.drones_conhecidos = {o.id: (o.no, 0, o.tipo.captura) for o in drones}
         return drones
 
     def log(self, texto, tipo="info"):
@@ -407,12 +413,17 @@ class Simulacao:
             for iid, (no, visto) in list(d.intrusos_vistos.items()):
                 if no == d.no and (no, iid) not in presentes and visto < self.pulso:
                     d.intrusos_vistos[iid] = (None, self.pulso)
+            # Também vê se a sala onde está ainda tem os bens
+            if d.no in self.salas_bens and self.g.nos[d.no].valor <= 0:
+                d.salas_vazias[d.no] = self.pulso
 
     # ------------------------------------------------------------------
     # 5. Comunicação entre drones (dentro do raio)
     # ------------------------------------------------------------------
     def _comunicar(self):
         vivos = [d for d in self.drones if d.vivo]
+        for d in vivos:                                   # cada drone sabe onde está e se está livre
+            d.drones_conhecidos[d.id] = (d.no, self.pulso, d.tipo.captura and not d.a_recarregar)
         for a in vivos:
             for b in vivos:
                 if a.id >= b.id or self._dist[a.no][b.no] > self.cfg.raio_comunicacao:
@@ -427,6 +438,11 @@ class Simulacao:
                     for e, (operacional, visto) in x.estacoes.items():
                         if visto > y.estacoes.get(e, (True, -1))[1]:
                             y.estacoes[e] = (operacional, visto)
+                    for did, info in x.drones_conhecidos.items():
+                        if info[1] > y.drones_conhecidos.get(did, (None, -1, False))[1]:
+                            y.drones_conhecidos[did] = info
+                    for sala, visto in x.salas_vazias.items():
+                        y.salas_vazias[sala] = max(visto, y.salas_vazias.get(sala, -1))
 
     # ------------------------------------------------------------------
     # 7. Drones
@@ -473,9 +489,7 @@ class Simulacao:
         fechados = d.fechados_conhecidos(self.pulso, self.cfg.validade_info)
         plano_invalido = any(p in fechados for p in d.plano)
         if destino != d.destino or not d.plano or plano_invalido:
-            # Heurística das portas abertas, lida da tabela de distâncias já calculada no início
-            # (evita repetir um Dijkstra completo em cada replaneamento).
-            h = lambda n, dest=destino, v=d.velocidade: self.distancia(n, dest) / v
+            h = self._heuristica(destino, d.velocidade)
             caminho, _, expandidos = a_star_search(self.g, d.no, destino, d.velocidade, h,
                                                    fechados=fechados, bateria=d.bateria,
                                                    pulsos_por_porcento=self.cfg.pulsos_por_porcento_mover)
@@ -492,6 +506,16 @@ class Simulacao:
         else:
             d.acao = "sem caminho: espera"
             self._vigiar(d)
+
+    def _heuristica(self, destino, velocidade):
+        """Função h(n) para o A*, conforme Config.heuristica. Todas são admissíveis e consistentes."""
+        if self.cfg.heuristica == "nula":
+            return lambda n: 0.0
+        if self.cfg.heuristica == "linha_reta":
+            return lambda n: self.g.distancia_em_linha_reta(n, destino) / velocidade
+        # "portas_abertas": lida da tabela de distâncias calculada no início (o Dijkstra do
+        # problema relaxado fica pago uma vez por simulação, e não em cada replaneamento)
+        return lambda n: self.distancia(n, destino) / velocidade
 
     def _vigiar(self, d):
         """Vigiar: fica parado; gasta 1% a cada `pulsos_por_porcento_vigiar` pulsos (3, por omissão)."""

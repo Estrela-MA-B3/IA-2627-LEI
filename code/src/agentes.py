@@ -92,6 +92,9 @@ class Drone(Agente):
     # id intruso -> (nó, pulso). nó = None significa "fui ao último sítio onde estava e já lá não está".
     intrusos_vistos: dict = field(default_factory=dict)
     intrusos_capturados: set = field(default_factory=set)  # capturas que este drone conhece (vistas ou comunicadas)
+    # Para a coordenação SEM central: o que este drone sabe dos outros drones e das salas.
+    drones_conhecidos: dict = field(default_factory=dict)  # id drone -> (nó, pulso, disponível para capturar?)
+    salas_vazias: dict = field(default_factory=dict)       # sala com bens que viu já roubada -> pulso
     ocupado: int = 0                          # pulsos que ainda faltam a uma ação em curso (ex.: capturar)
     ultima_captura: int = -1                  # pulso da última captura (no máximo uma captura por pulso)
     pulsos_parado: int = 0                    # para o consumo ao vigiar (1% a cada 3 pulsos, Config)

@@ -451,8 +451,119 @@ def testar_correcoes():
     return v
 
 
+# ======================================================================
+# 5. ESTRATÉGIA ORIGINAL (postos otimizados + interceção)
+# ======================================================================
+def testar_estrategia():
+    import statistics
+    from simulador import Simulacao, Config
+    from estrategias import EstrategiaIntercecao, EstrategiaPerseguicaoDireta
+    titulo("5. ESTRATÉGIA ORIGINAL")
+    v = []
+
+    # Postos: otimizados quando existem para o mapa e a frota; teóricos quando não existem
+    sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(), EstrategiaIntercecao(), seed=1)
+    sim.passo()
+    v.append(("usa os postos otimizados guardados (mapa do edifício, frota por omissão)",
+              sim.estrategia.origem_postos == "otimizados"))
+    sim = Simulacao(Grafo.carregar(MAPA), Config(), EstrategiaIntercecao(), seed=1)
+    sim.passo()
+    v.append(("sem postos otimizados para o mapa, usa os teóricos (um por drone, sem repetir)",
+              sim.estrategia.origem_postos == "teóricos"
+              and len(set(sim.estrategia.postos.values())) == len(sim.drones)))
+
+    # Sem informação sobre intrusos, cada drone vai para o seu posto
+    sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(intrusos=[]), EstrategiaIntercecao(), seed=1)
+    destinos = sim.estrategia.atribuir(sim)
+    v.append(("sem informação, cada drone vai para o seu posto", destinos == sim.estrategia.postos))
+
+    # Interceção: com um avistamento, o drone vai para um nó do caminho do intruso, não para onde ele estava
+    sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(drones=["misto", "misto"], intrusos=[]),
+                    EstrategiaIntercecao(), seed=1)
+    d1, d2 = sim.drones
+    for d in (d1, d2):                                     # os dois sabem o mesmo
+        d.intrusos_vistos["I1"] = ("C6", 0)
+    plano1 = sim.estrategia._plano_coletivo(sim, d1)
+    plano2 = sim.estrategia._plano_coletivo(sim, d2)
+    v += [
+        ("interceção: com a mesma informação, os dois drones calculam o MESMO plano (sem central)",
+         plano1 == plano2 and len(plano1) >= 1),
+        ("interceção: drones diferentes não ficam com a mesma tarefa", len(set(plano1)) == len(plano1)),
+    ]
+    # Um drone que não sabe do intruso não age por causa dele (não há conhecimento global)
+    d2.intrusos_vistos.clear()
+    v.append(("só usa o que o próprio drone sabe (sem avistamento, sem tarefa)",
+              d2.id not in sim.estrategia._plano_coletivo(sim, d2)))
+
+    # Desempenho: melhor do que a referência nas seeds de teste, e sem mortes
+    def media(fabrica, seeds):
+        rs = [Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(), fabrica(), seed=s).correr() for s in seeds]
+        return statistics.mean(r.taxa_captura for r in rs), sum(r.drones_mortos for r in rs)
+    seeds = range(1, 41)
+    ref, _ = media(EstrategiaPerseguicaoDireta, seeds)
+    nova, mortes = media(EstrategiaIntercecao, seeds)
+    v += [
+        (f"captura melhor do que a referência em 40 seeds de teste ({nova:.0%} vs {ref:.0%})", nova > ref),
+        ("a estratégia original não perde drones", mortes == 0),
+    ]
+
+    for nome, ok in v:
+        print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
+    falhas = [n for n, ok in v if not ok]
+    assert not falhas, f"Testes da estratégia falharam: {falhas}"
+
+
+# ======================================================================
+# 6. LLM (sem precisar do Ollama: usa um LLM falso e a cache)
+# ======================================================================
+def testar_llm():
+    import json
+    from llm import LLMFalso, ClienteOllama, validar_postos, prompt_postos
+    from otimizar_postos_llm import procura_llm
+    from simulador import Simulacao, Config
+    titulo("6. LLM")
+    v = []
+    g = Grafo.carregar(MAPA_EDIFICIO)
+    ids = ["D1", "D2"]
+    v += [
+        ("valida: aceita postos corretos", validar_postos({"D1": "C1", "D2": "Sv4"}, g, ids)[0] is not None),
+        ("valida: rejeita nó que não existe", validar_postos({"D1": "XPTO", "D2": "Sv4"}, g, ids)[0] is None),
+        ("valida: rejeita dois drones no mesmo nó", validar_postos({"D1": "C1", "D2": "C1"}, g, ids)[0] is None),
+        ("valida: rejeita drones em falta", validar_postos({"D1": "C1"}, g, ids)[0] is None),
+        ("valida: rejeita resposta que não é JSON", validar_postos(None, g, ids)[0] is None),
+        ("valida: aceita JSON embrulhado {\"postos\": {...}}",
+         validar_postos({"postos": {"D1": "C1", "D2": "Sv4"}}, g, ids)[0] == {"D1": "C1", "D2": "Sv4"}),
+    ]
+
+    # O prompt só leva informação da planta e dos resultados do simulador (nada do estado real)
+    sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(drones=["misto", "vigilante"]), seed=0)
+    prompt = prompt_postos(g, sim.drones, [({"D1": "Sv1", "D2": "Sv2"}, 0.25)])
+    v.append(("o prompt descreve o mapa, a frota (quem captura) e o histórico avaliado",
+              "Sv4: sala com bens (1500 €)" in prompt and "NÃO captura" in prompt and "f = 0.250" in prompt))
+
+    # Procura com um LLM que responde sempre mal: não rebenta, usa o recurso aleatório e conta-o
+    falso = LLMFalso(lambda p: "não sei")
+    postos, f, hist, stats = procura_llm(falso, MAPA_EDIFICIO, ["misto", "vigilante"], iteracoes=2,
+                                         seeds=range(1000, 1003), registo=lambda *_: None)
+    v.append(("LLM com respostas inválidas: a procura continua (recurso aleatório) e conta as falhas",
+              stats["invalidas"] == 4 and stats["recurso_aleatorio"] == 2 and len(hist) == 3))
+
+    # Cache: a mesma pergunta não volta a chamar o modelo (reprodutível sem o Ollama)
+    cliente = ClienteOllama(cache=None, url="http://localhost:1")      # porta errada: não pode ligar
+    cliente.cache[cliente._chave("pergunta", True)] = json.dumps({"D1": "C1"})
+    v.append(("cache: resposta guardada é devolvida sem chamar o modelo",
+              cliente.pedir_json("pergunta") == {"D1": "C1"} and cliente.chamadas == 0))
+
+    for nome, ok in v:
+        print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
+    falhas = [n for n, ok in v if not ok]
+    assert not falhas, f"Testes do LLM falharam: {falhas}"
+
+
 if __name__ == "__main__":
     testar_grafo()
     comparar_algoritmos()
     testar_simulador()
+    testar_estrategia()
+    testar_llm()
     print("\nTodos os testes passaram.")

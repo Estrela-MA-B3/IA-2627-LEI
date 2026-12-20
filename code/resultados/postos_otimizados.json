@@ -1,0 +1,56 @@
+{
+  "mapa_edificio|cacador,cacador": {
+    "f_teste": 0.397,
+    "f_treino": 0.4877,
+    "postos": {
+      "D1": "B1",
+      "D2": "C7"
+    }
+  },
+  "mapa_edificio|cacador,cacador,cacador,cacador": {
+    "f_teste": 0.9033,
+    "f_treino": 0.9,
+    "postos": {
+      "D1": "Sv1",
+      "D2": "Sv2",
+      "D3": "Sv3",
+      "D4": "Sv4"
+    }
+  },
+  "mapa_edificio|misto,misto": {
+    "f_teste": 0.4165,
+    "f_treino": 0.462,
+    "postos": {
+      "D1": "B1",
+      "D2": "Sv4"
+    }
+  },
+  "mapa_edificio|misto,misto,cacador,vigilante": {
+    "f_teste": 0.7826,
+    "f_treino": 0.7091,
+    "postos": {
+      "D1": "P1",
+      "D2": "B2",
+      "D3": "Sv3",
+      "D4": "Sv2"
+    }
+  },
+  "mapa_edificio|misto,misto,misto,misto": {
+    "f_teste": 0.9218,
+    "f_treino": 0.975,
+    "postos": {
+      "D1": "C1",
+      "D2": "Sv4",
+      "D3": "C8",
+      "D4": "Ses2"
+    }
+  },
+  "mapa_edificio|misto,vigilante": {
+    "f_teste": 0.1008,
+    "f_treino": 0.1225,
+    "postos": {
+      "D1": "C3",
+      "D2": "C5"
+    }
+  }
+}
