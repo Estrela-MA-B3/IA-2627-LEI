@@ -57,9 +57,13 @@ class Agente:
     no: str                                   # nó onde está (ou de onde partiu, se em trânsito)
     velocidade: float
     transito: tuple | None = None             # (nó destino, pulsos que faltam) enquanto atravessa uma aresta
+    pulsos_na_aresta: int = 0                 # pulsos já andados na aresta atual (para o consumo por pulso)
+    regresso_de: str | None = None            # se está a voltar para trás: a porta que encontrou fechada
     plano: list = field(default_factory=list) # próximos nós do caminho planeado
     destino: str | None = None                # nó para onde o plano leva
-    fechados: dict = field(default_factory=dict)  # F̂: porta/barreira -> pulso em que foi vista fechada
+    # F̂: porta/barreira -> (aberta?, pulso da observação). Guarda também as portas vistas ABERTAS:
+    # assim, na comunicação, uma observação "fechada" mais antiga não apaga uma "aberta" mais recente.
+    portas_vistas: dict = field(default_factory=dict)
     distancia: float = 0.0                    # metros percorridos
     acao: str = ""                            # o que está a fazer neste pulso (para a visualização)
 
@@ -67,8 +71,14 @@ class Agente:
         return self.transito is not None
 
     def fechados_conhecidos(self, pulso, validade):
-        """F̂ com validade: só conta portas vistas fechadas há menos de `validade` pulsos."""
-        return {p for p, visto in self.fechados.items() if pulso - visto < validade}
+        """F̂ com validade: portas cuja observação MAIS RECENTE foi "fechada", há menos de `validade` pulsos."""
+        return {p for p, (aberta, visto) in self.portas_vistas.items()
+                if not aberta and pulso - visto < validade}
+
+    def observar_porta(self, porta, aberta, pulso):
+        """Regista o que o agente viu numa porta (fica sempre a observação mais recente)."""
+        if pulso >= self.portas_vistas.get(porta, (True, -1))[1]:
+            self.portas_vistas[porta] = (aberta, pulso)
 
 
 @dataclass
@@ -78,9 +88,12 @@ class Drone(Agente):
     vivo: bool = True
     posto: str | None = None                  # sala atribuída no início (Sv_menor)
     a_recarregar: bool = False
-    intrusos_vistos: dict = field(default_factory=dict)  # id intruso -> (nó, pulso em que foi visto)
+    estacoes: dict = field(default_factory=dict)  # estação -> (operacional?, pulso em que a viu); só o que observou
+    # id intruso -> (nó, pulso). nó = None significa "fui ao último sítio onde estava e já lá não está".
+    intrusos_vistos: dict = field(default_factory=dict)
     intrusos_capturados: set = field(default_factory=set)  # capturas que este drone conhece (vistas ou comunicadas)
     ocupado: int = 0                          # pulsos que ainda faltam a uma ação em curso (ex.: capturar)
+    ultima_captura: int = -1                  # pulso da última captura (no máximo uma captura por pulso)
     pulsos_parado: int = 0                    # para o consumo ao vigiar (1% a cada 3 pulsos, Config)
     pulsos_ativo: int = 0
     replaneamentos: int = 0
@@ -93,6 +106,7 @@ class Intruso(Agente):
     estado: str = "ativo"                     # ativo | capturado | fugiu
     q: float = 0.0                            # valor roubado (Q)
     conhecidos: set = field(default_factory=set)   # M̂: nós que já conhece
+    valores_vistos: dict = field(default_factory=dict)  # sala -> valor que viu lá da última vez (não o atual)
     visitados: set = field(default_factory=set)
     a_fugir: bool = False
     pulso_entrada: int = 0

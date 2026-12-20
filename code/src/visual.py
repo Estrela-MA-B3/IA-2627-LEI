@@ -225,7 +225,7 @@ class Visualizador:
 
         # 4. Agentes a meio de um corredor: etiqueta a meio da aresta
         for agente, estilo in self._agentes_em_transito():
-            (la, ca), (lb, cb) = pos(agente.no), pos(agente.transito[0])
+            (la, ca), (lb, cb) = pos(agente.no), pos(_outra_ponta(agente))
             l, col = (la + lb) // 2, (ca + cb) // 2
             if la == lb:
                 l -= 1                               # aresta horizontal: por cima da linha
@@ -345,12 +345,19 @@ class Visualizador:
 
     def _onde(self, agente):
         if agente.em_transito():
+            if agente.regresso_de is not None:             # a voltar de uma porta fechada
+                return f"{self.nome(agente.regresso_de)}›{self.nome(agente.no)}"
             return f"{self.nome(agente.no)}›{self.nome(agente.transito[0])}"
         return self.nome(agente.no)
 
     def _barra(self, valor, maximo, largura, cor):
         cheio = int(round(largura * max(0, min(valor, maximo)) / maximo))
         return self.c("━" * cheio, cor) + self.c("─" * (largura - cheio), "cinza")
+
+
+def _outra_ponta(agente):
+    """A outra ponta da aresta em que o agente está (a porta de onde volta, se estiver a voltar)."""
+    return agente.regresso_de if agente.regresso_de is not None else agente.transito[0]
 
 
 _RE_ANSI = re.compile(r"\033\[[0-9;?]*[A-Za-z]")

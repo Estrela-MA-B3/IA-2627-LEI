@@ -10,7 +10,7 @@ Planta (y cresce para cima; distâncias em metros):
           |  \              |              /  |
          Sv1   S1          S2           Sv2   R1          salas norte
           |    |            |             |   |
-         P1    |           P6            P2   |           portas norte
+         P1    |           P5            P2   |           portas norte
           |    |            |             |   |
  Ses1 -- C1 -- C2 -- C3 -- C4 -- B1 -- C5 -- C6 -- C7 -- Ses2   corredor principal
           |          |            |          |
@@ -34,7 +34,7 @@ NOS = {
     "C4": ("corredor", 30, 20, 0), "B1": ("barreira", 35, 20, 0), "C5": ("corredor", 40, 20, 0),
     "C6": ("corredor", 50, 20, 0), "C7": ("corredor", 60, 20, 0), "C8": ("corredor", 30, 2, 0),
     "N1": ("corredor", 10, 40, 0), "N2": ("corredor", 30, 40, 0), "N3": ("corredor", 50, 40, 0),
-    "P1": ("porta", 10, 26, 0), "P6": ("porta", 30, 26, 0), "P2": ("porta", 40, 26, 0),
+    "P1": ("porta", 10, 26, 0), "P5": ("porta", 30, 26, 0), "P2": ("porta", 40, 26, 0),
     "P3": ("porta", 20, 14, 0), "P4": ("porta", 40, 14, 0), "B2": ("barreira", 60, 14, 0),
     "Sv1": ("sala_bens", 10, 32, 400), "S1": ("sala", 20, 32, 0), "S2": ("sala", 30, 32, 0),
     "Sv2": ("sala_bens", 40, 32, 900), "R1": ("estacao_recarga", 50, 32, 0),
@@ -47,7 +47,7 @@ ARESTAS = [
     ("Ses1", "C1"), ("C1", "C2"), ("C2", "C3"), ("C3", "C4"), ("C4", "B1"), ("B1", "C5"),
     ("C5", "C6"), ("C6", "C7"), ("C7", "Ses2"),
     # lado norte
-    ("C2", "P1"), ("P1", "Sv1"), ("C3", "S1"), ("C4", "P6"), ("P6", "S2"),
+    ("C2", "P1"), ("P1", "Sv1"), ("C3", "S1"), ("C4", "P5"), ("P5", "S2"),
     ("C5", "P2"), ("P2", "Sv2"), ("C6", "R1"),
     ("Sv1", "N1"), ("S1", "N1"), ("N1", "N2"), ("S2", "N2"), ("N2", "N3"), ("Sv2", "N3"), ("R1", "N3"),
     # lado sul

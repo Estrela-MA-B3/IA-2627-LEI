@@ -98,7 +98,7 @@
       "y": 26
     },
     {
-      "id": "P6",
+      "id": "P5",
       "tipo": "porta",
       "x": 30,
       "y": 26
@@ -249,11 +249,11 @@
     },
     {
       "origem": "C4",
-      "destino": "P6",
+      "destino": "P5",
       "distancia": 6
     },
     {
-      "origem": "P6",
+      "origem": "P5",
       "destino": "S2",
       "distancia": 6
     },

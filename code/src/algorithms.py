@@ -83,6 +83,23 @@ def _ja_visto_com_mais_bateria(melhor_bateria, no, bat):
     return False
 
 
+def _dominado(bateria_expandida, no, bat):
+    """Poda por DOMINÂNCIA para o Custo Uniforme e o A* (com heurística consistente).
+
+    Nestes algoritmos, os estados de um mesmo nó saem da fila por ordem crescente de g.
+    Por isso, quando o nó n já foi expandido com bateria b', qualquer estado (n, b) que
+    apareça depois tem g maior ou igual. Se além disso b <= b', é pior em tudo:
+    chega mais tarde e com menos bateria. Não pode levar a uma solução melhor e
+    pode ser ignorado.
+
+    Sem esta poda o estado (nó, bateria) multiplica os estados: o mesmo nó com 80%,
+    79%, 78%... era expandido muitas vezes (226 nós em vez de 5 num caso sem caminho).
+    """
+    if no not in bateria_expandida:
+        return False
+    return bat is None or bat <= bateria_expandida[no]
+
+
 # ======================================================================
 # PROCURA NÃO INFORMADA
 # ======================================================================
@@ -159,18 +176,24 @@ def uniform_cost_search(grafo, inicio, destino, velocidade,
     contador = itertools.count()             # desempate: sai o que entrou primeiro
     fronteira = [(0.0, next(contador), inicio, bateria, [inicio])]
     melhor_g = {(inicio, bateria): 0.0}
+    bateria_expandida = {}                   # nó -> maior bateria com que já foi expandido
     expandidos = 0
 
     while fronteira:
         g, _, no, bat, caminho = heapq.heappop(fronteira)
         if g > melhor_g.get((no, bat), INFINITO):    # entrada desatualizada
             continue
+        if _dominado(bateria_expandida, no, bat):    # já se chegou aqui mais cedo e com mais bateria
+            continue
+        bateria_expandida[no] = bat
         expandidos += 1
 
         if no == destino:                    # teste objetivo ao EXPANDIR (garante o ótimo)
             return caminho, g, expandidos
 
         for vizinho, tempo, nova_bat in _sucessores(grafo, no, bat, fechados, velocidade, pulsos_por_porcento):
+            if _dominado(bateria_expandida, vizinho, nova_bat):
+                continue
             novo_g = g + tempo
             if novo_g < melhor_g.get((vizinho, nova_bat), INFINITO):
                 melhor_g[(vizinho, nova_bat)] = novo_g
@@ -336,6 +359,8 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
     h(n) -> estimativa do tempo que falta até ao destino (a heurística)
 
     É ÓTIMA se a heurística for admissível (nunca sobrestima o custo real).
+    Com a poda por dominância (por causa da bateria), precisa de uma heurística
+    CONSISTENTE; as três heurísticas deste módulo são.
     """
     # Desempate: quando dois nós têm o mesmo f, sai o que entrou primeiro.
     # Sem isto, o heapq tentaria comparar os caminhos (listas).
@@ -344,12 +369,18 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
     # Fronteira = fila de prioridade ordenada por f. Elementos: (f, desempate, g, nó, bateria, caminho)
     fronteira = [(heuristica(inicio), next(contador), 0.0, inicio, bateria, [inicio])]
     melhor_g = {(inicio, bateria): 0.0}      # melhor g conhecido para cada estado (nó, bateria)
+    bateria_expandida = {}                   # nó -> maior bateria com que já foi expandido
     expandidos = 0
 
     while fronteira:
         _, _, g, no, bat, caminho = heapq.heappop(fronteira)   # o de menor f
         if g > melhor_g.get((no, bat), INFINITO):              # entrada desatualizada
             continue
+        # Poda por dominância: válida porque as heurísticas usadas são CONSISTENTES
+        # (com h consistente, os estados de um mesmo nó saem por ordem crescente de g).
+        if _dominado(bateria_expandida, no, bat):
+            continue
+        bateria_expandida[no] = bat
         expandidos += 1
 
         # Teste objetivo ao EXPANDIR (e não ao gerar): garante a otimalidade.
@@ -358,6 +389,8 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
             return caminho, g, expandidos
 
         for vizinho, tempo, nova_bat in _sucessores(grafo, no, bat, fechados, velocidade, pulsos_por_porcento):
+            if _dominado(bateria_expandida, vizinho, nova_bat):
+                continue
             novo_g = g + tempo                                  # custo do operador: tempo (pulsos)
             if novo_g < melhor_g.get((vizinho, nova_bat), INFINITO):
                 melhor_g[(vizinho, nova_bat)] = novo_g

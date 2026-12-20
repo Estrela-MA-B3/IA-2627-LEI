@@ -36,6 +36,7 @@ class Config:
     prob_estacao_indisponivel: float = 0.01
     duracao_estacao_indisponivel: int = 30
     limiar_recarga: int = 15                 # %
+    reserva_bateria: int = 5                 # % de folga na decisão de recarregar (imprevistos pelo caminho)
     raio_comunicacao: float = 15.0           # metros, medidos no grafo
     validade_info: int = 20                  # T_v: pulsos até uma porta "fechada" voltar a contar como aberta
     # Bateria: 1% por pulso a mover-se e 1% a cada 3 pulsos parado. Com estes valores um drone
@@ -89,7 +90,11 @@ class Simulacao:
         self.estacoes = self.g.nos_do_tipo(ESTACAO_RECARGA)
         self.indisponivel = {}                       # estação -> pulsos que faltam
         self.valor_total = sum(n.valor for n in self.g.nos.values() if n.tipo == SALA_BENS)
-        self._dist = self._distancias_todos_pares()  # para o raio de comunicação
+        # Lista FIXA das salas com bens, tirada da planta no início. Os drones conhecem a
+        # planta, mas não sabem quais já foram roubadas: uma sala roubada passa a SALA no
+        # grafo, por isso usar nos_do_tipo(SALA_BENS) durante a simulação era "batota".
+        self.salas_bens = self.g.nos_do_tipo(SALA_BENS)
+        self._dist = self._distancias_todos_pares()  # para o raio de comunicação e a heurística
 
         self.drones = self._colocar_drones()
         self.intrusos = []
@@ -108,7 +113,7 @@ class Simulacao:
 
     def _colocar_drones(self):
         """Estado inicial: cada drone vai para a sala com bens com MENOS drones (empate: menor índice)."""
-        salas = self.g.nos_do_tipo(SALA_BENS) or self.saidas
+        salas = self.salas_bens or self.saidas
         contagem = {s: 0 for s in salas}
         drones = []
         for i, nome_tipo in enumerate(self.cfg.drones, start=1):
@@ -211,10 +216,18 @@ class Simulacao:
             self.log(f"{i.id} ({perfil}, {vel}) entra por {entrada}", "entrada")
 
     def _descobrir(self, intruso, no):
-        """Ao chegar a um nó, o intruso passa a conhecer esse nó e os vizinhos (M̂ cresce)."""
+        """Ao chegar a um nó, o intruso passa a conhecer esse nó e os vizinhos (M̂ cresce).
+
+        Também vê o que há nesses nós NESTE momento: guarda o valor de cada sala com bens
+        que vê. Esse valor não se atualiza sozinho: se outro intruso roubar a sala depois,
+        este só o descobre quando lá voltar (ou passar ao lado).
+        """
         intruso.visitados.add(no)
-        intruso.conhecidos.add(no)
-        intruso.conhecidos.update(v for v, _ in self.g.vizinhos(no))
+        vistos = [no] + [v for v, _ in self.g.vizinhos(no)]
+        intruso.conhecidos.update(vistos)
+        for n in vistos:
+            if self.g.nos[n].tipo == SALA_BENS or n in intruso.valores_vistos:
+                intruso.valores_vistos[n] = self.g.nos[n].valor
 
     def _agir_intruso(self, i):
         if i.em_transito():
@@ -227,6 +240,7 @@ class Simulacao:
         if no.tipo == SALA_BENS and no.valor > 0 and not i.a_fugir and not i.objetivo_cumprido():
             i.acao = "rouba"
             i.q += self.g.recolher_bens(i.no)
+            i.valores_vistos[i.no] = 0.0
             self.log(f"{i.id} rouba {i.no} (Q = {i.q:g} €)", "roubo")
             return
 
@@ -268,7 +282,8 @@ class Simulacao:
         if i.a_fugir:
             return mais_proximo([s for s in self.saidas if s in i.conhecidos])
         # sorted(): os conjuntos não têm ordem fixa; ordenar torna as simulações reprodutíveis
-        salas = [n for n in sorted(i.conhecidos) if self.g.nos[n].tipo == SALA_BENS and self.g.nos[n].valor > 0]
+        # Só as salas onde VIU bens (o valor atual de uma sala longe não está à vista)
+        salas = [n for n, valor in sorted(i.valores_vistos.items()) if valor > 0]
         if salas:
             return mais_proximo(salas)
         fronteira = [n for n in sorted(i.conhecidos) if n not in i.visitados and self.g.acessivel(n, fechados)]
@@ -282,7 +297,16 @@ class Simulacao:
     # Movimento (comum a drones e intrusos)
     # ------------------------------------------------------------------
     def _avancar(self, agente):
-        """Avança um pulso no plano. Atravessar uma aresta demora ⌈tempo⌉ pulsos."""
+        """Avança UM pulso no plano. Atravessar uma aresta demora ⌈tempo⌉ pulsos.
+
+        A bateria do drone gasta-se em cada pulso de movimento (1% por pulso, por omissão).
+        No fim de uma aresta o total gasto é ⌈tempo / pulsos_por_porcento⌉, o mesmo valor
+        que a procura usa, por isso os planos continuam a bater certo com a simulação.
+
+        Se a porta de destino fechar enquanto o agente atravessa a aresta, ele só o
+        descobre quando lá chega: fica a saber que está fechada (F̂) e tem de VOLTAR
+        para trás pela mesma aresta, o que gasta outra vez o mesmo tempo e bateria.
+        """
         if not agente.em_transito():
             if not agente.plano:
                 return False
@@ -290,9 +314,22 @@ class Simulacao:
             if not self.g.acessivel_real(prox):          # está à frente da porta e vê-a fechada
                 self._porta_fechada(agente, prox)
                 return False
-            agente.fechados.pop(prox, None)             # vê-a aberta: F̂ volta a 1 para esta porta
+            agente.observar_porta(prox, True, self.pulso)   # vê-a aberta: F̂ volta a 1 para esta porta
             pulsos = max(1, self.g.tempo(agente.no, prox, agente.velocidade))
             agente.transito = (prox, pulsos)
+            agente.pulsos_na_aresta = 0
+
+        # Um pulso de movimento: gasta bateria (drones)
+        if isinstance(agente, Drone):
+            if agente.pulsos_na_aresta % self.cfg.pulsos_por_porcento_mover == 0:
+                agente.bateria -= 1
+            if agente.bateria <= 0:
+                outro_lado = agente.regresso_de or agente.transito[0]
+                agente.vivo = False
+                agente.transito = None
+                self.log(f"{agente.id} fica sem bateria entre {agente.no} e {outro_lado} e morre", "morte")
+                return True
+        agente.pulsos_na_aresta += 1
 
         prox, faltam = agente.transito
         faltam -= 1
@@ -301,32 +338,34 @@ class Simulacao:
             return True
 
         agente.transito = None
-        if not self.g.acessivel_real(prox):              # fechou enquanto atravessava: volta para trás
-            self._porta_fechada(agente, prox)
+        if agente.regresso_de is not None:              # acabou de voltar para trás: está de novo na origem
+            agente.distancia += self.g.distancia(agente.no, agente.regresso_de)
+            agente.regresso_de = None
             return True
-        distancia = self.g.distancia(agente.no, prox)
-        tempo = self.g.tempo(agente.no, prox, agente.velocidade)
+        if not self.g.acessivel_real(prox):              # fechou enquanto atravessava: tem de voltar
+            agente.distancia += self.g.distancia(agente.no, prox)
+            self._porta_fechada(agente, prox)
+            agente.regresso_de = prox
+            agente.transito = (agente.no, agente.pulsos_na_aresta)   # o mesmo caminho, de volta
+            agente.pulsos_na_aresta = 0
+            return True
+        agente.distancia += self.g.distancia(agente.no, prox)
         agente.no = prox
-        agente.distancia += distancia
         agente.plano.pop(0)
-        if isinstance(agente, Drone):
-            agente.bateria -= consumo_bateria(tempo, self.cfg.pulsos_por_porcento_mover)
-            if agente.bateria <= 0:
-                agente.vivo = False
-                self.log(f"{agente.id} fica sem bateria em {agente.no} e morre", "morte")
-        else:
+        if not isinstance(agente, Drone):
             self._descobrir(agente, prox)
         return True
 
     def _porta_fechada(self, agente, porta):
         """O agente descobre uma porta fechada: atualiza F̂ e obriga a replanear."""
-        agente.fechados[porta] = self.pulso
+        agente.observar_porta(porta, False, self.pulso)
         agente.plano = []
 
     # ------------------------------------------------------------------
     # 4/8. Deteção e captura (só no mesmo nó)
     # ------------------------------------------------------------------
     def _detetar_e_capturar(self):
+        self._observacao_negativa()
         for i in self.intrusos:
             if not i.ativo() or i.em_transito():
                 continue
@@ -337,10 +376,15 @@ class Simulacao:
                     if not d.tipo.captura:
                         self.log(f"{d.id} avista {i.id} em {i.no}", "avistamento")
                 d.intrusos_vistos[i.id] = (i.no, self.pulso)
-                if d.tipo.captura and d.bateria > 0 and d.ocupado == 0:
+                # No máximo uma captura por drone em cada pulso (a captura ocupa-o esse pulso)
+                # Um drone em modo de recarga não captura: vai a caminho da base ou está pousado,
+                # e a bateria que lhe resta está contada para chegar à estação.
+                if (d.tipo.captura and not d.a_recarregar and d.ocupado == 0
+                        and d.ultima_captura != self.pulso):
                     i.estado = "capturado"
                     i.pulso_saida = self.pulso
                     d.ocupado = self.cfg.pulsos_captura            # a captura ocupa o drone 1 pulso
+                    d.ultima_captura = self.pulso
                     for outro in self.drones:                      # quem está no nó vê a captura
                         if outro.vivo and not outro.em_transito() and outro.no == i.no:
                             outro.intrusos_capturados.add(i.id)
@@ -350,6 +394,19 @@ class Simulacao:
                     i.a_fugir = True
                     i.plano = []
                     self.log(f"{i.id} vê {d.id} em {i.no} e foge", "avistamento")
+
+    def _observacao_negativa(self):
+        """Um drone que está no último sítio onde um intruso foi visto, e não o vê lá,
+        fica a saber que ele JÁ NÃO ESTÁ ali: (None, pulso). Isto é uma observação nova,
+        por isso também se propaga na comunicação e substitui o avistamento antigo.
+        (Usa só o que o drone vê no próprio nó.)"""
+        presentes = {(i.no, i.id) for i in self.intrusos if i.ativo() and not i.em_transito()}
+        for d in self.drones:
+            if not d.vivo or d.em_transito():
+                continue
+            for iid, (no, visto) in list(d.intrusos_vistos.items()):
+                if no == d.no and (no, iid) not in presentes and visto < self.pulso:
+                    d.intrusos_vistos[iid] = (None, self.pulso)
 
     # ------------------------------------------------------------------
     # 5. Comunicação entre drones (dentro do raio)
@@ -361,13 +418,15 @@ class Simulacao:
                 if a.id >= b.id or self._dist[a.no][b.no] > self.cfg.raio_comunicacao:
                     continue
                 for x, y in ((a, b), (b, a)):
-                    for porta, visto in x.fechados.items():
-                        if visto > y.fechados.get(porta, -1):
-                            y.fechados[porta] = visto
+                    for porta, (aberta, visto) in x.portas_vistas.items():
+                        y.observar_porta(porta, aberta, visto)   # fica a observação mais recente
                     for iid, (no, visto) in x.intrusos_vistos.items():
                         if visto > y.intrusos_vistos.get(iid, (None, -1))[1]:
                             y.intrusos_vistos[iid] = (no, visto)
                     y.intrusos_capturados |= x.intrusos_capturados
+                    for e, (operacional, visto) in x.estacoes.items():
+                        if visto > y.estacoes.get(e, (True, -1))[1]:
+                            y.estacoes[e] = (operacional, visto)
 
     # ------------------------------------------------------------------
     # 7. Drones
@@ -383,6 +442,7 @@ class Simulacao:
             self._vigiar(d)
             return
 
+        self._observar_estacao(d)
         estacao = self._precisa_de_recarregar(d)
         if estacao is not None:
             d.a_recarregar = True
@@ -402,7 +462,7 @@ class Simulacao:
             d.acao = "vigia"
             self._vigiar(d)
             return
-        alvos = {no for no, _ in d.intrusos_vistos.values()}
+        alvos = {no for no, _ in d.intrusos_vistos.values() if no is not None}
         if d.a_recarregar:
             d.acao = f"→ {destino} (recarga)"
         elif d.tipo.captura and destino in alvos:
@@ -415,7 +475,7 @@ class Simulacao:
         if destino != d.destino or not d.plano or plano_invalido:
             # Heurística das portas abertas, lida da tabela de distâncias já calculada no início
             # (evita repetir um Dijkstra completo em cada replaneamento).
-            h = lambda n, dest=destino, v=d.velocidade: self._dist[n][dest] / v
+            h = lambda n, dest=destino, v=d.velocidade: self.distancia(n, dest) / v
             caminho, _, expandidos = a_star_search(self.g, d.no, destino, d.velocidade, h,
                                                    fechados=fechados, bateria=d.bateria,
                                                    pulsos_por_porcento=self.cfg.pulsos_por_porcento_mover)
@@ -450,17 +510,30 @@ class Simulacao:
         o drone só continua se, depois de atravessar qualquer aresta que sai daqui,
         ainda conseguir voltar e chegar à estação. Como o caminho a partir do nó
         seguinte nunca custa mais do que voltar para trás e seguir daqui, basta
-            B > gasto(aqui → estação) + 2 × (maior consumo de uma aresta que sai daqui).
+            B > gasto(aqui → estação) + 2 × (maior consumo de uma aresta que sai daqui) + reserva
+        A reserva (5%, em Config) tem de ser pelo menos 1, porque chegar com 0% é morrer;
+        o resto é folga para imprevistos (pairar uns pulsos, um desvio curto).
+        Se nenhuma estação for alcançável com o que sabe das portas, usa uma estimativa
+        otimista (com as portas que sabe fechadas abertas) e, se for caso disso, entra em
+        modo de recarga e pousa até poder seguir.
         """
         if d.a_recarregar:
             estacao, _ = self._estacao_mais_proxima(d)
-            if d.no in self.estacoes and (estacao is None or not self.g.nos[estacao].operacional):
+            if estacao is None and d.no in self.estacoes:
                 return d.no                   # já está numa estação: espera aqui pousado que volte
+            if estacao is None:               # sem caminho conhecido: mantém o destino (pousa à espera)
+                estacao, _ = self._estacao_mais_proxima_de(d, self.estacoes, ignorar_fechados=True)
             return estacao
         estacao, gasto = self._estacao_mais_proxima(d)
         if estacao is None:
-            return None
-        margem = 2 * self._maior_consumo_aqui(d) + 1
+            # Nenhuma estação alcançável com o que sabe das portas. Não pode ignorar a bateria
+            # (antes ficava a vigiar e a gastar até morrer): usa uma estimativa OTIMISTA, com as
+            # portas que sabe fechadas abertas. Se tiver de ir recarregar, entra em modo de recarga;
+            # como não tem caminho, pousa sem gastar bateria até uma porta reabrir.
+            estacao, gasto = self._estacao_mais_proxima_de(d, self.estacoes, ignorar_fechados=True)
+            if estacao is None:
+                return None
+        margem = 2 * self._maior_consumo_aqui(d) + self.cfg.reserva_bateria
         if d.bateria <= self.cfg.limiar_recarga or d.bateria <= gasto + margem:
             self.log(f"{d.id} vai recarregar a {estacao} (bateria {d.bateria}%)", "recarga")
             return estacao
@@ -473,17 +546,35 @@ class Simulacao:
     def _estacao_mais_proxima(self, d):
         """(estação mais próxima, bateria necessária para lá chegar).
 
-        Prefere as estações operacionais. Se nenhuma operacional for alcançável, escolhe a
-        mais próxima mesmo indisponível: o drone vai até lá e espera pousado que volte.
+        Prefere as estações que o drone ACHA operacionais (o que viu ou lhe comunicaram).
+        Se nenhuma dessas for alcançável, escolhe a mais próxima mesmo que a ache
+        indisponível: o drone vai até lá e espera pousado que volte.
         """
-        operacionais = self._estacao_mais_proxima_de(d, [e for e in self.estacoes if self.g.nos[e].operacional])
+        operacionais = self._estacao_mais_proxima_de(d, [e for e in self.estacoes if self._acha_operacional(d, e)])
         if operacionais[0] is not None:
             return operacionais
         return self._estacao_mais_proxima_de(d, self.estacoes)
 
-    def _estacao_mais_proxima_de(self, d, estacoes):
+    def _observar_estacao(self, d):
+        """O drone só sabe o estado de uma estação quando está nela (observação local)."""
+        if d.no in self.estacoes:
+            d.estacoes[d.no] = (self.g.nos[d.no].operacional, self.pulso)
+
+    def _acha_operacional(self, d, estacao):
+        """A estação está operacional SEGUNDO O QUE O DRONE SABE (como F̂ para as portas).
+
+        Sem informação, assume que está. Se a viu (ou soube que estava) indisponível, conta
+        como indisponível durante `validade_info` pulsos; depois volta a contar como operacional.
+        """
+        info = d.estacoes.get(estacao)
+        if info is None:
+            return True
+        operacional, visto = info
+        return operacional or self.pulso - visto >= self.cfg.validade_info
+
+    def _estacao_mais_proxima_de(self, d, estacoes, ignorar_fechados=False):
         melhor, melhor_gasto = None, INFINITO
-        fechados = d.fechados_conhecidos(self.pulso, self.cfg.validade_info)
+        fechados = frozenset() if ignorar_fechados else d.fechados_conhecidos(self.pulso, self.cfg.validade_info)
         for e in estacoes:
             caminho, _, _ = uniform_cost_search(self.g, d.no, e, d.velocidade, fechados=fechados)
             if caminho is None:
@@ -497,6 +588,13 @@ class Simulacao:
     # ------------------------------------------------------------------
     # Auxiliares e resultado
     # ------------------------------------------------------------------
+    def distancia(self, a, b):
+        """Distância (m) do caminho mais curto entre a e b na planta, com as portas abertas.
+
+        É informação da planta (que os drones conhecem), não do estado atual das portas.
+        """
+        return self._dist[a][b]
+
     def _agentes_ativos(self):
         return [d for d in self.drones if d.vivo] + [i for i in self.intrusos if i.ativo()]
 
@@ -509,7 +607,10 @@ class Simulacao:
             valor_roubado=sum(i.q for i in self.intrusos if i.estado == "fugiu"),
             valor_recuperado=sum(i.q for i in self.intrusos if i.estado == "capturado"),
             drones_mortos=sum(not d.vivo for d in self.drones),
-            custo_operacional=sum(d.pulsos_ativo * d.tipo.custo_por_pulso for d in self.drones),
+            # Um drone perdido conta como ativo até ao fim (o custo do equipamento não desaparece):
+            # assim perder drones nunca faz o custo parecer mais baixo.
+            custo_operacional=sum((d.pulsos_ativo if d.vivo else self.pulso) * d.tipo.custo_por_pulso
+                                  for d in self.drones),
             replaneamentos=sum(d.replaneamentos for d in self.drones),
             nos_expandidos=sum(d.nos_expandidos for d in self.drones),
             distancia_drones=sum(d.distancia for d in self.drones),
@@ -553,13 +654,14 @@ class EstrategiaPerseguicaoDireta:
         # Só usa o que ESTE drone sabe: avistamentos recentes de intrusos que ele não
         # sabe estarem capturados (não consulta o estado real dos intrusos).
         candidatos = [no for iid, (no, visto) in sorted(d.intrusos_vistos.items())
-                      if iid not in d.intrusos_capturados and sim.pulso - visto < sim.cfg.validade_info]
+                      if no is not None and iid not in d.intrusos_capturados
+                      and sim.pulso - visto < sim.cfg.validade_info]
         if not candidatos:
             return None
-        return min(candidatos, key=lambda no: sim._dist[d.no][no])
+        return min(candidatos, key=lambda no: sim.distancia(d.no, no))
 
     def _proxima_patrulha(self, sim, d):
-        salas = sim.g.nos_do_tipo(SALA_BENS) or sim.saidas
+        salas = sim.salas_bens or sim.saidas          # lista fixa (não "sabe" que salas foram roubadas)
         k = self._patrulha.get(d.id, 0)
         if d.no == salas[k % len(salas)]:
             k += 1

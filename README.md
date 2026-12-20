@@ -80,7 +80,7 @@ python3 src/correr_simulacao.py --corridas 100 --seed 1 --sem-cor > resultados.t
 
 Ao lado do mapa aparecem o estado de cada **drone** (posição, barra de bateria e
 ação), de cada **intruso** (perfil, valor roubado e estado) e os **últimos eventos**:
-`✓` captura, `✗` fuga, `€` roubo, `◉` avistamento, `⚡` recarga, `✝` drone sem bateria.
+`✓` captura, `✗` fuga, `€` roubo, `◉` avistamento, `↻` recarga, `✝` drone sem bateria.
 
 ### Testes e comparação dos algoritmos
 
@@ -113,8 +113,8 @@ drone e os perfis de intruso estão no topo de `src/agentes.py`.
 | Portas / barreiras | mudam com 10% / 2% de probabilidade por pulso, garantindo sempre um caminho até uma saída |
 | Estações de recarga | 1% de probabilidade por pulso de ficarem indisponíveis, durante 30 pulsos |
 | Tempo de uma aresta | ⌈distância / velocidade⌉ pulsos (igual na procura e na simulação) |
-| Bateria | 1% por pulso a mover-se, 1% a cada 3 pulsos parado; vai recarregar com 15% ou quando só lhe chega para a estação (com uma margem de um passo); pousa enquanto espera |
+| Bateria | 1% por pulso a mover-se, 1% a cada 3 pulsos parado; vai recarregar com 15% ou quando só lhe chega para a estação (margem de um passo + 5% de reserva); pousa enquanto espera |
 | Portas com agentes | uma porta não fecha com alguém lá dentro; quem vai a caminho pode encontrá-la fechada e tem de voltar |
-| Captura | ocupa o drone durante 1 pulso |
-| Comunicação | drones a 15 m ou menos partilham portas fechadas e intrusos avistados |
+| Captura | ocupa o drone durante 1 pulso (no máximo uma por pulso); um drone em modo de recarga não captura |
+| Comunicação | drones a 15 m ou menos partilham o que viram das portas, das estações de recarga, dos intrusos e das capturas (fica sempre a observação mais recente) |
 | Validade da informação | uma porta vista fechada volta a contar como aberta passados 20 pulsos |

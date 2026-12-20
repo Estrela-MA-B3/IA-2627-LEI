@@ -310,7 +310,7 @@ def testar_simulador():
     b, rb, _ = correr(5)
     verificacoes.append(("a mesma semente dá a mesma simulação", ra == rb and a.eventos == b.eventos))
 
-    # Garantia de rota de fuga, bateria nunca negativa e mortes raras em missões longas
+    # Garantia de rota de fuga, bateria nunca negativa e NENHUMA morte em missões longas
     violacoes_total, mortes, bateria_negativa = 0, 0, False
     longa = dict(max_pulsos=400, intrusos=[(t, "ganancioso", "normal") for t in range(0, 400, 50)])
     for seed in range(15):
@@ -318,16 +318,137 @@ def testar_simulador():
         violacoes_total += violacoes
         mortes += r.drones_mortos
         bateria_negativa |= any(d.bateria < 0 for d in sim.drones)
+    # Casos difíceis encontrados na avaliação: portas a mudar muito, só caçadores, mapa pequeno
+    dificil = dict(max_pulsos=600, prob_mudar_porta=0.3, prob_mudar_barreira=0.1, prob_estacao_indisponivel=0.03,
+                   intrusos=[(t, "ganancioso", "rapido") for t in range(0, 600, 25)], drones=["cacador"] * 4)
+    for mapa, seed in ((MAPA, 52), (MAPA_EDIFICIO, 30), (MAPA, 1003), (MAPA_EDIFICIO, 1010)):
+        sim = Simulacao(Grafo.carregar(mapa), Config(**dificil), seed=seed)
+        mortes += sim.correr().drones_mortos
+        bateria_negativa |= any(d.bateria < 0 for d in sim.drones)
     verificacoes += [
         ("há sempre caminho até uma saída (15 missões de 400 pulsos)", violacoes_total == 0),
         ("a bateria nunca fica negativa", not bateria_negativa),
-        ("os drones gerem a recarga (no máximo 1 morte em 15 missões longas)", mortes <= 1),
+        ("os drones gerem a recarga: 0 mortes (15 missões longas + 4 muito difíceis)", mortes == 0),
     ]
+
+    verificacoes += testar_correcoes()
 
     for nome, ok in verificacoes:
         print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
     falhas = [n for n, ok in verificacoes if not ok]
     assert not falhas, f"Testes do simulador falharam: {falhas}"
+
+
+def testar_correcoes():
+    """Uma verificação para cada problema grave apontado na avaliação (P1 a P4)."""
+    from simulador import Simulacao, Config
+    from agentes import Drone, Intruso, TIPOS_DRONE, PERFIS_INTRUSO
+    v = []
+
+    # P1: atravessar uma aresta gasta bateria em cada pulso; se a porta fechar pelo
+    # caminho, voltar para trás gasta outra vez o mesmo tempo e a mesma bateria.
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=[], intrusos=[]), seed=0)
+    d = Drone(id="D9", no="C1", velocidade=2.0, tipo=TIPOS_DRONE["misto"], plano=["P1"])
+    sim.drones.append(d)
+    ida = sim.g.tempo("C1", "P1", 2.0)                    # 4 m a 2 m/pulso = 2 pulsos
+    sim._avancar(d)                                       # 1.º pulso a caminho de P1
+    bateria_meio = d.bateria
+    sim.g.definir_aberto("P1", False)                     # a porta fecha enquanto ele vai
+    pulsos = 1
+    while d.em_transito():
+        sim._avancar(d)
+        pulsos += 1
+    v += [
+        ("P1: gasta bateria a meio da aresta (não só à chegada)", bateria_meio == 99),
+        ("P1: porta fechada pelo caminho: volta à origem e fica a saber (F̂)",
+         d.no == "C1" and "P1" in d.fechados_conhecidos(sim.pulso, 20) and d.regresso_de is None),
+        ("P1: ida e volta demoram e gastam o dobro", pulsos == 2 * ida and d.bateria == 100 - 2 * ida),
+    ]
+
+    # P2: com a bateria, a procura não multiplica estados (poda por dominância)
+    g = Grafo.carregar(MAPA)
+    _, _, sem_bateria = uniform_cost_search(g, "Ses1", "Sv1", 2, fechados={"P1", "B1"})
+    _, _, com_bateria = uniform_cost_search(g, "Ses1", "Sv1", 2, fechados={"P1", "B1"}, bateria=100)
+    v.append(("P2: sem caminho, a bateria não aumenta os nós expandidos "
+              f"({sem_bateria} vs {com_bateria})", com_bateria == sem_bateria))
+
+    # P3: o drone só sabe o estado de uma estação se a viu ou se lho comunicaram
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=["misto", "misto"], intrusos=[]), seed=0)
+    d1, d2 = sim.drones
+    sim.g.nos["R1"].operacional = False
+    acha_antes = sim._acha_operacional(d1, "R1")
+    d1.no = "R1"
+    sim._observar_estacao(d1)
+    d2.no = "C3"                                          # a 4 m de R1: dentro do raio
+    sim._comunicar()
+    v += [
+        ("P3: estação avariada longe: o drone não sabe (acha que funciona)", acha_antes),
+        ("P3: depois de a ver, sabe que está avariada", not sim._acha_operacional(d1, "R1")),
+        ("P3: e passa a informação a outro drone dentro do raio", not sim._acha_operacional(d2, "R1")),
+    ]
+
+    # P4: roubar uma sala não muda a patrulha dos drones nem o que os outros intrusos sabem
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=["cacador"], intrusos=[]), seed=0)
+    antes = list(sim.salas_bens)
+    i1 = Intruso(id="I8", no="Ses1", velocidade=2.0, perfil=PERFIS_INTRUSO["ganancioso"])
+    i2 = Intruso(id="I9", no="Ses1", velocidade=2.0, perfil=PERFIS_INTRUSO["ganancioso"])
+    sim._descobrir(i2, "P2")                              # i2 vê Sv2 (vizinha de P2) com bens
+    sim._descobrir(i1, "Sv2")
+    sim.g.recolher_bens("Sv2")                            # i1 rouba Sv2; i2 não está lá
+    v += [
+        ("P4: a lista de salas da patrulha não muda quando uma sala é roubada", sim.salas_bens == antes),
+        ("P4: outro intruso não sabe do roubo que não viu", i2.valores_vistos.get("Sv2", 0) > 0),
+    ]
+    sim._descobrir(i2, "Sv2")
+    v.append(("P4: ...até lá chegar e ver a sala vazia", i2.valores_vistos["Sv2"] == 0))
+
+    # --- Segunda avaliação (C1, C3, C4, C5) ---
+    # C1: sem nenhuma estação alcançável (portas que sabe fechadas), com pouca bateria,
+    # o drone entra em modo de recarga e POUSA (não fica a vigiar e a gastar até morrer).
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=["misto"], intrusos=[]), seed=0)
+    d = sim.drones[0]
+    d.no, d.bateria = "Sv2", 20                           # de Sv2, R1 só se alcança por P1 ou por B1
+    for porta in ("P1", "B1"):
+        d.observar_porta(porta, False, 0)                 # sabe P1 e B1 fechadas: R1 fica "isolada"
+    sim._agir_drone(d, d.no)
+    bateria_antes = d.bateria
+    for _ in range(10):
+        sim._agir_drone(d, d.no)
+    v.append(("C1: sem estação alcançável e bateria baixa: entra em recarga e pousa sem gastar",
+              d.a_recarregar and d.bateria == bateria_antes and d.acao.startswith("pousado")))
+
+    # C3: um drone não captura dois intrusos no mesmo pulso
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=["misto"], intrusos=[]), seed=0)
+    d = sim.drones[0]
+    for k in (1, 2):
+        sim.intrusos.append(Intruso(id=f"I{k}", no=d.no, velocidade=2.0, perfil=PERFIS_INTRUSO["ganancioso"]))
+    sim._detetar_e_capturar()
+    d.ocupado = 0                                         # como no passo 7, a ocupação acaba neste pulso
+    sim._detetar_e_capturar()
+    v.append(("C3: no máximo uma captura por drone em cada pulso",
+              sum(i.estado == "capturado" for i in sim.intrusos) == 1))
+
+    # C4: uma observação "fechada" mais antiga, vinda por comunicação, não apaga uma "aberta" mais recente
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=["misto", "misto"], intrusos=[]), seed=0)
+    a, b = sim.drones
+    a.no = b.no = "C1"
+    b.observar_porta("P1", False, 5)                      # b viu P1 fechada no pulso 5
+    a.observar_porta("P1", True, 10)                      # a viu P1 aberta no pulso 10
+    sim.pulso = 10
+    sim._comunicar()
+    v.append(("C4: a comunicação fica com a observação mais recente (P1 aberta para os dois)",
+              "P1" not in a.fechados_conhecidos(10, 20) and "P1" not in b.fechados_conhecidos(10, 20)))
+
+    # C5: o drone chega ao último sítio onde viu um intruso, não o vê: deixa de o perseguir ali
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=["cacador"], intrusos=[]), seed=0)
+    d = sim.drones[0]
+    d.intrusos_vistos["I9"] = (d.no, 0)
+    sim.pulso = 3
+    sim._detetar_e_capturar()
+    v.append(("C5: chega ao sítio, não vê o intruso: fica a saber que ele já não está lá",
+              d.intrusos_vistos["I9"] == (None, 3)
+              and sim.estrategia._intruso_mais_proximo(sim, d) is None))
+    return v
 
 
 if __name__ == "__main__":
