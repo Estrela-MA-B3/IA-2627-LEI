@@ -626,10 +626,57 @@ def testar_llm():
     assert not falhas, f"Testes do LLM falharam: {falhas}"
 
 
+def testar_minimax():
+    from algorithms import minimax_alpha_beta
+    from simulador import Simulacao, Config
+    from estrategias import EstrategiaIntercecao
+    titulo("7. PROCURA COMPETITIVA (MINIMAX E ALFA-BETA)")
+    g = Grafo.carregar(MAPA_EDIFICIO)
+    saidas = g.nos_do_tipo(ENTRADA_SAIDA)
+    v = []
+
+    # Equivalência de valor entre Minimax puro e Alfa-Beta + medição dos cortes
+    pares = [("C4", "C6"), ("C2", "Sv3"), ("B1", "C7"), ("Sv1", "C3")]
+    mesmo_valor, total_mm, total_ab, total_cortes = True, 0, 0, 0
+    for pd, pi in pares:
+        _, v_mm, n_mm, _ = minimax_alpha_beta(g, pd, pi, saidas, profundidade=4, usar_poda=False)
+        _, v_ab, n_ab, c_ab = minimax_alpha_beta(g, pd, pi, saidas, profundidade=4, usar_poda=True)
+        mesmo_valor &= math.isclose(v_mm, v_ab)
+        total_mm += n_mm
+        total_ab += n_ab
+        total_cortes += c_ab
+    reducao = 1.0 - total_ab / total_mm
+    v += [
+        ("Minimax e Alfa-Beta devolvem exatamente o mesmo valor (4 cenários, prof=4)", mesmo_valor),
+        (f"Alfa-Beta reduz nós avaliados ({total_ab} vs {total_mm}, -{reducao:.0%}, {total_cortes} cortes)",
+         total_ab < total_mm and total_cortes > 0),
+    ]
+
+    # Captura imediata quando o intruso está num nó adjacente
+    jog, val, _, _ = minimax_alpha_beta(g, "C6", "C7", saidas, profundidade=3, maximizador=True)
+    v.append(("captura imediata: escolhe o nó do intruso adjacente", jog == "C7" and val > 900))
+
+    # Respeita portas conhecidas como fechadas (F̂)
+    jog_f, _, _, _ = minimax_alpha_beta(g, "C4", "C5", saidas, profundidade=3, fechados={"B1"})
+    v.append(("respeita F̂: nunca escolhe uma porta conhecida como fechada", jog_f != "B1"))
+
+    # Estratégia minimax corre sem erros nem mortes no simulador
+    mortes = sum(Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(),
+                           EstrategiaIntercecao(usar_minimax=True), seed=s).correr().drones_mortos
+                 for s in range(1, 11))
+    v.append(("estratégia Minimax corre 10 simulações sem erros nem mortes", mortes == 0))
+
+    for nome, ok in v:
+        print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
+    falhas = [n for n, ok in v if not ok]
+    assert not falhas, f"Testes do Minimax falharam: {falhas}"
+
+
 if __name__ == "__main__":
     testar_grafo()
     comparar_algoritmos()
     testar_simulador()
     testar_estrategia()
     testar_llm()
+    testar_minimax()
     print("\nTodos os testes passaram.")

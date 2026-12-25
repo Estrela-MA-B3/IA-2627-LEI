@@ -497,3 +497,94 @@ def heuristica_tempo_relaxado(grafo, destino, velocidade):
         return float(tempo_min.get(no, INFINITO))
     h.precalculo_expandidos = expandidos
     return h
+
+
+# ======================================================================
+# PROCURA EM CONTEXTOS COMPETITIVOS (MINIMAX E CORTES ALFA-BETA)
+# ======================================================================
+def _distancias_locais(grafo):
+    """Distâncias (m) entre todos os pares do grafo (ou subgrafo M̂), sem portas fechadas."""
+    dist = {}
+    for origem in grafo.nos:
+        d = {origem: 0.0}
+        heap = [(0.0, origem)]
+        while heap:
+            c, n = heapq.heappop(heap)
+            if c > d[n]:
+                continue
+            for v, peso in grafo.vizinhos(n):
+                nc = c + peso
+                if nc < d.get(v, INFINITO):
+                    d[v] = nc
+                    heapq.heappush(heap, (nc, v))
+        dist[origem] = d
+    return dist
+
+
+def minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist=None,
+                       profundidade=4, maximizador=True,
+                       fechados=frozenset(), usar_poda=True):
+    """Minimax com profundidade limitada e cortes alfa-beta (perseguição-evasão).
+
+    MAX = drone (quer capturar o intruso e afastá-lo das saídas).
+    MIN = intruso (quer fugir por uma saída e afastar-se do drone).
+    Devolve (melhor_no, valor, nos_avaliados, cortes).
+    Com usar_poda=False corre Minimax puro (para provar equivalência e medir cortes).
+    """
+    if dist is None:
+        dist = _distancias_locais(grafo)
+    saidas_set = set(saidas)
+    stats = [0, 0]   # [nos_avaliados, cortes]
+
+    def d_entre(a, b):
+        v = dist.get(a, {}).get(b, 500.0)
+        return 500.0 if v == INFINITO else float(v)
+
+    def dist_saida(n):
+        return min((d_entre(n, s) for s in saidas_set), default=500.0)
+
+    def avaliar(pd, pi, prof):
+        if pd == pi:
+            return 1000.0 + prof               # captura (prefere capturar mais cedo)
+        if pi in saidas_set:
+            return -1000.0 - prof              # fuga (intruso prefere fugir mais cedo)
+        return dist_saida(pi) - 1.5 * d_entre(pd, pi)
+
+    def jogadas_validas(pos):
+        viz = [v for v, _ in grafo.vizinhos(pos) if grafo.acessivel(v, fechados)]
+        return viz + [pos]                     # inclui esperar no nó atual
+
+    def rec(pd, pi, prof, eh_max, alfa, beta):
+        stats[0] += 1
+        if prof == 0 or pd == pi or pi in saidas_set:
+            return None, avaliar(pd, pi, prof)
+        if eh_max:
+            # Ordenação de jogadas (mais perto do intruso primeiro) potencia os cortes
+            opcoes = sorted(jogadas_validas(pd), key=lambda n: (d_entre(n, pi), n))
+            melhor_no, melhor_val = opcoes[0], -INFINITO
+            for n in opcoes:
+                _, val = rec(n, pi, prof - 1, False, alfa, beta)
+                if val > melhor_val:
+                    melhor_val, melhor_no = val, n
+                if usar_poda:
+                    alfa = max(alfa, melhor_val)
+                    if beta <= alfa:
+                        stats[1] += 1
+                        break
+            return melhor_no, melhor_val
+        else:
+            opcoes = sorted(jogadas_validas(pi), key=lambda n: (dist_saida(n) - d_entre(pd, n), n))
+            melhor_no, melhor_val = opcoes[0], INFINITO
+            for n in opcoes:
+                _, val = rec(pd, n, prof - 1, True, alfa, beta)
+                if val < melhor_val:
+                    melhor_val, melhor_no = val, n
+                if usar_poda:
+                    beta = min(beta, melhor_val)
+                    if beta <= alfa:
+                        stats[1] += 1
+                        break
+            return melhor_no, melhor_val
+
+    jogada, valor = rec(pos_drone, pos_intruso, profundidade, maximizador, -INFINITO, INFINITO)
+    return jogada, valor, stats[0], stats[1]

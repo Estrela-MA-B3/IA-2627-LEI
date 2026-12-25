@@ -15,6 +15,7 @@ Estratégias:
 """
 
 from agentes import VELOCIDADES_INTRUSO
+from algorithms import minimax_alpha_beta
 from simulador import EstrategiaPerseguicaoDireta  # noqa: F401  (reexportada para as experiências)
 
 # Os drones não sabem a velocidade de cada intruso: assumem a mais rápida possível
@@ -56,13 +57,17 @@ class EstrategiaIntercecao:
     nome = "Postos otimizados + interceção"
 
     def __init__(self, usar_intercecao=True, usar_postos=True, postos_otimizados=True,
-                 postos_fixos=None, postos_do_llm=False, salas_previstas=2, max_drones_por_intruso=2):
+                 postos_fixos=None, postos_do_llm=False, salas_previstas=2, max_drones_por_intruso=2,
+                 usar_minimax=False, raio_minimax=25.0, profundidade_minimax=4):
         self.usar_intercecao = usar_intercecao
         self.usar_postos = usar_postos
         self.postos_otimizados = postos_otimizados
         self.postos_do_llm = postos_do_llm
         self.salas_previstas = salas_previstas
         self.max_drones_por_intruso = max_drones_por_intruso
+        self.usar_minimax = usar_minimax
+        self.raio_minimax = raio_minimax
+        self.profundidade_minimax = profundidade_minimax
         self.postos = dict(postos_fixos) if postos_fixos else None   # id drone -> nó do posto
         if not usar_intercecao:
             self.nome = "Só postos otimizados"
@@ -72,6 +77,8 @@ class EstrategiaIntercecao:
             self.nome = "Postos teóricos + interceção"
         elif postos_do_llm:
             self.nome = "Postos do LLM + interceção"
+        elif usar_minimax:
+            self.nome = "Postos otimizados + Minimax"
         self.origem_postos = "fixos" if postos_fixos else None
 
     # ------------------------------------------------------------------
@@ -82,6 +89,11 @@ class EstrategiaIntercecao:
         for d in sim.drones:
             if not d.vivo:
                 continue
+            if self.usar_minimax and d.tipo.captura:
+                jogada = self._jogada_minimax(sim, d)
+                if jogada is not None:
+                    destinos[d.id] = jogada
+                    continue
             if self.usar_intercecao and d.tipo.captura:
                 plano = self._plano_coletivo(sim, d)   # o que TODOS devem fazer, segundo o que d sabe
                 if d.id in plano:
@@ -176,6 +188,24 @@ class EstrategiaIntercecao:
             ocupados.add(p)
         return postos
 
+    def _jogada_minimax(self, sim, d):
+        """Tática a curta distância: usa Minimax com cortes alfa-beta contra o intruso próximo."""
+        proximos = [
+            (sim.distancia(d.no, no), iid, no)
+            for iid, (no, visto) in sorted(d.intrusos_vistos.items())
+            if no is not None and iid not in d.intrusos_capturados
+            and sim.pulso - visto < sim.cfg.validade_info
+            and sim.distancia(d.no, no) <= self.raio_minimax
+        ]
+        if not proximos:
+            return None
+        _, _, no_intruso = min(proximos)
+        fechados = d.fechados_conhecidos(sim.pulso, sim.cfg.validade_info)
+        jogada, _, _, _ = minimax_alpha_beta(
+            sim.g, d.no, no_intruso, sim.saidas, sim._dist,
+            profundidade=self.profundidade_minimax, maximizador=True, fechados=fechados)
+        return jogada
+
     # ------------------------------------------------------------------
     # 2–4. Previsão, ponto de interceção e atribuição
     # ------------------------------------------------------------------
@@ -266,4 +296,5 @@ ESTRATEGIAS = {
     "so_intercecao": lambda: EstrategiaIntercecao(usar_postos=False),
     "postos_teoricos": lambda: EstrategiaIntercecao(postos_otimizados=False),
     "postos_llm": lambda: EstrategiaIntercecao(postos_do_llm=True),
+    "minimax": lambda: EstrategiaIntercecao(usar_minimax=True),
 }
