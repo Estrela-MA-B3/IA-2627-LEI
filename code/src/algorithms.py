@@ -173,6 +173,8 @@ def uniform_cost_search(grafo, inicio, destino, velocidade,
     Expande sempre o nó com menor custo acumulado (tempo). É ÓTIMA.
     É o A* com h(n) = 0.
     """
+    if inicio != destino and not grafo.acessivel(destino, fechados):
+        return None, None, 0
     contador = itertools.count()             # desempate: sai o que entrou primeiro
     fronteira = [(0.0, next(contador), inicio, bateria, [inicio])]
     melhor_g = {(inicio, bateria): 0.0}
@@ -362,6 +364,8 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
     Com a poda por dominância (por causa da bateria), precisa de uma heurística
     CONSISTENTE; as três heurísticas deste módulo são.
     """
+    if inicio != destino and not grafo.acessivel(destino, fechados):
+        return None, None, 0
     # Desempate: quando dois nós têm o mesmo f, sai o que entrou primeiro.
     # Sem isto, o heapq tentaria comparar os caminhos (listas).
     contador = itertools.count()

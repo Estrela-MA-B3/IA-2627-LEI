@@ -240,6 +240,10 @@ class Simulacao:
             self._avancar(i)
             return
 
+        # Atualiza o valor observado no nó atual (evita ficar preso se outro intruso já o roubou)
+        if i.no in i.valores_vistos:
+            i.valores_vistos[i.no] = self.g.nos[i.no].valor
+
         i.acao = "foge" if i.a_fugir else "explora"
         # Recolher bens (1 pulso)
         no = self.g.nos[i.no]
@@ -424,25 +428,32 @@ class Simulacao:
         vivos = [d for d in self.drones if d.vivo]
         for d in vivos:                                   # cada drone sabe onde está e se está livre
             d.drones_conhecidos[d.id] = (d.no, self.pulso, d.tipo.captura and not d.a_recarregar)
+        # Fotografia do estado antes da troca: comunicação síncrona (1 salto por pulso)
+        # e simétrica, independente da ordem dos IDs dos drones.
+        snap = {
+            d.id: (dict(d.portas_vistas), dict(d.intrusos_vistos), set(d.intrusos_capturados),
+                   dict(d.estacoes), dict(d.drones_conhecidos), dict(d.salas_vazias))
+            for d in vivos
+        }
         for a in vivos:
             for b in vivos:
-                if a.id >= b.id or self._dist[a.no][b.no] > self.cfg.raio_comunicacao:
+                if a.id == b.id or self._dist[a.no][b.no] > self.cfg.raio_comunicacao:
                     continue
-                for x, y in ((a, b), (b, a)):
-                    for porta, (aberta, visto) in x.portas_vistas.items():
-                        y.observar_porta(porta, aberta, visto)   # fica a observação mais recente
-                    for iid, (no, visto) in x.intrusos_vistos.items():
-                        if visto > y.intrusos_vistos.get(iid, (None, -1))[1]:
-                            y.intrusos_vistos[iid] = (no, visto)
-                    y.intrusos_capturados |= x.intrusos_capturados
-                    for e, (operacional, visto) in x.estacoes.items():
-                        if visto > y.estacoes.get(e, (True, -1))[1]:
-                            y.estacoes[e] = (operacional, visto)
-                    for did, info in x.drones_conhecidos.items():
-                        if info[1] > y.drones_conhecidos.get(did, (None, -1, False))[1]:
-                            y.drones_conhecidos[did] = info
-                    for sala, visto in x.salas_vazias.items():
-                        y.salas_vazias[sala] = max(visto, y.salas_vazias.get(sala, -1))
+                portas, intrusos, capturados, estacoes, drones_c, vazias = snap[a.id]
+                for porta, (aberta, visto) in portas.items():
+                    b.observar_porta(porta, aberta, visto)
+                for iid, (no, visto) in intrusos.items():
+                    if visto > b.intrusos_vistos.get(iid, (None, -1))[1]:
+                        b.intrusos_vistos[iid] = (no, visto)
+                b.intrusos_capturados |= capturados
+                for e, (operacional, visto) in estacoes.items():
+                    if visto > b.estacoes.get(e, (True, -1))[1]:
+                        b.estacoes[e] = (operacional, visto)
+                for did, info in drones_c.items():
+                    if info[1] > b.drones_conhecidos.get(did, (None, -1, False))[1]:
+                        b.drones_conhecidos[did] = info
+                for sala, visto in vazias.items():
+                    b.salas_vazias[sala] = max(visto, b.salas_vazias.get(sala, -1))
 
     # ------------------------------------------------------------------
     # 7. Drones
@@ -489,14 +500,20 @@ class Simulacao:
         fechados = d.fechados_conhecidos(self.pulso, self.cfg.validade_info)
         plano_invalido = any(p in fechados for p in d.plano)
         if destino != d.destino or not d.plano or plano_invalido:
-            h = self._heuristica(destino, d.velocidade)
-            caminho, _, expandidos = a_star_search(self.g, d.no, destino, d.velocidade, h,
-                                                   fechados=fechados, bateria=d.bateria,
-                                                   pulsos_por_porcento=self.cfg.pulsos_por_porcento_mover)
-            d.replaneamentos += 1
-            d.nos_expandidos += expandidos
-            d.destino = destino
-            d.plano = caminho[1:] if caminho else []
+            chave_falha = (d.no, destino, frozenset(fechados))
+            ja_falhou = (d.falha_plano is not None
+                         and d.falha_plano[:3] == chave_falha
+                         and d.bateria <= d.falha_plano[3])
+            if not ja_falhou:
+                h = self._heuristica(destino, d.velocidade)
+                caminho, _, expandidos = a_star_search(self.g, d.no, destino, d.velocidade, h,
+                                                       fechados=fechados, bateria=d.bateria,
+                                                       pulsos_por_porcento=self.cfg.pulsos_por_porcento_mover)
+                d.replaneamentos += 1
+                d.nos_expandidos += expandidos
+                d.destino = destino
+                d.plano = caminho[1:] if caminho else []
+                d.falha_plano = None if caminho else (*chave_falha, d.bateria)
         if d.plano:
             self._avancar(d)
         elif d.a_recarregar:

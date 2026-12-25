@@ -448,6 +448,56 @@ def testar_correcoes():
     v.append(("C5: chega ao sítio, não vê o intruso: fica a saber que ele já não está lá",
               d.intrusos_vistos["I9"] == (None, 3)
               and sim.estrategia._intruso_mais_proximo(sim, d) is None))
+
+    # --- Auditoria (F1–F3, F5) ---
+    # F1: se outro intruso rouba a sala onde I2 já está, I2 atualiza o valor visto e não fica preso
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=[], intrusos=[]), seed=0)
+    i1 = Intruso(id="I1", no="Sv2", velocidade=2.0, perfil=PERFIS_INTRUSO["ganancioso"])
+    i2 = Intruso(id="I2", no="Sv2", velocidade=2.0, perfil=PERFIS_INTRUSO["cauteloso"])
+    sim._descobrir(i1, "Sv2")
+    sim._descobrir(i2, "Sv2")
+    sim.intrusos = [i1, i2]
+    sim._agir_intruso(i1)
+    sim._agir_intruso(i2)
+    v.append(("F1: segundo intruso na mesma sala não fica preso quando a sala é roubada",
+              i2.valores_vistos["Sv2"] == 0 and (i2.em_transito() or i2.destino != "Sv2")))
+
+    # F2: destino fechado devolve 0 expandidos e o drone não entra em loop de replaneamento
+    g_ed = Grafo.carregar(MAPA_EDIFICIO)
+    _, _, exp_fechado = a_star_search(g_ed, "C7", "B2", 2.0, heuristica_portas_abertas(g_ed, "B2", 2.0),
+                                      fechados={"B2"})
+    sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(drones=["misto"], intrusos=[]), seed=0)
+    d = sim.drones[0]
+    d.no = "C7"
+    d.observar_porta("B2", False, 0)
+    for _ in range(5):
+        sim._agir_drone(d, "B2")
+    v.append(("F2: destino fechado não expande nós nem repete A* em todos os pulsos",
+              exp_fechado == 0 and d.replaneamentos == 1 and d.nos_expandidos == 0))
+
+    # F3: comunicação síncrona e simétrica (1 salto por pulso, independente da ordem dos IDs)
+    sim = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(drones=["misto", "misto", "misto"], intrusos=[]), seed=0)
+    d1, d2, d3 = sim.drones
+    d1.no, d2.no, d3.no = "C1", "C2", "C3"
+    d1.observar_porta("P1", False, 1)
+    d3.observar_porta("P3", False, 1)
+    sim.pulso = 1
+    sim._comunicar()
+    salto1_ok = ("P1" in d2.fechados_conhecidos(1, 20) and "P1" not in d3.fechados_conhecidos(1, 20)
+                 and "P3" in d2.fechados_conhecidos(1, 20) and "P3" not in d1.fechados_conhecidos(1, 20))
+    sim.pulso = 2
+    sim._comunicar()
+    salto2_ok = ("P1" in d3.fechados_conhecidos(2, 20) and "P3" in d1.fechados_conhecidos(2, 20))
+    v.append(("F3: comunicação síncrona e simétrica (1 salto por pulso em ambos os sentidos)",
+              salto1_ok and salto2_ok))
+
+    # F5: hill climbing (1.ª escolha) não desperdiça orçamento a repetir estados
+    from comparar_procuras import hill_climbing_primeira_escolha
+    import random as _rnd
+    hist_hc = hill_climbing_primeira_escolha(lambda p: 0.1, g_ed, {"D1": "Sv1", "D2": "Sv2"}, 15, _rnd.Random(0))
+    estados_unicos = {tuple(sorted(p.items())) for p, _ in hist_hc}
+    v.append(("F5: hill climbing (1.ª escolha) não repete estados dentro do orçamento",
+              len(hist_hc) == 15 and len(estados_unicos) == 15))
     return v
 
 

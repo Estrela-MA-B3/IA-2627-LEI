@@ -56,20 +56,39 @@ def procura_aleatoria(f, nos, ids, inicio, orcamento, rng):
 def hill_climbing_primeira_escolha(f, grafo, inicio, orcamento, rng):
     atual, valor = dict(inicio), f(inicio)
     historico = [(atual, valor)]
-    sem_melhoria = 0
+    vistos = {tuple(sorted(atual.items()))}
+    por_testar = list(vizinhos(grafo, atual))
+    rng.shuffle(por_testar)
     while len(historico) < orcamento:
-        opcoes = list(vizinhos(grafo, atual))
-        candidato = rng.choice(opcoes)
+        candidato = None
+        while por_testar:
+            cand = por_testar.pop()
+            chave_cand = tuple(sorted(cand.items()))
+            if chave_cand not in vistos:
+                candidato = cand
+                vistos.add(chave_cand)
+                break
+        if candidato is None:                          # esgotou vizinhos: reinício aleatório
+            for _ in range(100):
+                cand = dict(zip(atual, rng.sample(sorted(grafo.nos), len(atual))))
+                chave_cand = tuple(sorted(cand.items()))
+                if chave_cand not in vistos:
+                    candidato = cand
+                    vistos.add(chave_cand)
+                    break
+            if candidato is None:
+                break
+            atual, valor = candidato, f(candidato)
+            historico.append((atual, valor))
+            por_testar = list(vizinhos(grafo, atual))
+            rng.shuffle(por_testar)
+            continue
         v = f(candidato)
         historico.append((candidato, v))
         if v > valor:
-            atual, valor, sem_melhoria = candidato, v, 0
-        else:
-            sem_melhoria += 1
-            if sem_melhoria >= len(opcoes):            # quase de certeza num máximo local: reinício aleatório
-                atual = dict(zip(atual, rng.sample(sorted(grafo.nos), len(atual))))
-                valor, sem_melhoria = f(atual), 0
-                historico.append((atual, valor))
+            atual, valor = candidato, v
+            por_testar = list(vizinhos(grafo, atual))
+            rng.shuffle(por_testar)
     return historico[:orcamento]
 
 

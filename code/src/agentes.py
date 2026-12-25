@@ -101,6 +101,7 @@ class Drone(Agente):
     pulsos_ativo: int = 0
     replaneamentos: int = 0
     nos_expandidos: int = 0
+    falha_plano: tuple | None = None          # (no, destino, frozenset(fechados), bateria) da última falha
 
 
 @dataclass
