@@ -43,7 +43,8 @@ from algorithms import (consumo_bateria,
                         depth_first_search, breadth_first_search, uniform_cost_search,
                         iterative_deepening_search, bidirectional_search,
                         greedy_search, a_star_search,
-                        heuristica_nula, heuristica_linha_reta, heuristica_portas_abertas)
+                        heuristica_nula, heuristica_linha_reta, heuristica_portas_abertas,
+                        heuristica_tempo_relaxado)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PASTA_MAPAS = os.path.join(AQUI, "..", "mapas")   # code/src/ -> code/mapas/
@@ -177,6 +178,10 @@ def h_portas_abertas(g, destino):
     return heuristica_portas_abertas(g, destino, VELOCIDADE)
 
 
+def h_tempo_relaxado(g, destino):
+    return heuristica_tempo_relaxado(g, destino, VELOCIDADE)
+
+
 # nome -> (tipo, função, garante o caminho mais rápido?)
 ALGORITMOS = {
     "DFS":                   ("não informada", nao_informado(depth_first_search), False),
@@ -188,6 +193,7 @@ ALGORITMOS = {
     "A* (h=0)":              ("informada", informado(a_star_search, h_nula), True),
     "A* (linha reta)":       ("informada", informado(a_star_search, h_linha_reta), True),
     "A* (portas abertas)":   ("informada", informado(a_star_search, h_portas_abertas), True),
+    "A* (tempo relaxado)":   ("informada", informado(a_star_search, h_tempo_relaxado), True),
 }
 
 
@@ -490,6 +496,16 @@ def testar_correcoes():
     salto2_ok = ("P1" in d3.fechados_conhecidos(2, 20) and "P3" in d1.fechados_conhecidos(2, 20))
     v.append(("F3: comunicação síncrona e simétrica (1 salto por pulso em ambos os sentidos)",
               salto1_ok and salto2_ok))
+
+    # F4: heurística tempo_relaxado domina portas_abertas (h_tempo >= h_dist em todos os nós)
+    h_dist = heuristica_portas_abertas(g_ed, "Sv4", 3.0)
+    h_tempo = heuristica_tempo_relaxado(g_ed, "Sv4", 3.0)
+    domina = all(h_tempo(n) >= h_dist(n) - 1e-9 for n in g_ed.nos)
+    estrita = any(h_tempo(n) > h_dist(n) + 1e-9 for n in g_ed.nos)
+    _, c_d, e_d = a_star_search(g_ed, "Ses1", "Sv4", 3.0, h_dist, fechados={"B1"})
+    _, c_t, e_t = a_star_search(g_ed, "Ses1", "Sv4", 3.0, h_tempo, fechados={"B1"})
+    v.append(("F4: heurística tempo_relaxado domina portas_abertas e mantém otimalidade",
+              domina and estrita and c_t == c_d and e_t <= e_d))
 
     # F5: hill climbing (1.ª escolha) não desperdiça orçamento a repetir estados
     from comparar_procuras import hill_climbing_primeira_escolha

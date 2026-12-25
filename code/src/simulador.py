@@ -98,6 +98,7 @@ class Simulacao:
         # grafo, por isso usar nos_do_tipo(SALA_BENS) durante a simulação era "batota".
         self.salas_bens = self.g.nos_do_tipo(SALA_BENS)
         self._dist = self._distancias_todos_pares()  # para o raio de comunicação e a heurística
+        self._tempos = {}                            # velocidade -> tabela de tempos (heuristica="tempo_relaxado")
 
         self.drones = self._colocar_drones()
         self.intrusos = []
@@ -530,9 +531,23 @@ class Simulacao:
             return lambda n: 0.0
         if self.cfg.heuristica == "linha_reta":
             return lambda n: self.g.distancia_em_linha_reta(n, destino) / velocidade
+        if self.cfg.heuristica == "tempo_relaxado":
+            tabela = self._tempos_todos_pares(velocidade)[destino]
+            return lambda n: tabela[n]
         # "portas_abertas": lida da tabela de distâncias calculada no início (o Dijkstra do
         # problema relaxado fica pago uma vez por simulação, e não em cada replaneamento)
         return lambda n: self.distancia(n, destino) / velocidade
+
+    def _tempos_todos_pares(self, velocidade):
+        """Tempo mínimo em pulsos (todas as portas abertas) entre todos os pares, por velocidade."""
+        if velocidade not in self._tempos:
+            from algorithms import heuristica_tempo_relaxado
+            tabela = {}
+            for dest in self.g.nos:
+                h = heuristica_tempo_relaxado(self.g, dest, velocidade)
+                tabela[dest] = {n: h(n) for n in self.g.nos}
+            self._tempos[velocidade] = tabela
+        return self._tempos[velocidade]
 
     def _vigiar(self, d):
         """Vigiar: fica parado; gasta 1% a cada `pulsos_por_porcento_vigiar` pulsos (3, por omissão)."""

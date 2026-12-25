@@ -468,3 +468,32 @@ def heuristica_portas_abertas(grafo, destino, velocidade):
         return dist.get(no, INFINITO) / velocidade
     h.precalculo_expandidos = expandidos    # nós expandidos pelo Dijkstra do pré-cálculo
     return h
+
+
+def heuristica_tempo_relaxado(grafo, destino, velocidade):
+    """Heurística do PROBLEMA RELAXADO EM PULSOS: custo exato (em pulsos inteiros)
+    até ao destino se todas as portas estivessem abertas e a bateria fosse infinita.
+
+    Ao contrário de `heuristica_portas_abertas` (que soma metros e divide no fim),
+    usa o custo discreto real de cada aresta: tempo(u, v) = ⌈dist(u, v) / velocidade⌉.
+    É ADMISSÍVEL, CONSISTENTE e DOMINA `heuristica_portas_abertas`:
+        h_tempo(n) >= h_portas_abertas(n) >= h_linha_reta(n) >= 0.
+    """
+    tempo_min = {destino: 0}
+    heap = [(0, destino)]
+    expandidos = 0
+    while heap:
+        t, no = heapq.heappop(heap)
+        if t > tempo_min[no]:
+            continue
+        expandidos += 1
+        for vizinho, _ in grafo.vizinhos(no):           # ignora portas fechadas de propósito
+            nt = t + grafo.tempo(no, vizinho, velocidade)
+            if nt < tempo_min.get(vizinho, INFINITO):
+                tempo_min[vizinho] = nt
+                heapq.heappush(heap, (nt, vizinho))
+
+    def h(no):
+        return float(tempo_min.get(no, INFINITO))
+    h.precalculo_expandidos = expandidos
+    return h
