@@ -666,6 +666,12 @@ def testar_minimax():
                  for s in range(1, 11))
     v.append(("estratégia Minimax corre 10 simulações sem erros nem mortes", mortes == 0))
 
+    # Perfil evasivo: regista drone visto e usa Minimax sobre M̂ para fugir
+    cfg_ev = Config(intrusos=[(0, "evasivo", "normal"), (20, "evasivo", "rapido")])
+    r_ev = Simulacao(Grafo.carregar(MAPA_EDIFICIO), cfg_ev, EstrategiaIntercecao(usar_minimax=True), seed=3).correr()
+    v.append(("perfil evasivo corre no simulador com Minimax sem mortes",
+              r_ev.drones_mortos == 0 and (r_ev.capturados + r_ev.fugidos + r_ev.ainda_dentro) == 2))
+
     for nome, ok in v:
         print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
     falhas = [n for n, ok in v if not ok]

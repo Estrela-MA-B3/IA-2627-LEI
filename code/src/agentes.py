@@ -35,14 +35,16 @@ TIPOS_DRONE = {
 class PerfilIntruso:
     nome: str
     q_min: float | None          # ganancioso: valor (€) que quer roubar antes de fugir; cauteloso: None (basta Q > 0)
-    foge_ao_ver_drone: bool      # cauteloso: ao ver um drone, desiste e foge
+    foge_ao_ver_drone: bool      # cauteloso/evasivo: ao ver um drone, desiste e foge
+    usa_evasao: bool = False     # evasivo: usa Minimax alfa-beta sobre M̂ para se afastar de drones vistos
 
 
 # Q_min é um valor absoluto: o intruso não conhece o edifício, por isso não pode
 # saber quanto vale tudo o que lá está.
 PERFIS_INTRUSO = {
     "ganancioso": PerfilIntruso("ganancioso", q_min=1500.0, foge_ao_ver_drone=False),
-    "cauteloso":  PerfilIntruso("cauteloso",  q_min=None, foge_ao_ver_drone=True),
+    "cauteloso":  PerfilIntruso("cauteloso",  q_min=None,   foge_ao_ver_drone=True),
+    "evasivo":    PerfilIntruso("evasivo",    q_min=600.0,  foge_ao_ver_drone=True, usa_evasao=True),
 }
 
 VELOCIDADES_INTRUSO = {"lento": 1.5, "normal": 2.0, "rapido": 2.5}
@@ -115,6 +117,7 @@ class Intruso(Agente):
     a_fugir: bool = False
     pulso_entrada: int = 0
     pulso_saida: int | None = None
+    drones_vistos: dict = field(default_factory=dict)  # id drone -> (nó, pulso) para evasão
 
     def ativo(self):
         return self.estado == "ativo"

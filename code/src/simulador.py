@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from agentes import (Drone, Intruso, MapaConhecido,
                      TIPOS_DRONE, PERFIS_INTRUSO, VELOCIDADES_INTRUSO)
 from algorithms import (a_star_search, uniform_cost_search, heuristica_portas_abertas,
-                        consumo_bateria, INFINITO)
+                        minimax_alpha_beta, consumo_bateria, INFINITO)
 from grafo import PORTA, SALA_BENS, ENTRADA_SAIDA, ESTACAO_RECARGA
 
 
@@ -266,6 +266,15 @@ class Simulacao:
             self.log(f"{i.id} foge por {i.no} com {i.q:g} €", "fuga")
             return
 
+        # Perfil evasivo: se viu um drone recentemente, escolhe o próximo passo com Minimax (MIN) sobre M̂
+        if i.perfil.usa_evasao and i.a_fugir:
+            prox = self._evadir_com_minimax(i)
+            if prox is not None and prox != i.no:
+                i.destino = prox
+                i.plano = [prox]
+                self._avancar(i)
+                return
+
         destino = self._escolher_destino_intruso(i)
         if destino is None:
             return
@@ -276,6 +285,21 @@ class Simulacao:
             i.destino = destino
             i.plano = caminho[1:] if caminho else []
         self._avancar(i)
+
+    def _evadir_com_minimax(self, i):
+        """Evasão adversarial do perfil evasivo usando apenas o mapa conhecido (M̂) e drones vistos."""
+        recentes = [(visto, no) for no, visto in i.drones_vistos.values()
+                    if no in i.conhecidos and self.pulso - visto < self.cfg.validade_info]
+        if not recentes:
+            return None
+        _, pos_drone = max(recentes)
+        mapa = MapaConhecido(self.g, i.conhecidos)
+        saidas_conhecidas = [s for s in self.saidas if s in i.conhecidos]
+        fechados = i.fechados_conhecidos(self.pulso, self.cfg.validade_info)
+        jogada, _, _, _ = minimax_alpha_beta(
+            mapa, pos_drone, i.no, saidas_conhecidas, dist=None,
+            profundidade=3, maximizador=False, fechados=fechados)
+        return jogada
 
     def _escolher_destino_intruso(self, i):
         """Exploração (o intruso só conhece M̂): fugir, roubar uma sala conhecida, ou explorar."""
@@ -401,6 +425,7 @@ class Simulacao:
                             outro.intrusos_capturados.add(i.id)
                     self.log(f"{d.id} captura {i.id} em {i.no} (levava {i.q:g} €)", "captura")
                     break
+                i.drones_vistos[d.id] = (d.no, self.pulso)
                 if i.perfil.foge_ao_ver_drone and not i.a_fugir:
                     i.a_fugir = True
                     i.plano = []
