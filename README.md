@@ -4,8 +4,11 @@ Trabalho prático de Inteligência Artificial (LEI, Universidade do Minho, 2026/
 
 Um simulador em que uma frota de **drones** tenta capturar **intrusos** dentro de um
 edifício cujas **portas e barreiras abrem e fecham** ao longo do tempo. Os drones
-planeiam rotas com algoritmos de procura (DFS, BFS, Custo Uniforme, A\*, Minimax com
-cortes Alfa-Beta, ...), comunicam entre si e voltam a planear quando o edifício muda.
+planeiam rotas com algoritmos de procura (DFS, BFS, Custo Uniforme, A\*, ...),
+comunicam entre si e voltam a planear quando o edifício muda; o projeto inclui ainda
+procura competitiva (Minimax com cortes Alfa-Beta em *benchmark* offline), otimização
+de postos (Hill Climbing, Simulated Annealing e Algoritmo Genético) e integração crítica
+com LLM local (Ollama).
 
 ## Requisitos
 
@@ -23,15 +26,15 @@ code/
 ├── src/
 │   ├── grafo.py                # o edifício como grafo (nós, arestas, portas)
 │   ├── algorithms.py           # procura clássica, 4 heurísticas e Minimax com cortes Alfa-Beta
-│   ├── agentes.py              # drones (vigilante, caçador, misto) e intrusos (ganancioso, cauteloso, evasivo)
+│   ├── agentes.py              # drones (vigilante, caçador, misto) e intrusos (ganancioso, cauteloso)
 │   ├── simulador.py            # motor da simulação, pulso a pulso (+ estratégia de referência)
-│   ├── estrategias.py          # estratégias de coordenação (original, ablação e variante Minimax)
+│   ├── estrategias.py          # estratégias de coordenação (original e variantes de ablação)
 │   ├── otimizacao.py           # otimização offline de postos (Hill Climbing, Simulated Annealing e Algoritmo Genético)
 │   ├── otimizar_postos.py      # corre a otimização por Hill Climbing e guarda os postos
-│   ├── llm.py                  # cliente do Ollama (JSON estruturado, temperatura 0, cache) e prompts
+│   ├── llm.py                  # cliente do Ollama (JSON estruturado, temperatura 0, num_ctx, cache) e prompts
 │   ├── otimizar_postos_llm.py  # procura de postos guiada pelo LLM e análise preliminar (--analisar / --so-analisar)
-│   ├── comparar_procuras.py    # comparação justa (mesmo orçamento): LLM, Aleatória, HC 1.ª escolha, SA e AG
-│   ├── experiencias.py         # H1–H5 + regime tático + Minimax offline: 4800 simulações, CSV e testes estatísticos
+│   ├── comparar_procuras.py    # comparação justa (16 avaliações): LLM, Aleatória, HC 1.ª escolha, SA e AG
+│   ├── experiencias.py         # H1–H5 + heurísticas offline + Minimax offline: 3700 simulações, CSV e estatística
 │   ├── experiencias_extra.py   # experiências complementares: escalabilidade (48 aval.) e raio de comunicação (0–100 m)
 │   ├── graficos.py             # gráficos PNG a partir dos CSV
 │   ├── visual.py               # interface no terminal (mapa, painéis, cores)
@@ -47,10 +50,10 @@ code/
 │   ├── simulacoes.csv, intrusos.csv, heuristicas.csv, minimax_offline.csv
 │   ├── historico_otimizacao.csv, comparacao_procuras.csv
 │   ├── escalabilidade_metaheuristicas.csv, sensibilidade_comunicacao.csv
-│   ├── resumo_experiencias.md          # H1–H5, regime tático e Minimax offline (IC 95% e Wilcoxon)
+│   ├── resumo_experiencias.md          # H1–H5 e Minimax offline (IC 95% e Wilcoxon)
 │   ├── resumo_experiencias_extra.md    # escalabilidade das meta-heurísticas e raio de comunicação
 │   ├── analise_llm.md                  # análise gerada pelo llama3.2:3b (para verificação crítica)
-│   └── graficos/                       # 12 gráficos PNG para o relatório
+│   └── graficos/                       # 11 gráficos PNG para o relatório
 └── ferramentas/
     └── gerar_mapa_edificio.py
 ```
@@ -79,7 +82,7 @@ python3 src/correr_simulacao.py --corridas 100        # estatísticas
 | `--corridas N` | Corre `N` simulações seguidas e mostra a **média e o desvio-padrão** de cada métrica. |
 | `--seed S` | Semente aleatória (por omissão `1`). A mesma semente dá sempre a mesma simulação (verificado nos testes). |
 | `--mapa FICHEIRO` | Usa outro mapa, por exemplo `--mapa mapas/mapa_teste.json`. |
-| `--estrategia NOME` | Estratégia de coordenação: `intercecao` (a original, por omissão), `referencia` (perseguição direta), `minimax` (postos otimizados + Minimax Alfa-Beta), `postos_llm` ou as variantes da ablação `postos_iniciais`, `so_postos`, `so_intercecao`, `postos_teoricos`. |
+| `--estrategia NOME` | Estratégia de coordenação: `intercecao` (a original, por omissão), `referencia` (perseguição direta), `postos_llm` ou as variantes da ablação `postos_iniciais`, `so_postos`, `so_intercecao`, `postos_teoricos`. |
 | `--sem-cor` | Desliga as cores (útil para guardar a saída num ficheiro). |
 
 As opções podem ser combinadas, por exemplo:
@@ -116,18 +119,19 @@ Verifica o grafo e as regras da formulação, compara todos os algoritmos de pro
 mesmos cenários (pulsos do caminho, nós expandidos, otimalidade) e valida propriedades do
 simulador (reprodutibilidade, rota de fuga sempre garantida, bateria nunca negativa,
 comunicação síncrona/simétrica e 0 mortes de drones), além da estratégia original, da
-validação/cache do LLM, do Minimax com cortes Alfa-Beta e das meta-heurísticas (Simulated
-Annealing e Algoritmo Genético).
+validação/cache do LLM, do Minimax com cortes Alfa-Beta (estudo offline) e das
+meta-heurísticas (Simulated Annealing e Algoritmo Genético).
 
 - **Procura clássica:** DFS, BFS, Custo Uniforme, Aprofundamento Iterativo, Bidirecional, Gulosa e A\*.
 - **Heurísticas admissíveis/consistentes:** `nula` (referência), `linha_reta`, `portas_abertas` (distância relaxada) e `tempo_relaxado` (tempo discreto relaxado em pulsos, dominante sobre `portas_abertas`).
-- **Procura competitiva:** Minimax e Minimax com cortes Alfa-Beta (equivalência de valor 100% verificada).
+- **Procura competitiva (offline):** Minimax e Minimax com cortes Alfa-Beta (equivalência de valor 100% verificada).
 - **Procura local e meta-heurísticas:** Hill Climbing (maior declive e 1.ª escolha), Simulated Annealing e Algoritmo Genético (seleção por torneio, cruzamento sem duplicados, mutação e elitismo).
 
 ### Estratégias de coordenação
 
 - **Perseguição direta** (`referencia`): cada drone que captura vai para a última posição
-  conhecida do intruso; sem informação, patrulha as salas com bens.
+  conhecida do intruso; sem informação, mistos e vigilantes ficam no posto inicial e os
+  caçadores patrulham as salas com bens.
 - **Postos otimizados + interceção** (`intercecao`, estratégia original):
   - os **postos** de cada drone são escolhidos antes da missão por **procura local
     (hill climbing com reinícios)** sobre o simulador, em seeds de treino (`1000–1039`),
@@ -137,8 +141,6 @@ Annealing e Algoritmo Genético).
     antes dele;
   - não há central: cada drone corre o mesmo algoritmo determinístico de atribuição sobre
     o que sabe, partilhando observações na comunicação local.
-- **Variante competitiva** (`minimax`): usa os postos otimizados e ativa Minimax com
-  cortes Alfa-Beta quando um intruso está ao alcance tático (`raio_minimax = 25 m`).
 
 Para otimizar os postos de outra frota ou mapa (demora cerca de 1–2 minutos):
 
@@ -153,25 +155,24 @@ dos caminhos entre saídas e salas com bens).
 ### Experiências e gráficos
 
 ```bash
-python3 src/experiencias.py          # 4800 simulações (~1 min) + Minimax offline + estatística
+python3 src/experiencias.py          # 3700 simulações (~1 min) + Minimax offline + estatística
 python3 src/graficos.py              # gráficos principais em resultados/graficos/
 python3 src/experiencias_extra.py    # experiências complementares A (48 aval.) e B (raio 0–100 m)
 ```
 
 | Experiência / Tema | Gráfico |
 |---|---|
-| H1 — estratégia original vs. referência + ablação limpa (`postos_iniciais`, `so_postos`, `so_intercecao`, `postos_teoricos`, `minimax`, `postos_llm`) | `h1_estrategias.png` |
+| H1 — estratégia original vs. referência + ablação limpa (`postos_iniciais`, `so_postos`, `so_intercecao`, `postos_teoricos`, `postos_llm`) | `h1_estrategias.png` |
 | H2 — dinamismo das portas/barreiras (`p = 0.00` a `0.30`): replaneamento e captura | `h2_dinamica.png` |
 | H3 — composição e tamanho da frota: compromisso entre captura e custo operacional | `h3_frotas_custo_captura.png` |
 | H4 — heurísticas do A\* (`nula`, `linha_reta`, `portas_abertas`, `tempo_relaxado`) dentro e fora da simulação | `h4_heuristicas.png` |
-| H5 — perfis de intruso (`ganancioso`, `cauteloso` e `evasivo`) | `h5_perfis.png` |
-| Regime tático (`detecao_adjacente=True`): ativação de interceção, Minimax e evasão | `tatico_regime.png` |
+| H5 — perfis de intruso (`ganancioso` vs. `cauteloso`) | `h5_perfis.png` |
 | Procura competitiva offline: Minimax puro vs. cortes Alfa-Beta (profundidades 2, 4 e 6) | `minimax_offline.png` |
 | Distribuição espacial das capturas no edifício | `mapa_capturas.png` |
 | Evolução da procura de postos: Hill Climbing vs. LLM | `otimizacao_postos.png` |
 | Comparação justa (16 avaliações): LLM, Aleatória, HC (1.ª escolha), SA e AG | `comparacao_procuras.png` |
 | Extra A — escalabilidade das meta-heurísticas até 48 avaliações | `escalabilidade_metaheuristicas.png` |
-| Extra B — sensibilidade ao raio de comunicação (`0` a `100 m`, base e tático) | `sensibilidade_comunicacao.png` |
+| Extra B — sensibilidade ao raio de comunicação (`0` a `100 m`) | `sensibilidade_comunicacao.png` |
 
 Todas as condições usam as **mesmas seeds emparelhadas** (`1..100`, IC 95% por bootstrap e
 teste de Wilcoxon de postos sinalizados); os postos foram otimizados com seeds disjuntas
@@ -186,15 +187,15 @@ python3 src/otimizar_postos_llm.py                # 15 propostas do LLM, avaliad
 python3 src/comparar_procuras.py                  # comparação justa (5 métodos no mesmo orçamento)
 python3 src/experiencias.py                       # integra "Postos do LLM + interceção" em H1
 python3 src/graficos.py                           # atualiza todos os gráficos
-python3 src/otimizar_postos_llm.py --so-analisar  # gera resultados/analise_llm.md sobre o resumo final
+python3 src/otimizar_postos_llm.py --so-analisar  # gera resultados/analise_llm.md (num_ctx=8192)
 ```
 
 O LLM recebe a planta do mapa, a frota e o histórico avaliado e propõe novos postos em
 JSON estruturado; respostas inválidas são rejeitadas e contadas, e propostas repetidas
 acionam um recurso aleatório controlado. Temperatura 0 + cache em `resultados/cache_llm.json`
-garantem reprodutibilidade. A análise gerada em `resultados/analise_llm.md` serve como
-estudo crítico de capacidades e limitações de modelos locais pequenos (**tem de ser
-verificada contra `resultados/resumo_experiencias.md`**).
+garantem reprodutibilidade. A análise gerada em `resultados/analise_llm.md` (com contexto
+alargado `num_ctx=8192` para evitar truncagem) serve como estudo crítico de capacidades e
+limitações de modelos locais pequenos (**tem de ser verificada contra `resultados/resumo_experiencias.md`**).
 
 ### Gerar de novo o mapa do edifício
 
@@ -215,6 +216,6 @@ drone e os perfis de intruso estão no topo de `src/agentes.py`.
 | Tempo de uma aresta | ⌈distância / velocidade⌉ pulsos (igual na procura e na simulação) |
 | Bateria | 1% por pulso a mover-se, 1% a cada 3 pulsos completos parado (`pulsos_parado % 3 == 0`); vai recarregar com 15% ou quando só lhe chega para a estação (margem de um passo + 5% de reserva); pousa sem gastar bateria enquanto espera em recarga |
 | Portas com agentes | uma porta não fecha com alguém lá dentro; o agente vê imediatamente uma porta fechada adjacente antes de entrar na aresta (0 pulsos) e só recua até à origem (gastando o dobro) se fechar durante o trânsito |
-| Deteção e captura | deteção apenas no mesmo nó por omissão (`detecao_adjacente=True` no regime tático permite deteção a 1 aresta aberta); captura apenas no mesmo nó, ocupa 1 pulso (máx. 1 por pulso); drones em recarga não capturam |
+| Deteção e captura | deteção e captura apenas no mesmo nó; a captura ocupa 1 pulso (máx. 1 por pulso); drones em recarga não capturam |
 | Comunicação | drones a 15 m ou menos partilham, de forma síncrona e simétrica (1 salto por pulso), portas, estações de recarga, salas vazias, intrusos, capturas e disponibilidade (fica sempre a observação mais recente) |
 | Validade da informação | uma porta vista fechada ou um avistamento expira passados 20 pulsos |

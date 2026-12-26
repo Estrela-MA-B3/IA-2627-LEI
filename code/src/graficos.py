@@ -94,7 +94,6 @@ def h1_estrategias(sims):
     cores = [
         COR["Referência"] if n == "Referência" else
         COR["Original"] if n == "Original" else
-        COR["extra"] if "Minimax" in n else
         COR["LLM"] if "LLM" in n else "#9c9c9c"
         for n in nomes
     ]
@@ -200,7 +199,7 @@ def h5_perfis(intrusos):
     if not ls:
         return
     fig, ax = plt.subplots(figsize=(7, 3.4))
-    perfis = [p for p in ("ganancioso", "cauteloso", "evasivo")
+    perfis = [p for p in ("ganancioso", "cauteloso")
               if any(i["condicao"].endswith("|" + p) for i in ls)]
     largura = 0.36
     for k, estrategia in enumerate(("Referência", "Original")):
@@ -324,27 +323,6 @@ def minimax_offline(mm):
     guardar(fig, "minimax_offline.png")
 
 
-def tatico_regime(sims):
-    g = grupos(sims, "tatico")
-    if not g:
-        return
-    ordem = [n for n in ("Só postos otimizados", "Original", "Postos otimizados + Minimax",
-                         "Original|cauteloso", "Original|evasivo", "Minimax|evasivo") if n in g]
-    cores = [
-        COR["Original"] if n in ("Original", "Original|cauteloso", "Original|evasivo") else
-        COR["extra"] if "Minimax" in n else "#9c9c9c"
-        for n in ordem
-    ]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0), sharey=True)
-    barras_ic(a1, ordem, [[l["taxa_captura"] for l in g[n]] for n in ordem], "taxa_captura", cores, percent=True)
-    a1.set_title("Taxa de captura")
-    barras_ic(a2, ordem, [[l["valor_roubado"] for l in g[n]] for n in ordem], "valor_roubado", cores)
-    a2.set_title("Valor roubado (€)")
-    fig.suptitle("Regime tático (deteção a 1 aresta aberta): interceção, Minimax e evasão (média e IC 95%)",
-                 x=0.01, ha="left", color=TEXTO, fontsize=11.5, fontweight="bold")
-    guardar(fig, "tatico_regime.png")
-
-
 def main():
     sims, intrusos, heur = ler("simulacoes.csv"), ler("intrusos.csv"), ler("heuristicas.csv")
     mm = ler("minimax_offline.csv")
@@ -357,7 +335,6 @@ def main():
     h3_frotas(sims)
     h4_heuristicas(heur, sims)
     h5_perfis(intrusos)
-    tatico_regime(sims)
     minimax_offline(mm)
     mapa_capturas(intrusos)
     otimizacao_postos()

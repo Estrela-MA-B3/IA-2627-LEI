@@ -9,7 +9,6 @@ Seeds emparelhadas: 100 por condição (as mesmas em todas). Médias com interva
 | Referência | 54% [50%; 58%] | 1251 [1098; 1404] | 655 [607; 704] | 195 [184; 205] |
 | Postos iniciais (sem patrulha) | 69% [65%; 73%] | 645 [495; 795] | 484 [441; 534] | 1.7 [0.0; 4.0] |
 | Original | 87% [84%; 90%] | 199 [105; 300] | 372 [342; 412] | 101 [98.1; 105] |
-| Postos otimizados + Minimax | 87% [84%; 90%] | 199 [105; 300] | 372 [342; 412] | 101 [98.1; 105] |
 | Só postos otimizados | 87% [84%; 90%] | 199 [105; 300] | 372 [342; 412] | 101 [98.1; 105] |
 | Só interceção | 69% [65%; 73%] | 645 [495; 795] | 484 [441; 534] | 1.7 [0.0; 4.0] |
 | Postos teóricos + interceção | 72% [68%; 76%] | 828 [665; 995] | 489 [448; 534] | 196 [188; 205] |
@@ -32,9 +31,6 @@ Seeds emparelhadas: 100 por condição (as mesmas em todas). Médias com interva
 
 - **taxa_captura**: Original − Postos teóricos + interceção = 15% [IC 95%: 10%; 20%], p = 6.2e-06 → diferença significativa
 - **valor_roubado**: Original − Postos teóricos + interceção = -629 [IC 95%: -785; -481], p = 1.3e-09 → diferença significativa
-
-- **taxa_captura**: Postos otimizados + Minimax − Original = 0% [IC 95%: 0%; 0%], p = 1 → diferença não significativa
-- **valor_roubado**: Postos otimizados + Minimax − Original = 0.0 [IC 95%: 0.0; 0.0], p = 1 → diferença não significativa
 
 ### Postos encontrados pelo LLM contra os do hill climbing
 
@@ -128,18 +124,18 @@ Fora da simulação (pares origem–destino ao acaso, 0 a 3 portas fechadas):
 
 | Algoritmo | Nós expandidos (média) | Tempo (ms, média) | Ótimo |
 |---|---|---|---|
-| Custo Uniforme | 14.1 | 0.054 | 100% |
-| A* (h nula) | 14.1 | 0.054 | 100% |
-| A* (linha reta) | 7.0 | 0.038 | 100% |
-| A* (portas abertas) | 5.7 | 0.026 | 100% |
-| A* (tempo relaxado) | 5.4 | 0.025 | 100% |
-| A* (portas abertas) + pré-cálculo | 35.7 | 0.062 | 100% |
-| A* (tempo relaxado) + pré-cálculo | 35.4 | 0.075 | 100% |
-| Gulosa (portas abertas) | 5.3 | 0.025 | 91% |
+| Custo Uniforme | 14.1 | 0.059 | 100% |
+| A* (h nula) | 14.1 | 0.058 | 100% |
+| A* (linha reta) | 7.0 | 0.041 | 100% |
+| A* (portas abertas) | 5.7 | 0.029 | 100% |
+| A* (tempo relaxado) | 5.4 | 0.026 | 100% |
+| A* (portas abertas) + pré-cálculo | 35.7 | 0.067 | 100% |
+| A* (tempo relaxado) + pré-cálculo | 35.4 | 0.080 | 100% |
+| Gulosa (portas abertas) | 5.3 | 0.027 | 91% |
 
 - **Dominância offline (expandidos)**: tempo_relaxado − portas_abertas = -0.23 [IC 95%: -0.34; -0.15], p = 6.8e-07
 
-## H5 — Perfis de intruso (ganancioso, cauteloso e evasivo)
+## H5 — Perfis de intruso (ganancioso vs. cauteloso)
 
 | Condição | Fugiu | Capturado | Valor levado (fugidos) |
 |---|---|---|---|
@@ -147,8 +143,6 @@ Fora da simulação (pares origem–destino ao acaso, 0 a 3 portas fechadas):
 | Original|ganancioso | 4% | 96% | 1500 € |
 | Referência|cauteloso | 69% | 31% | 271 € |
 | Original|cauteloso | 5% | 95% | 1243 € |
-| Referência|evasivo | 69% | 30% | 268 € |
-| Original|evasivo | 5% | 95% | 1243 € |
 
 Métricas por simulação (IC 95%) e testes de Wilcoxon emparelhados:
 
@@ -158,8 +152,6 @@ Métricas por simulação (IC 95%) e testes de Wilcoxon emparelhados:
 | Original|ganancioso | 96% [94%; 98%] | 0.1 [0.1; 0.2] | 165 [75.0; 270] |
 | Referência|cauteloso | 31% [26%; 35%] | 2.1 [1.9; 2.2] | 558 [504; 615] |
 | Original|cauteloso | 95% [93%; 97%] | 0.1 [0.1; 0.2] | 174 [90.0; 273] |
-| Referência|evasivo | 30% [26%; 35%] | 2.1 [1.9; 2.2] | 558 [504; 615] |
-| Original|evasivo | 95% [93%; 97%] | 0.1 [0.1; 0.2] | 174 [90.0; 273] |
 
 - **fugidos**: Referência|cauteloso − Referência|ganancioso = 1.2 [IC 95%: 1.0; 1.3], p = 2.8e-17 → diferença significativa
 - **valor_roubado**: Referência|cauteloso − Referência|ganancioso = -816 [IC 95%: -939; -675], p = 2.9e-17 → diferença significativa
@@ -167,48 +159,10 @@ Métricas por simulação (IC 95%) e testes de Wilcoxon emparelhados:
 - **fugidos**: Original|cauteloso − Original|ganancioso = 0.0 [IC 95%: 0.0; 0.1], p = 0.083 → diferença não significativa
 - **valor_roubado**: Original|cauteloso − Original|ganancioso = 9.0 [IC 95%: 0.0; 27.0], p = 0.32 → diferença não significativa
 
-- **taxa_captura**: Referência|evasivo − Referência|ganancioso = -39% [IC 95%: -43%; -35%], p = 6.2e-17 → diferença significativa
-- **fugidos**: Referência|evasivo − Referência|ganancioso = 1.2 [IC 95%: 1.1; 1.3], p = 2e-17 → diferença significativa
-- **valor_roubado**: Referência|evasivo − Referência|ganancioso = -816 [IC 95%: -939; -675], p = 2.9e-17 → diferença significativa
-
-- **taxa_captura**: Original|evasivo − Original|ganancioso = -1% [IC 95%: -2%; 0%], p = 0.083 → diferença não significativa
-- **fugidos**: Original|evasivo − Original|ganancioso = 0.0 [IC 95%: 0.0; 0.1], p = 0.083 → diferença não significativa
-- **valor_roubado**: Original|evasivo − Original|ganancioso = 9.0 [IC 95%: 0.0; 27.0], p = 0.32 → diferença não significativa
-
-## Regime tático (deteção adjacente) — ativação real da interceção, Minimax e evasão
-
-| Condição | taxa_captura | valor_roubado | custo_operacional | distancia_drones |
-|---|---|---|---|---|
-| Só postos otimizados | 64% [62%; 66%] | 150 [60.0; 240] | 344 [327; 366] | 101 [97.8; 104] |
-| Original | 64% [62%; 66%] | 150 [60.0; 240] | 344 [327; 366] | 101 [97.8; 104] |
-| Postos otimizados + Minimax | 44% [40%; 48%] | 994 [798; 1198] | 720 [645; 800] | 218 [200; 238] |
-| Postos iniciais (sem patrulha) | 54% [50%; 58%] | 645 [495; 795] | 484 [440; 536] | 2.1 [0.4; 4.2] |
-| Só interceção | 54% [50%; 58%] | 645 [495; 795] | 484 [440; 536] | 2.2 [0.4; 4.6] |
-| Original|cauteloso | 5% [3%; 8%] | 9.0 [0.0; 27.0] | 426 [411; 446] | 112 [108; 115] |
-| Original|evasivo | 4% [2%; 7%] | 9.0 [0.0; 27.0] | 431 [414; 452] | 112 [109; 115] |
-| Minimax|evasivo | 6% [3%; 9%] | 9.0 [0.0; 27.0] | 429 [412; 450] | 151 [147; 156] |
-
-- **taxa_captura**: Original − Só postos otimizados = 0% [IC 95%: 0%; 0%], p = 1 → diferença não significativa
-- **valor_roubado**: Original − Só postos otimizados = 0.0 [IC 95%: 0.0; 0.0], p = 1 → diferença não significativa
-
-- **taxa_captura**: Postos otimizados + Minimax − Original = -20% [IC 95%: -24%; -16%], p = 3.5e-13 → diferença significativa
-- **valor_roubado**: Postos otimizados + Minimax − Original = 844 [IC 95%: 651; 1033], p = 2.5e-09 → diferença significativa
-
-- **taxa_captura**: Só interceção − Postos iniciais (sem patrulha) = 0% [IC 95%: 0%; 0%], p = 1 → diferença não significativa
-- **valor_roubado**: Só interceção − Postos iniciais (sem patrulha) = 0.0 [IC 95%: 0.0; 0.0], p = 1 → diferença não significativa
-
-- **taxa_captura**: Original|evasivo − Original|cauteloso = -1% [IC 95%: -2%; 0%], p = 0.16 → diferença não significativa
-- **fugidos**: Original|evasivo − Original|cauteloso = 0.0 [IC 95%: 0.0; 0.1], p = 0.16 → diferença não significativa
-- **valor_roubado**: Original|evasivo − Original|cauteloso = 0.0 [IC 95%: 0.0; 0.0], p = 1 → diferença não significativa
-
-- **taxa_captura**: Minimax|evasivo − Original|evasivo = 1% [IC 95%: 0%; 3%], p = 0.046 → diferença significativa
-- **fugidos**: Minimax|evasivo − Original|evasivo = -0.0 [IC 95%: -0.1; -0.0], p = 0.046 → diferença significativa
-- **valor_roubado**: Minimax|evasivo − Original|evasivo = 0.0 [IC 95%: 0.0; 0.0], p = 1 → diferença não significativa
-
 ## Procura competitiva — Minimax puro vs. Alfa-Beta (teste offline)
 
 | Profundidade | Minimax (nós) | Alfa-Beta (nós) | Redução | Cortes (média) | Tempo MM (ms) | Tempo AB (ms) | Equivalência |
 |---|---|---|---|---|---|---|---|
-| 2 | 14.9 | 9.6 | -36% | 2.2 | 0.06 | 0.07 | 100% |
-| 4 | 180.0 | 43.4 | -76% | 14.0 | 0.72 | 0.25 | 100% |
-| 6 | 2172.4 | 182.2 | -92% | 64.6 | 8.63 | 1.03 | 100% |
+| 2 | 14.9 | 9.6 | -36% | 2.2 | 0.07 | 0.06 | 100% |
+| 4 | 180.0 | 43.4 | -76% | 14.0 | 0.77 | 0.26 | 100% |
+| 6 | 2172.4 | 182.2 | -92% | 64.6 | 9.10 | 1.08 | 100% |

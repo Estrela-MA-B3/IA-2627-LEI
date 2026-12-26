@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from agentes import (Drone, Intruso, MapaConhecido,
                      TIPOS_DRONE, PERFIS_INTRUSO, VELOCIDADES_INTRUSO)
 from algorithms import (a_star_search, uniform_cost_search, heuristica_portas_abertas,
-                        minimax_alpha_beta, consumo_bateria, INFINITO)
+                        consumo_bateria, INFINITO)
 from grafo import PORTA, SALA_BENS, ENTRADA_SAIDA, ESTACAO_RECARGA
 
 
@@ -48,7 +48,6 @@ class Config:
     # Heurística do A* dos drones: "portas_abertas", "tempo_relaxado" (dominante em pulsos),
     # "linha_reta" (precisa de coordenadas) ou "nula" (o A* fica igual ao Custo Uniforme).
     heuristica: str = "portas_abertas"
-    detecao_adjacente: bool = False          # True: avistamento a 1 aresta aberta (captura só no mesmo nó)
     drones: list = field(default_factory=lambda: ["misto", "misto", "cacador", "vigilante"])
     # (pulso de entrada, perfil, velocidade)
     intrusos: list = field(default_factory=lambda: [(0, "ganancioso", "normal"),
@@ -267,15 +266,6 @@ class Simulacao:
             self.log(f"{i.id} foge por {i.no} com {i.q:g} €", "fuga")
             return
 
-        # Perfil evasivo: se viu um drone recentemente, escolhe o próximo passo com Minimax (MIN) sobre M̂
-        if i.perfil.usa_evasao and i.a_fugir:
-            prox = self._evadir_com_minimax(i)
-            if prox is not None and prox != i.no:
-                i.destino = prox
-                i.plano = [prox]
-                self._avancar(i)
-                return
-
         destino = self._escolher_destino_intruso(i)
         if destino is None:
             return
@@ -286,21 +276,6 @@ class Simulacao:
             i.destino = destino
             i.plano = caminho[1:] if caminho else []
         self._avancar(i)
-
-    def _evadir_com_minimax(self, i):
-        """Evasão adversarial do perfil evasivo usando apenas o mapa conhecido (M̂) e drones vistos."""
-        recentes = [(visto, no) for no, visto in i.drones_vistos.values()
-                    if no in i.conhecidos and self.pulso - visto < self.cfg.validade_info]
-        if not recentes:
-            return None
-        _, pos_drone = max(recentes)
-        mapa = MapaConhecido(self.g, i.conhecidos)
-        saidas_conhecidas = [s for s in self.saidas if s in i.conhecidos]
-        fechados = i.fechados_conhecidos(self.pulso, self.cfg.validade_info)
-        jogada, _, _, _ = minimax_alpha_beta(
-            mapa, pos_drone, i.no, saidas_conhecidas, dist=None,
-            profundidade=3, maximizador=False, fechados=fechados)
-        return jogada
 
     def _escolher_destino_intruso(self, i):
         """Exploração (o intruso só conhece M̂): fugir, roubar uma sala conhecida, ou explorar."""
@@ -426,29 +401,10 @@ class Simulacao:
                             outro.intrusos_capturados.add(i.id)
                     self.log(f"{d.id} captura {i.id} em {i.no} (levava {i.q:g} €)", "captura")
                     break
-                i.drones_vistos[d.id] = (d.no, self.pulso)
                 if i.perfil.foge_ao_ver_drone and not i.a_fugir:
                     i.a_fugir = True
                     i.plano = []
                     self.log(f"{i.id} vê {d.id} em {i.no} e foge", "avistamento")
-        if not self.cfg.detecao_adjacente:
-            return
-        for i in self.intrusos:
-            if not i.ativo() or i.em_transito() or not self.g.acessivel_real(i.no):
-                continue
-            for d in self.drones:
-                if not d.vivo or d.em_transito() or d.no == i.no or not self.g.acessivel_real(d.no):
-                    continue
-                if i.no not in self.g.adj[d.no]:
-                    continue
-                if i.id not in d.intrusos_vistos or d.intrusos_vistos[i.id][0] != i.no:
-                    self.log(f"{d.id} avista {i.id} em {i.no}", "avistamento")
-                d.intrusos_vistos[i.id] = (i.no, self.pulso)
-                i.drones_vistos[d.id] = (d.no, self.pulso)
-                if i.perfil.foge_ao_ver_drone and not i.a_fugir:
-                    i.a_fugir = True
-                    i.plano = []
-                    self.log(f"{i.id} vê {d.id} em {d.no} e foge", "avistamento")
 
     def _observacao_negativa(self):
         """Um drone que está no último sítio onde um intruso foi visto, e não o vê lá,
@@ -459,11 +415,8 @@ class Simulacao:
         for d in self.drones:
             if not d.vivo or d.em_transito():
                 continue
-            visiveis = {d.no}
-            if self.cfg.detecao_adjacente and self.g.acessivel_real(d.no):
-                visiveis |= {v for v in self.g.adj[d.no] if self.g.acessivel_real(v)}
             for iid, (no, visto) in list(d.intrusos_vistos.items()):
-                if no in visiveis and (no, iid) not in presentes and visto < self.pulso:
+                if no == d.no and (d.no, iid) not in presentes and visto < self.pulso:
                     d.intrusos_vistos[iid] = (None, self.pulso)
             # Também vê se a sala onde está ainda tem os bens
             if d.no in self.salas_bens and self.g.nos[d.no].valor <= 0:

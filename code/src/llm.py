@@ -46,22 +46,26 @@ class ClienteOllama:
         self.chamadas = 0          # chamadas reais ao modelo (as respostas da cache não contam)
         self.segundos = 0.0
 
-    def _chave(self, prompt, formato_json):
-        texto = f"{self.modelo}|{self.temperatura}|{formato_json}|{prompt}"
+    def _chave(self, prompt, formato_json, num_ctx=None):
+        extra = f"|ctx={num_ctx}" if num_ctx else ""
+        texto = f"{self.modelo}|{self.temperatura}|{formato_json}{extra}|{prompt}"
         return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
-    def pedir(self, prompt, formato_json=True, timeout=None, max_tokens=None):
+    def pedir(self, prompt, formato_json=True, timeout=None, max_tokens=None, num_ctx=None):
         """Envia o prompt e devolve o texto da resposta (da cache, se já foi feita esta pergunta).
 
         timeout: segundos de espera (respostas longas, num portátil sem GPU, demoram minutos).
-        max_tokens: limite do tamanho da resposta (opção num_predict do Ollama)."""
-        k = self._chave(prompt, formato_json)
+        max_tokens: limite do tamanho da resposta (opção num_predict do Ollama).
+        num_ctx: janela de contexto do modelo (evita truncagem em prompts longos)."""
+        k = self._chave(prompt, formato_json, num_ctx)
         if k in self.cache:
             return self.cache[k]
         corpo = {"model": self.modelo, "prompt": prompt, "stream": False,
                  "options": {"temperature": self.temperatura, "seed": 0}}
         if max_tokens:
             corpo["options"]["num_predict"] = max_tokens
+        if num_ctx:
+            corpo["options"]["num_ctx"] = num_ctx
         if formato_json:
             corpo["format"] = "json"
         pedido = urllib.request.Request(f"{self.url}/api/generate", data=json.dumps(corpo).encode("utf-8"),
@@ -101,7 +105,7 @@ class LLMFalso:
         self.responder = responder
         self.chamadas, self.segundos, self.prompts = 0, 0.0, []
 
-    def pedir(self, prompt, formato_json=True, timeout=None, max_tokens=None):
+    def pedir(self, prompt, formato_json=True, timeout=None, max_tokens=None, num_ctx=None):
         self.chamadas += 1
         self.prompts.append(prompt)
         return self.responder(prompt)
@@ -187,4 +191,4 @@ def analisar_resultados(cliente, resumo_md):
               "em 2-3 frases em português de Portugal se os dados a confirmam, citando os números. Não inventes "
               "números que não estejam no texto.\n\n" + resumo_md)
     # Resposta em texto livre e longa: num portátil sem GPU pode demorar vários minutos
-    return cliente.pedir(prompt, formato_json=False, timeout=900, max_tokens=700)
+    return cliente.pedir(prompt, formato_json=False, timeout=900, max_tokens=900, num_ctx=8192)

@@ -48,12 +48,11 @@ FROTAS = {                       # nome curto -> composição (todas com postos 
 
 # Cada experiência é uma lista de condições: (nome da condição, estratégia, alterações à Config)
 EXPERIENCIAS = {
-    # H1 + ablação limpa (inclui controlo sem patrulha e tática Minimax)
+    # H1 + ablação limpa (inclui controlo sem patrulha)
     "estrategias": [
         ("Referência", "referencia", {}),
         ("Postos iniciais (sem patrulha)", "postos_iniciais", {}),
         ("Original", "intercecao", {}),
-        ("Postos otimizados + Minimax", "minimax", {}),
         ("Só postos otimizados", "so_postos", {}),
         ("Só interceção", "so_intercecao", {}),
         ("Postos teóricos + interceção", "postos_teoricos", {}),
@@ -76,30 +75,12 @@ EXPERIENCIAS = {
         (h, "intercecao", {"heuristica": h})
         for h in ("nula", "linha_reta", "portas_abertas", "tempo_relaxado")
     ],
-    # H5: perfis de intruso (ganancioso, cauteloso e evasivo com Minimax)
+    # H5: perfis de intruso (ganancioso vs. cauteloso)
     "perfis": [
         (f"{nome}|{perfil}", estrategia,
          {"intrusos": [(0, perfil, "normal"), (20, perfil, "normal"), (40, perfil, "rapido")]})
-        for perfil in ("ganancioso", "cauteloso", "evasivo")
+        for perfil in ("ganancioso", "cauteloso")
         for nome, estrategia in (("Referência", "referencia"), ("Original", "intercecao"))
-    ],
-    # Regime tático (deteção a 1 aresta aberta; captura só no mesmo nó):
-    # põe efetivamente à prova a interceção antecipada, o Minimax dos drones e o perfil evasivo
-    "tatico": [
-        ("Só postos otimizados", "so_postos", {"detecao_adjacente": True}),
-        ("Original", "intercecao", {"detecao_adjacente": True}),
-        ("Postos otimizados + Minimax", "minimax", {"detecao_adjacente": True}),
-        ("Postos iniciais (sem patrulha)", "postos_iniciais", {"detecao_adjacente": True}),
-        ("Só interceção", "so_intercecao", {"detecao_adjacente": True}),
-        ("Original|cauteloso", "intercecao",
-         {"detecao_adjacente": True,
-          "intrusos": [(0, "cauteloso", "normal"), (20, "cauteloso", "normal"), (40, "cauteloso", "rapido")]}),
-        ("Original|evasivo", "intercecao",
-         {"detecao_adjacente": True,
-          "intrusos": [(0, "evasivo", "normal"), (20, "evasivo", "normal"), (40, "evasivo", "rapido")]}),
-        ("Minimax|evasivo", "minimax",
-         {"detecao_adjacente": True,
-          "intrusos": [(0, "evasivo", "normal"), (20, "evasivo", "normal"), (40, "evasivo", "rapido")]}),
     ],
 }
 
@@ -323,7 +304,6 @@ def escrever_resumo(sims, intrusos, heur, caminho, mm=None):
         teste(g, "Postos iniciais (sem patrulha)", "Só interceção", ["taxa_captura", "valor_roubado"])
         teste(g, "Só postos otimizados", "Original", ["taxa_captura", "valor_roubado"])
         teste(g, "Postos teóricos + interceção", "Original", ["taxa_captura", "valor_roubado"])
-        teste(g, "Original", "Postos otimizados + Minimax", ["taxa_captura", "valor_roubado"])
         if "Postos do LLM + interceção" in g:
             L += ["### Postos encontrados pelo LLM contra os do hill climbing", ""]
             teste(g, "Postos do LLM + interceção", "Original", ["taxa_captura", "valor_roubado"])
@@ -377,7 +357,7 @@ def escrever_resumo(sims, intrusos, heur, caminho, mm=None):
             L.append("")
 
     if any(i["experiencia"] == "perfis" for i in intrusos):
-        L += ["## H5 — Perfis de intruso (ganancioso, cauteloso e evasivo)", "",
+        L += ["## H5 — Perfis de intruso (ganancioso vs. cauteloso)", "",
               "| Condição | Fugiu | Capturado | Valor levado (fugidos) |", "|---|---|---|---|"]
         grupos_i = {}
         for i in intrusos:
@@ -395,18 +375,6 @@ def escrever_resumo(sims, intrusos, heur, caminho, mm=None):
             tabela(gp, ["taxa_captura", "fugidos", "valor_roubado"])
             teste(gp, "Referência|ganancioso", "Referência|cauteloso", ["fugidos", "valor_roubado"])
             teste(gp, "Original|ganancioso", "Original|cauteloso", ["fugidos", "valor_roubado"])
-            teste(gp, "Referência|ganancioso", "Referência|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
-            teste(gp, "Original|ganancioso", "Original|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
-
-    if any(l["experiencia"] == "tatico" for l in sims):
-        g = por_condicao(sims, "tatico")
-        L += ["## Regime tático (deteção adjacente) — ativação real da interceção, Minimax e evasão", ""]
-        tabela(g, M)
-        teste(g, "Só postos otimizados", "Original", ["taxa_captura", "valor_roubado"])
-        teste(g, "Original", "Postos otimizados + Minimax", ["taxa_captura", "valor_roubado"])
-        teste(g, "Postos iniciais (sem patrulha)", "Só interceção", ["taxa_captura", "valor_roubado"])
-        teste(g, "Original|cauteloso", "Original|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
-        teste(g, "Original|evasivo", "Minimax|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
 
     if mm:
         L += ["## Procura competitiva — Minimax puro vs. Alfa-Beta (teste offline)", "",

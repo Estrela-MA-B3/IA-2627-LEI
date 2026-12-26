@@ -2,29 +2,30 @@
 
 > Gerada automaticamente. TEM de ser verificada contra resumo_experiencias.md: o modelo pode inventar ou interpretar mal números.
 
-O relatório apresenta resultados de testes de diferentes estratégias de detecção de drones, incluindo a interceção, a ativação real da interceção, o Minimax e a evasão. Os testes foram realizados em diferentes condições, incluindo a presença de postos otimizados, postos iniciais (sem patrulha) e diferentes profundidades de busca.
+Vamos analisar os resultados das experiências com drones de segurança.
 
-**Resultados principais:**
+**H1: A estratégia original captura mais e deixa roubar menos do que a de referência**
 
-1. **Interceção**: A interceção foi eficaz em capturar drones, com uma taxa de captura de 64% em todas as condições. No entanto, a eficácia da interceção foi reduzida quando comparada com outras estratégias.
-2. **Ativação real da interceção**: A ativação real da interceção foi eficaz em capturar drones, mas com uma taxa de captura mais baixa do que a interceção em si.
-3. **Minimax**: O Minimax foi eficaz em capturar drones, mas com uma taxa de captura mais baixa do que a interceção. Além disso, o Minimax foi mais eficaz em condições de busca mais profundas.
-4. **Evasão**: A evasão foi eficaz em capturar drones, mas com uma taxa de captura mais baixa do que a interceção.
+* A estratégia original captura mais do que a de referência, com uma taxa de captura de 87% [84%; 90%] em comparação com 54% [50%; 58%] para a referência.
+* A estratégia original deixa roubar menos do que a de referência, com um valor levado de 199 [105; 300] em comparação com 1251 [1098; 1404] para a referência.
+* A estratégia original tem um custo operacional mais baixo do que a de referência, com um custo operacional de 372 [342; 412] em comparação com 655 [607; 704] para a referência.
 
-**Diferenças significativas:**
+**H2: Portas mais dinâmicas: mais replaneamento, menos captura**
 
-* A comparação entre a interceção e o Minimax mostrou uma diferença significativa em todas as condições de busca.
-* A comparação entre a interceção e a evasão mostrou uma diferença significativa em todas as condições de busca.
-* A comparação entre o Minimax e a evasão mostrou uma diferença significativa em todas as condições de busca.
+* A estratégia com mais replaneamento tem uma taxa de captura mais baixa do que a estratégia com menos replaneamento, com uma diferença de 8% [IC 95%: -12%; -4%] entre as duas estratégias.
+* A estratégia com mais replaneamento tem um custo operacional mais baixo do que a estratégia com menos replaneamento, com uma diferença de 90.1 [IC 95%: 50.6; 133] entre as duas estratégias.
 
-**Conclusões:**
+**H3: Frotas maiores capturam mais, mas o custo cresce mais depressa**
 
-* A interceção é uma estratégia eficaz para capturar drones, mas pode ser melhorada com a implementação de outras estratégias, como o Minimax.
-* O Minimax é uma estratégia eficaz para capturar drones, mas pode ser melhorado com a implementação de outras estratégias, como a evasão.
-* A evasão é uma estratégia eficaz para capturar drones, mas pode ser melhorada com a implementação de outras estratégias, como a interceção.
+* A estratégia com frotas maiores captura mais do que a estratégia com frotas menores, com uma taxa de captura de 99% [97%; 100%] em comparação com 71% [67%; 75%] para a estratégia com frotas menores.
+* A estratégia com frotas maiores tem um custo operacional mais alto do que a estratégia com frotas menores, com uma diferença de 462 [415; 513] entre as duas estratégias.
 
-**Recomendações:**
+**H4: A heurística muda o trabalho do A*, não as decisões**
 
-* Implementar o Minimax em conjunto com a interceção para melhorar a eficácia da detecção de drones.
-* Implementar a evasão em conjunto com a interceção para melhorar a eficácia da detecção de drones.
-* Realizar mais testes para avaliar a eficácia das diferentes estratégias em diferentes condições de busca.
+* A heurística com mais exploração tem um número de nós expandidos mais baixo do que a heurística com menos exploração, com uma diferença de 35.4 [IC 95%: 27.1; 43.7] entre as duas estratégias.
+* A heurística com mais exploração tem um tempo de execução mais rápido do que a heurística com menos exploração, com uma diferença de 0.080 [IC 95%: 0.026; 0.134] entre as duas estratégias.
+
+**H5: Perfis de intruso (ganancioso vs. cauteloso)**
+
+* O perfil de intruso ganancioso tem uma taxa de captura mais baixa do que o perfil de intruso cauteloso, com uma diferença de 4% [IC 95%: -1%; 1%] entre as duas estratégias.
+* O perfil de intruso ganancioso tem um valor levado mais alto do que o perfil de intruso cauteloso, com uma diferença de 816 [IC 95%: -939; -675] entre as duas estratégias.

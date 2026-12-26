@@ -637,8 +637,6 @@ def testar_llm():
 
 def testar_minimax():
     from algorithms import minimax_alpha_beta
-    from simulador import Simulacao, Config
-    from estrategias import EstrategiaIntercecao
     titulo("7. PROCURA COMPETITIVA (MINIMAX E ALFA-BETA)")
     g = Grafo.carregar(MAPA_EDIFICIO)
     saidas = g.nos_do_tipo(ENTRADA_SAIDA)
@@ -668,18 +666,6 @@ def testar_minimax():
     # Respeita portas conhecidas como fechadas (F̂)
     jog_f, _, _, _ = minimax_alpha_beta(g, "C4", "C5", saidas, profundidade=3, fechados={"B1"})
     v.append(("respeita F̂: nunca escolhe uma porta conhecida como fechada", jog_f != "B1"))
-
-    # Estratégia minimax corre sem erros nem mortes no simulador
-    mortes = sum(Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(),
-                           EstrategiaIntercecao(usar_minimax=True), seed=s).correr().drones_mortos
-                 for s in range(1, 11))
-    v.append(("estratégia Minimax corre 10 simulações sem erros nem mortes", mortes == 0))
-
-    # Perfil evasivo: regista drone visto e usa Minimax sobre M̂ para fugir
-    cfg_ev = Config(intrusos=[(0, "evasivo", "normal"), (20, "evasivo", "rapido")])
-    r_ev = Simulacao(Grafo.carregar(MAPA_EDIFICIO), cfg_ev, EstrategiaIntercecao(usar_minimax=True), seed=3).correr()
-    v.append(("perfil evasivo corre no simulador com Minimax sem mortes",
-              r_ev.drones_mortos == 0 and (r_ev.capturados + r_ev.fugidos + r_ev.ainda_dentro) == 2))
 
     for nome, ok in v:
         print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")

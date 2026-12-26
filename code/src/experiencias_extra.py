@@ -1,6 +1,6 @@
 """Experiências complementares (não alteram os resultados principais):
   A) Escalabilidade das meta-heurísticas (orçamento 48 vs. 16 avaliações, 5 repetições)
-  B) Sensibilidade ao raio de comunicação (0, 15, 30, 50, 100 m; regime base e tático; 100 seeds)
+  B) Sensibilidade ao raio de comunicação (0, 15, 30, 50, 100 m; regime base; 100 seeds)
 
 Correr a partir de code/:
     python3 src/experiencias_extra.py
@@ -164,19 +164,17 @@ def correr_extra_b(seeds=100, processos=4):
     t0 = time.time()
     raios = [0, 15, 30, 50, 100]
     tarefas = []
-    for regime, det_adj in (("base", False), ("tatico", True)):
-        for r in raios:
-            alt = {"raio_comunicacao": float(r), "detecao_adjacente": det_adj}
-            tarefas.extend(
-                (regime, f"Original|{r}m", "intercecao", alt, s)
-                for s in range(1, seeds + 1)
-            )
-        # Controlo sem interceção no raio máximo (para isolar o efeito puro da comunicação na interceção)
-        alt_ctrl = {"raio_comunicacao": 100.0, "detecao_adjacente": det_adj}
+    for r in raios:
+        alt = {"raio_comunicacao": float(r)}
         tarefas.extend(
-            (regime, "Só postos|100m", "so_postos", alt_ctrl, s)
+            ("base", f"Original|{r}m", "intercecao", alt, s)
             for s in range(1, seeds + 1)
         )
+    # Controlo sem interceção no raio máximo (isola o efeito puro da comunicação na interceção)
+    tarefas.extend(
+        ("base", "Só postos|100m", "so_postos", {"raio_comunicacao": 100.0}, s)
+        for s in range(1, seeds + 1)
+    )
 
     print(f"=== [Extra B] Sensibilidade ao raio de comunicação ({len(tarefas)} simulações, {processos} proc.) ===")
     with ProcessPoolExecutor(max_workers=processos) as ex:
@@ -255,35 +253,38 @@ def gerar_graficos(linhas_a, orcamento, linhas_b, raios):
     ax.set_title(f"Extra A: escalabilidade das meta-heurísticas até {orcamento} avaliações (barras = ±1 EP em 16 e {orcamento})", loc="left")
     G.guardar(fig, "escalabilidade_metaheuristicas.png")
 
-    # Gráfico Extra B: sensibilidade ao raio de comunicação (Base vs. Tático)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), sharex=True)
-    estilos = {
-        "base": ("Regime base (mesmo nó)", G.COR.get("Original", "#1f77b4"), "o-"),
-        "tatico": ("Regime tático (1 aresta)", G.COR.get("extra", "#ff7f0e"), "s--"),
-    }
-    for regime, (rotulo, cor, fmt_m) in estilos.items():
-        cap_m, cap_lo, cap_hi = [], [], []
-        val_m, val_lo, val_hi = [], [], []
-        for r in raios:
-            sub = [l for l in linhas_b if l["regime"] == regime and l["condicao"] == f"Original|{r}m"]
-            m, lo, hi = media_ic95([l["taxa_captura"] for l in sub])
-            cap_m.append(m * 100); cap_lo.append((m - lo) * 100); cap_hi.append((hi - m) * 100)
-            m, lo, hi = media_ic95([l["valor_roubado"] for l in sub])
-            val_m.append(m); val_lo.append(m - lo); val_hi.append(hi - m)
-        a1.errorbar(raios, cap_m, yerr=[cap_lo, cap_hi], fmt=fmt_m, color=cor, capsize=3, lw=1.8, label=rotulo)
-        a2.errorbar(raios, val_m, yerr=[val_lo, val_hi], fmt=fmt_m, color=cor, capsize=3, lw=1.8, label=rotulo)
-
+    # Gráfico Extra B: sensibilidade ao raio de comunicação (regime base)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.2, 4.0), sharex=True)
+    cor = G.COR.get("Original", "#f47230")
+    cap_m, cap_lo, cap_hi, val_m, val_lo, val_hi = [], [], [], [], [], []
+    for r in raios:
+        sub = [l for l in linhas_b if l["regime"] == "base" and l["condicao"] == f"Original|{r}m"]
+        m, lo, hi = media_ic95([l["taxa_captura"] for l in sub])
+        cap_m.append(m * 100); cap_lo.append((m - lo) * 100); cap_hi.append((hi - m) * 100)
+        m, lo, hi = media_ic95([l["valor_roubado"] for l in sub])
+        val_m.append(m); val_lo.append(m - lo); val_hi.append(hi - m)
+    a1.errorbar(raios, cap_m, yerr=[cap_lo, cap_hi], fmt="o-", color=cor, capsize=3, lw=2.0, label="Original (postos + interceção)")
+    a2.errorbar(raios, val_m, yerr=[val_lo, val_hi], fmt="o-", color=cor, capsize=3, lw=2.0, label="Original (postos + interceção)")
+    ctrl = [l for l in linhas_b if l["regime"] == "base" and l["condicao"] == "Só postos|100m"]
+    if ctrl:
+        mc, _, _ = media_ic95([l["taxa_captura"] for l in ctrl])
+        mv, _, _ = media_ic95([l["valor_roubado"] for l in ctrl])
+        a1.axhline(mc * 100, color="#666666", ls="--", lw=1.2, label=f"Só postos a 100 m ({mc*100:.0f}%)")
+        a2.axhline(mv, color="#666666", ls="--", lw=1.2, label=f"Só postos a 100 m ({mv:.0f} €)")
     for ax in (a1, a2):
-        ax.axvline(15, color="#888888", ls=":", lw=1.1)
+        ax.axvline(15, color="#888888", ls=":", lw=1.2, label="Raio por omissão (15 m)")
+        ax.axvline(28, color="#257de0", ls="-.", lw=1.1, label="Menor dist. entre postos (28 m)")
         ax.set_xticks(raios)
         ax.set_xticklabels([f"{r} m" for r in raios])
         ax.set_xlabel("raio de comunicação")
+    a1.set_ylim(78, 94)
     a1.set_ylabel("taxa de captura (%)")
     a1.set_title("Taxa de captura (média e IC 95%)")
-    a1.legend(loc="best", fontsize=8.5)
+    a1.legend(loc="lower right", fontsize=8.0)
     a2.set_ylabel("valor roubado (€)")
     a2.set_title("Valor roubado (média e IC 95%)")
-    fig.suptitle("Extra B: sensibilidade ao raio de comunicação (linha vertical = 15 m por omissão)",
+    a2.legend(loc="lower right", fontsize=8.0)
+    fig.suptitle("Extra B: sensibilidade ao raio de comunicação (100 seeds emparelhadas)",
                  x=0.01, ha="left", color=G.TEXTO, fontsize=11.5, fontweight="bold")
     G.guardar(fig, "sensibilidade_comunicacao.png")
     print("  Gráficos gerados: escalabilidade_metaheuristicas.png, sensibilidade_comunicacao.png")
@@ -328,7 +329,7 @@ def escrever_resumo(resumos_a, orcamento, linhas_b, raios):
             L.append(f"| {a}–{b} | {postos[a]}–{postos[b]} | {dist:.1f} m | {'sim' if dist <= 15 else 'não'} |")
     L.append("")
 
-    for regime, titulo in (("base", "Regime base (deteção no mesmo nó)"), ("tatico", "Regime tático (deteção a 1 aresta aberta)")):
+    for regime, titulo in (("base", "Regime base (deteção no mesmo nó)"),):
         L.append(f"### {titulo}")
         L.append("")
         L.append("| Condição | taxa_captura | valor_roubado | custo_operacional | distancia_drones |")
