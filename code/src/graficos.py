@@ -76,7 +76,8 @@ def barras_ic(ax, nomes, listas, metrica, cores, percent=False):
     ax.barh(y, medias, color=cores, height=0.55, xerr=list(zip(*erros)),
             error_kw={"ecolor": TEXTO2, "elinewidth": 1.2, "capsize": 3})
     ax.set_yticks(list(y), nomes)
-    ax.invert_yaxis()
+    if not ax.yaxis_inverted():
+        ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
     for k, m in enumerate(medias):
         ax.text(m + erros[k][1], k, f"  {m:.0%}" if percent else f"  {m:.0f}", va="center", color=TEXTO, fontsize=9)
@@ -149,7 +150,8 @@ def h3_frotas(sims):
         ax.scatter(xs, ys, s=60, color=COR[estrategia], label=estrategia, edgecolor="white", linewidth=1.5, zorder=3)
         if estrategia == "Original":
             for x, y, n in zip(xs, ys, nomes):
-                ax.annotate(n, (x, y), xytext=(7, -3), textcoords="offset points", fontsize=8.5, color=TEXTO)
+                ax.annotate(n, (x, y), xytext=(7, -3), textcoords="offset points", fontsize=8.5, color=TEXTO,
+                            bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.8})
     for frota in FROTAS:                    # seta da referência para a original, por frota
         a, b = g.get(f"Referência|{frota}"), g.get(f"Original|{frota}")
         if a and b:
@@ -171,7 +173,7 @@ def h4_heuristicas(heur, sims):
     for h in heur:
         algs.setdefault(h["algoritmo"], []).append(h["expandidos"])
     nomes = list(algs)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={"width_ratios": [1.6, 1]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.4, 4.2), gridspec_kw={"width_ratios": [1.55, 1], "wspace": 0.45})
     cores = [
         "#9c9c9c" if "Gulosa" in n or "Uniforme" in n else
         COR["extra"] if "tempo relaxado" in n else COR["Referência"]
@@ -181,9 +183,12 @@ def h4_heuristicas(heur, sims):
     a1.set_title(f"Nós expandidos por procura ({len(algs[nomes[0]])} pares ao acaso)")
     g = grupos(sims, "heuristicas_sim")
     if g:
+        rotulos = {"nula": "h nula", "linha_reta": "Linha reta",
+                   "portas_abertas": "Portas abertas", "tempo_relaxado": "Tempo relaxado"}
         hs = list(g)
+        nomes_s = [rotulos.get(h, h) for h in hs]
         cores_s = [COR["extra"] if h == "tempo_relaxado" else COR["Original"] for h in hs]
-        barras_ic(a2, hs, [[l["nos_expandidos"] for l in g[h]] for h in hs], "nos_expandidos", cores_s)
+        barras_ic(a2, nomes_s, [[l["nos_expandidos"] for l in g[h]] for h in hs], "nos_expandidos", cores_s)
         a2.set_title("Nós expandidos por simulação")
     fig.suptitle("H4: impacto da heurística no esforço de procura (média e IC 95%)", x=0.01, ha="left",
                  color=TEXTO, fontsize=12, fontweight="bold")
@@ -210,6 +215,7 @@ def h5_perfis(intrusos):
     ax.set_xticks(range(len(perfis)), perfis)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.grid(axis="x", visible=False)
+    ax.set_ylim(0, 0.80)
     ax.set_ylabel("intrusos que fugiram")
     ax.legend()
     ax.set_title("H5: fugas por perfil de intruso", loc="left")
@@ -304,6 +310,7 @@ def minimax_offline(mm):
         a1.annotate(f"-{red:.0%}", (p, medias_nos["Alfa-Beta"][i]), xytext=(0, -14),
                     textcoords="offset points", ha="center", fontsize=8.5, color=COR["extra"])
     a1.set_yscale("log")
+    a1.set_ylim(bottom=5)
     a2.set_yscale("log")
     a1.set_title("Nós avaliados por decisão (escala log)")
     a2.set_title("Tempo médio por decisão (ms, escala log)")
@@ -314,6 +321,27 @@ def minimax_offline(mm):
     fig.suptitle("Procura competitiva: Minimax puro vs. cortes Alfa-Beta (teste offline)",
                  x=0.01, ha="left", color=TEXTO, fontsize=12, fontweight="bold")
     guardar(fig, "minimax_offline.png")
+
+
+def tatico_regime(sims):
+    g = grupos(sims, "tatico")
+    if not g:
+        return
+    ordem = [n for n in ("Só postos otimizados", "Original", "Postos otimizados + Minimax",
+                         "Original|cauteloso", "Original|evasivo", "Minimax|evasivo") if n in g]
+    cores = [
+        COR["Original"] if n in ("Original", "Original|cauteloso", "Original|evasivo") else
+        COR["extra"] if "Minimax" in n else "#9c9c9c"
+        for n in ordem
+    ]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0), sharey=True)
+    barras_ic(a1, ordem, [[l["taxa_captura"] for l in g[n]] for n in ordem], "taxa_captura", cores, percent=True)
+    a1.set_title("Taxa de captura")
+    barras_ic(a2, ordem, [[l["valor_roubado"] for l in g[n]] for n in ordem], "valor_roubado", cores)
+    a2.set_title("Valor roubado (€)")
+    fig.suptitle("Regime tático (deteção a 1 aresta aberta): interceção, Minimax e evasão (média e IC 95%)",
+                 x=0.01, ha="left", color=TEXTO, fontsize=11.5, fontweight="bold")
+    guardar(fig, "tatico_regime.png")
 
 
 def main():
@@ -328,6 +356,7 @@ def main():
     h3_frotas(sims)
     h4_heuristicas(heur, sims)
     h5_perfis(intrusos)
+    tatico_regime(sims)
     minimax_offline(mm)
     mapa_capturas(intrusos)
     otimizacao_postos()

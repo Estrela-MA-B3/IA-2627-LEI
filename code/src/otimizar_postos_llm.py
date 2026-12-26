@@ -79,9 +79,23 @@ def main():
     p.add_argument("--modelo", default=MODELO)
     p.add_argument("--iteracoes", type=int, default=15)
     p.add_argument("--analisar", action="store_true", help="pede também ao LLM a análise do resumo das experiências")
+    p.add_argument("--so-analisar", action="store_true", help="gera apenas resultados/analise_llm.md sem voltar a otimizar")
     args = p.parse_args()
 
     cliente = ClienteOllama(modelo=args.modelo)
+    if args.so_analisar:
+        resumo = os.path.join(RES, "resumo_experiencias.md")
+        if not os.path.exists(resumo):
+            print("Para a análise, corre primeiro: python3 src/experiencias.py")
+            return
+        with open(resumo, encoding="utf-8") as fch:
+            texto = analisar_resultados(cliente, fch.read())
+        with open(os.path.join(RES, "analise_llm.md"), "w", encoding="utf-8") as fch:
+            fch.write(f"# Análise dos resultados escrita pelo LLM ({args.modelo})\n\n"
+                      "> Gerada automaticamente. TEM de ser verificada contra resumo_experiencias.md: "
+                      "o modelo pode inventar ou interpretar mal números.\n\n" + texto)
+        print(f"Análise do LLM em resultados/analise_llm.md ({cliente.segundos:.1f} s)")
+        return
     inicio = time.time()
     print(f"Procura de postos com {args.modelo}: frota {args.drones}, {args.iteracoes} propostas")
     try:
@@ -96,10 +110,14 @@ def main():
     if os.path.exists(FICHEIRO_POSTOS_LLM):
         with open(FICHEIRO_POSTOS_LLM, encoding="utf-8") as fch:
             dados = json.load(fch)
-    dados[chave(Grafo.carregar(args.mapa).nome, args.drones)] = {
+    k = chave(Grafo.carregar(args.mapa).nome, args.drones)
+    anterior = dados.get(k, {})
+    chamadas = cliente.chamadas or anterior.get("chamadas_ao_modelo", 0)
+    segundos = round(cliente.segundos, 1) if cliente.chamadas else anterior.get("segundos_no_modelo", 0.0)
+    dados[k] = {
         "modelo": args.modelo, "postos": postos, "f_treino": round(f_treino, 4), "f_teste": round(f_teste, 4),
-        "avaliacoes": len(historico), "chamadas_ao_modelo": cliente.chamadas,
-        "segundos_no_modelo": round(cliente.segundos, 1), **stats}
+        "avaliacoes": len(historico), "chamadas_ao_modelo": chamadas,
+        "segundos_no_modelo": segundos, **stats}
     os.makedirs(RES, exist_ok=True)
     with open(FICHEIRO_POSTOS_LLM, "w", encoding="utf-8") as fch:
         json.dump(dados, fch, indent=2, ensure_ascii=False, sort_keys=True)

@@ -48,6 +48,7 @@ class Config:
     # Heurística do A* dos drones: "portas_abertas" (problema relaxado, tabela pré-calculada),
     # "linha_reta" (precisa de coordenadas) ou "nula" (o A* fica igual ao Custo Uniforme).
     heuristica: str = "portas_abertas"
+    detecao_adjacente: bool = False          # True: avistamento a 1 aresta aberta (captura só no mesmo nó)
     drones: list = field(default_factory=lambda: ["misto", "misto", "cacador", "vigilante"])
     # (pulso de entrada, perfil, velocidade)
     intrusos: list = field(default_factory=lambda: [(0, "ganancioso", "normal"),
@@ -430,6 +431,24 @@ class Simulacao:
                     i.a_fugir = True
                     i.plano = []
                     self.log(f"{i.id} vê {d.id} em {i.no} e foge", "avistamento")
+        if not self.cfg.detecao_adjacente:
+            return
+        for i in self.intrusos:
+            if not i.ativo() or i.em_transito() or not self.g.acessivel_real(i.no):
+                continue
+            for d in self.drones:
+                if not d.vivo or d.em_transito() or d.no == i.no or not self.g.acessivel_real(d.no):
+                    continue
+                if i.no not in self.g.adj[d.no]:
+                    continue
+                if i.id not in d.intrusos_vistos or d.intrusos_vistos[i.id][0] != i.no:
+                    self.log(f"{d.id} avista {i.id} em {i.no}", "avistamento")
+                d.intrusos_vistos[i.id] = (i.no, self.pulso)
+                i.drones_vistos[d.id] = (d.no, self.pulso)
+                if i.perfil.foge_ao_ver_drone and not i.a_fugir:
+                    i.a_fugir = True
+                    i.plano = []
+                    self.log(f"{i.id} vê {d.id} em {d.no} e foge", "avistamento")
 
     def _observacao_negativa(self):
         """Um drone que está no último sítio onde um intruso foi visto, e não o vê lá,
@@ -440,8 +459,11 @@ class Simulacao:
         for d in self.drones:
             if not d.vivo or d.em_transito():
                 continue
+            visiveis = {d.no}
+            if self.cfg.detecao_adjacente and self.g.acessivel_real(d.no):
+                visiveis |= {v for v in self.g.adj[d.no] if self.g.acessivel_real(v)}
             for iid, (no, visto) in list(d.intrusos_vistos.items()):
-                if no == d.no and (no, iid) not in presentes and visto < self.pulso:
+                if no in visiveis and (no, iid) not in presentes and visto < self.pulso:
                     d.intrusos_vistos[iid] = (None, self.pulso)
             # Também vê se a sala onde está ainda tem os bens
             if d.no in self.salas_bens and self.g.nos[d.no].valor <= 0:

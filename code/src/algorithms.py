@@ -111,6 +111,8 @@ def depth_first_search(grafo, inicio, destino, velocidade,
     Expande sempre o nó mais profundo. Não é ótima: o caminho encontrado
     depende da ordem dos vizinhos, não da qualidade do caminho.
     """
+    if inicio != destino and not grafo.acessivel(destino, fechados):
+        return None, None, 0
     pilha = [(inicio, bateria, [inicio])]   # (nó, bateria, caminho até esse nó)
     melhor_bateria = {}
     expandidos = 0
@@ -143,6 +145,8 @@ def breadth_first_search(grafo, inicio, destino, velocidade,
     """
     if inicio == destino:
         return [inicio], 0.0, 1
+    if not grafo.acessivel(destino, fechados):
+        return None, None, 0
 
     fila = deque([(inicio, bateria, [inicio])])
     melhor_bateria = {}
@@ -330,6 +334,8 @@ def greedy_search(grafo, inicio, destino, velocidade, heuristica,
     Só olha para a estimativa do que falta, ignora o custo já gasto (g).
     Costuma ser rápida a encontrar uma solução, mas NÃO é ótima.
     """
+    if inicio != destino and not grafo.acessivel(destino, fechados):
+        return None, None, 0
     contador = itertools.count()
     fronteira = [(heuristica(inicio), next(contador), inicio, bateria, [inicio])]
     melhor_bateria = {}
@@ -370,14 +376,14 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
     # Sem isto, o heapq tentaria comparar os caminhos (listas).
     contador = itertools.count()
 
-    # Fronteira = fila de prioridade ordenada por f. Elementos: (f, desempate, g, nó, bateria, caminho)
-    fronteira = [(heuristica(inicio), next(contador), 0.0, inicio, bateria, [inicio])]
+    # Fronteira = fila de prioridade ordenada por (f, -g, desempate): em empates de f, prefere maior g (menor h)
+    fronteira = [(heuristica(inicio), 0.0, next(contador), 0.0, inicio, bateria, [inicio])]
     melhor_g = {(inicio, bateria): 0.0}      # melhor g conhecido para cada estado (nó, bateria)
     bateria_expandida = {}                   # nó -> maior bateria com que já foi expandido
     expandidos = 0
 
     while fronteira:
-        _, _, g, no, bat, caminho = heapq.heappop(fronteira)   # o de menor f
+        _, _, _, g, no, bat, caminho = heapq.heappop(fronteira)   # o de menor f
         if g > melhor_g.get((no, bat), INFINITO):              # entrada desatualizada
             continue
         # Poda por dominância: válida porque as heurísticas usadas são CONSISTENTES
@@ -398,7 +404,7 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
             novo_g = g + tempo                                  # custo do operador: tempo (pulsos)
             if novo_g < melhor_g.get((vizinho, nova_bat), INFINITO):
                 melhor_g[(vizinho, nova_bat)] = novo_g
-                heapq.heappush(fronteira, (novo_g + heuristica(vizinho), next(contador),
+                heapq.heappush(fronteira, (novo_g + heuristica(vizinho), -novo_g, next(contador),
                                            novo_g, vizinho, nova_bat, caminho + [vizinho]))
 
     return None, None, expandidos

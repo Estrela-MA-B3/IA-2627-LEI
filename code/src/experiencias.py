@@ -83,6 +83,24 @@ EXPERIENCIAS = {
         for perfil in ("ganancioso", "cauteloso", "evasivo")
         for nome, estrategia in (("Referência", "referencia"), ("Original", "intercecao"))
     ],
+    # Regime tático (deteção a 1 aresta aberta; captura só no mesmo nó):
+    # põe efetivamente à prova a interceção antecipada, o Minimax dos drones e o perfil evasivo
+    "tatico": [
+        ("Só postos otimizados", "so_postos", {"detecao_adjacente": True}),
+        ("Original", "intercecao", {"detecao_adjacente": True}),
+        ("Postos otimizados + Minimax", "minimax", {"detecao_adjacente": True}),
+        ("Postos iniciais (sem patrulha)", "postos_iniciais", {"detecao_adjacente": True}),
+        ("Só interceção", "so_intercecao", {"detecao_adjacente": True}),
+        ("Original|cauteloso", "intercecao",
+         {"detecao_adjacente": True,
+          "intrusos": [(0, "cauteloso", "normal"), (20, "cauteloso", "normal"), (40, "cauteloso", "rapido")]}),
+        ("Original|evasivo", "intercecao",
+         {"detecao_adjacente": True,
+          "intrusos": [(0, "evasivo", "normal"), (20, "evasivo", "normal"), (40, "evasivo", "rapido")]}),
+        ("Minimax|evasivo", "minimax",
+         {"detecao_adjacente": True,
+          "intrusos": [(0, "evasivo", "normal"), (20, "evasivo", "normal"), (40, "evasivo", "rapido")]}),
+    ],
 }
 
 METRICAS = ["taxa_captura", "capturados", "fugidos", "ainda_dentro", "valor_roubado", "valor_recuperado",
@@ -379,6 +397,16 @@ def escrever_resumo(sims, intrusos, heur, caminho, mm=None):
             teste(gp, "Original|ganancioso", "Original|cauteloso", ["fugidos", "valor_roubado"])
             teste(gp, "Referência|ganancioso", "Referência|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
             teste(gp, "Original|ganancioso", "Original|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
+
+    if any(l["experiencia"] == "tatico" for l in sims):
+        g = por_condicao(sims, "tatico")
+        L += ["## Regime tático (deteção adjacente) — ativação real da interceção, Minimax e evasão", ""]
+        tabela(g, M)
+        teste(g, "Só postos otimizados", "Original", ["taxa_captura", "valor_roubado"])
+        teste(g, "Original", "Postos otimizados + Minimax", ["taxa_captura", "valor_roubado"])
+        teste(g, "Postos iniciais (sem patrulha)", "Só interceção", ["taxa_captura", "valor_roubado"])
+        teste(g, "Original|cauteloso", "Original|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
+        teste(g, "Original|evasivo", "Minimax|evasivo", ["taxa_captura", "fugidos", "valor_roubado"])
 
     if mm:
         L += ["## Procura competitiva — Minimax puro vs. Alfa-Beta (teste offline)", "",

@@ -169,26 +169,39 @@ def grafico(linhas, orcamento):
         "Simulated annealing": "#2ca02c",
         "Algoritmo genético": "#9467bd",
     }
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    fig, ax = plt.subplots(figsize=(7.8, 4.2))
     metodos = list(dict.fromkeys(l["metodo"] for l in linhas))
-    for metodo in metodos:
+    finais_rot = []
+    for idx, metodo in enumerate(metodos):
         cor = G.COR["LLM"] if metodo.startswith("LLM") else cores.get(metodo, "#555555")
         reps = sorted({l["repeticao"] for l in linhas if l["metodo"] == metodo})
         curvas = [[l["melhor_ate_aqui"] for l in linhas if l["metodo"] == metodo and l["repeticao"] == r]
                   for r in reps]
         xs = list(range(1, orcamento + 1))
         media = [statistics.mean(c[i] for c in curvas) for i in range(orcamento)]
-        ax.step(xs, media, where="post", color=cor, label=metodo + (f" (média de {len(reps)})" if len(reps) > 1 else ""))
+        ax.step(xs, media, where="post", color=cor, lw=2.2,
+                label=metodo + (f" (média de {len(reps)})" if len(reps) > 1 else ""))
         if len(curvas) > 1:
-            ax.fill_between(xs, [min(c[i] for c in curvas) for i in range(orcamento)],
-                            [max(c[i] for c in curvas) for i in range(orcamento)], step="post", color=cor, alpha=0.15, lw=0)
-        ax.annotate(f"{media[-1]:.2f}", (xs[-1], media[-1]), xytext=(5, 0), textcoords="offset points",
-                    va="center", fontsize=9, color=G.TEXTO)
+            finais = [c[-1] for c in curvas]
+            ep = statistics.stdev(finais) / (len(finais) ** 0.5)
+            dx = (idx - len(metodos) / 2) * 0.08
+            ax.errorbar(orcamento + dx, media[-1], yerr=ep, fmt="o", markersize=4,
+                        color=cor, elinewidth=1.3, capsize=3, alpha=0.85, zorder=4)
+        finais_rot.append((media[-1], cor, f"{media[-1]:.2f}"))
+    # Anti-colisão vertical nos rótulos da direita
+    finais_rot.sort(key=lambda t: t[0])
+    posicoes = []
+    for y_val, cor, txt in finais_rot:
+        y_pos = y_val if not posicoes else max(y_val, posicoes[-1][0] + 0.018)
+        posicoes.append((y_pos, cor, txt))
+    for y_pos, cor, txt in posicoes:
+        ax.annotate(txt, (orcamento, y_pos), xytext=(10, 0), textcoords="offset points",
+                    va="center", fontsize=9, fontweight="bold", color=cor)
     ax.set_xlabel("avaliações (cada uma = 40 simulações de treino)")
     ax.set_ylabel("melhor f até aqui")
     ax.legend(loc="upper left", fontsize=9)
-    ax.set_xlim(right=orcamento + 1.5)
-    ax.set_title(f"Procura dos postos com o mesmo orçamento ({orcamento} avaliações; faixa = mín.–máx.)", loc="left")
+    ax.set_xlim(right=orcamento + 1.8)
+    ax.set_title(f"Procura dos postos com o mesmo orçamento ({orcamento} avaliações; barras = ±1 EP no final)", loc="left")
     G.guardar(fig, "comparacao_procuras.png")
 
 
