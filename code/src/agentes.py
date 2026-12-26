@@ -44,7 +44,7 @@ class PerfilIntruso:
 PERFIS_INTRUSO = {
     "ganancioso": PerfilIntruso("ganancioso", q_min=1500.0, foge_ao_ver_drone=False),
     "cauteloso":  PerfilIntruso("cauteloso",  q_min=None,   foge_ao_ver_drone=True),
-    "evasivo":    PerfilIntruso("evasivo",    q_min=600.0,  foge_ao_ver_drone=True, usa_evasao=True),
+    "evasivo":    PerfilIntruso("evasivo",    q_min=None,   foge_ao_ver_drone=True, usa_evasao=True),
 }
 
 VELOCIDADES_INTRUSO = {"lento": 1.5, "normal": 2.0, "rapido": 2.5}
