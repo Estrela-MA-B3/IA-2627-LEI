@@ -57,19 +57,23 @@ class EstrategiaIntercecao:
     nome = "Postos otimizados + interceção"
 
     def __init__(self, usar_intercecao=True, usar_postos=True, postos_otimizados=True,
-                 postos_fixos=None, postos_do_llm=False, salas_previstas=2, max_drones_por_intruso=2,
+                 postos_fixos=None, postos_do_llm=False, ficheiro_postos=None,
+                 salas_previstas=2, max_drones_por_intruso=2,
                  usar_minimax=False, raio_minimax=25.0, profundidade_minimax=4):
         self.usar_intercecao = usar_intercecao
         self.usar_postos = usar_postos
         self.postos_otimizados = postos_otimizados
         self.postos_do_llm = postos_do_llm
+        self.ficheiro_postos = ficheiro_postos
         self.salas_previstas = salas_previstas
         self.max_drones_por_intruso = max_drones_por_intruso
         self.usar_minimax = usar_minimax
         self.raio_minimax = raio_minimax
         self.profundidade_minimax = profundidade_minimax
         self.postos = dict(postos_fixos) if postos_fixos else None   # id drone -> nó do posto
-        if not usar_intercecao:
+        if not usar_intercecao and not usar_postos:
+            self.nome = "Postos iniciais (sem patrulha)"
+        elif not usar_intercecao:
             self.nome = "Só postos otimizados"
         elif not usar_postos:
             self.nome = "Só interceção"
@@ -89,7 +93,7 @@ class EstrategiaIntercecao:
         for d in sim.drones:
             if not d.vivo:
                 continue
-            if self.usar_minimax and d.tipo.captura:
+            if self.usar_minimax and d.tipo.captura and not d.a_recarregar:
                 jogada = self._jogada_minimax(sim, d)
                 if jogada is not None:
                     destinos[d.id] = jogada
@@ -113,8 +117,9 @@ class EstrategiaIntercecao:
         if self.postos_otimizados:
             import os
             from otimizacao import carregar_postos, FICHEIRO_POSTOS
-            ficheiro = (os.path.join(os.path.dirname(FICHEIRO_POSTOS), "postos_llm.json")
-                        if self.postos_do_llm else FICHEIRO_POSTOS)
+            ficheiro = self.ficheiro_postos or (
+                os.path.join(os.path.dirname(FICHEIRO_POSTOS), "postos_llm.json")
+                if self.postos_do_llm else FICHEIRO_POSTOS)
             postos = carregar_postos(sim.g.nome, [_nome_tipo(d) for d in sim.drones], ficheiro)
             if postos and set(postos) == {d.id for d in sim.drones}:
                 return postos, "do LLM" if self.postos_do_llm else "otimizados"
@@ -297,4 +302,5 @@ ESTRATEGIAS = {
     "postos_teoricos": lambda: EstrategiaIntercecao(postos_otimizados=False),
     "postos_llm": lambda: EstrategiaIntercecao(postos_do_llm=True),
     "minimax": lambda: EstrategiaIntercecao(usar_minimax=True),
+    "postos_iniciais": lambda: EstrategiaIntercecao(usar_intercecao=False, usar_postos=False),
 }

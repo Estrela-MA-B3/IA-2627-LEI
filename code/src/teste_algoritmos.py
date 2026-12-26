@@ -573,6 +573,15 @@ def testar_estrategia():
         ("a estratégia original não perde drones", mortes == 0),
     ]
 
+    from estrategias import ESTRATEGIAS
+    from simulador import Simulacao, Config
+    est_ctrl = ESTRATEGIAS["postos_iniciais"]()
+    sim_ctrl = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(), est_ctrl, seed=0)
+    dest_ctrl = est_ctrl.atribuir(sim_ctrl)
+    v.append(("ablação controlo (postos_iniciais): nome certo e mantém todos nos postos iniciais",
+        est_ctrl.nome == "Postos iniciais (sem patrulha)"
+        and all(dest_ctrl[d.id] == d.posto for d in sim_ctrl.drones)))
+
     for nome, ok in v:
         print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
     falhas = [n for n, ok in v if not ok]
