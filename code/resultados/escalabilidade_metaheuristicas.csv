@@ -1,0 +1,961 @@
+metodo,repeticao,avaliacao,f,melhor_ate_aqui
+Procura aleatória,1,1,0.3907,0.3907
+Procura aleatória,1,2,0.4973,0.4973
+Procura aleatória,1,3,0.3691,0.4973
+Procura aleatória,1,4,0.1576,0.4973
+Procura aleatória,1,5,-0.0422,0.4973
+Procura aleatória,1,6,0.1338,0.4973
+Procura aleatória,1,7,0.3681,0.4973
+Procura aleatória,1,8,0.3275,0.4973
+Procura aleatória,1,9,0.5875,0.5875
+Procura aleatória,1,10,0.2208,0.5875
+Procura aleatória,1,11,-0.0407,0.5875
+Procura aleatória,1,12,0.0542,0.5875
+Procura aleatória,1,13,0.1203,0.5875
+Procura aleatória,1,14,0.2429,0.5875
+Procura aleatória,1,15,0.2083,0.5875
+Procura aleatória,1,16,0.577,0.5875
+Procura aleatória,1,17,-0.0941,0.5875
+Procura aleatória,1,18,0.4824,0.5875
+Procura aleatória,1,19,0.175,0.5875
+Procura aleatória,1,20,0.1527,0.5875
+Procura aleatória,1,21,0.0588,0.5875
+Procura aleatória,1,22,0.1206,0.5875
+Procura aleatória,1,23,0.2132,0.5875
+Procura aleatória,1,24,0.0064,0.5875
+Procura aleatória,1,25,0.2456,0.5875
+Procura aleatória,1,26,0.2382,0.5875
+Procura aleatória,1,27,0.1343,0.5875
+Procura aleatória,1,28,0.2961,0.5875
+Procura aleatória,1,29,0.4833,0.5875
+Procura aleatória,1,30,0.1772,0.5875
+Procura aleatória,1,31,0.3115,0.5875
+Procura aleatória,1,32,0.074,0.5875
+Procura aleatória,1,33,0.3265,0.5875
+Procura aleatória,1,34,0.3662,0.5875
+Procura aleatória,1,35,0.1176,0.5875
+Procura aleatória,1,36,0.1598,0.5875
+Procura aleatória,1,37,0.2118,0.5875
+Procura aleatória,1,38,0.2819,0.5875
+Procura aleatória,1,39,0.1338,0.5875
+Procura aleatória,1,40,0.1373,0.5875
+Procura aleatória,1,41,0.1775,0.5875
+Procura aleatória,1,42,0.1801,0.5875
+Procura aleatória,1,43,0.1816,0.5875
+Procura aleatória,1,44,0.398,0.5875
+Procura aleatória,1,45,0.1725,0.5875
+Procura aleatória,1,46,0.1831,0.5875
+Procura aleatória,1,47,0.0853,0.5875
+Procura aleatória,1,48,0.4939,0.5875
+Procura aleatória,2,1,0.3907,0.3907
+Procura aleatória,2,2,-0.0375,0.3907
+Procura aleatória,2,3,-0.2118,0.3907
+Procura aleatória,2,4,0.09,0.3907
+Procura aleatória,2,5,0.1355,0.3907
+Procura aleatória,2,6,0.4154,0.4154
+Procura aleatória,2,7,0.1375,0.4154
+Procura aleatória,2,8,0.151,0.4154
+Procura aleatória,2,9,0.0652,0.4154
+Procura aleatória,2,10,0.1988,0.4154
+Procura aleatória,2,11,0.1439,0.4154
+Procura aleatória,2,12,0.1047,0.4154
+Procura aleatória,2,13,0.0571,0.4154
+Procura aleatória,2,14,-0.0186,0.4154
+Procura aleatória,2,15,0.4882,0.4882
+Procura aleatória,2,16,0.0544,0.4882
+Procura aleatória,2,17,0.602,0.602
+Procura aleatória,2,18,0.3074,0.602
+Procura aleatória,2,19,0.2196,0.602
+Procura aleatória,2,20,0.2914,0.602
+Procura aleatória,2,21,0.173,0.602
+Procura aleatória,2,22,0.5603,0.602
+Procura aleatória,2,23,0.0279,0.602
+Procura aleatória,2,24,0.5882,0.602
+Procura aleatória,2,25,0.1189,0.602
+Procura aleatória,2,26,0.44,0.602
+Procura aleatória,2,27,0.3042,0.602
+Procura aleatória,2,28,0.0988,0.602
+Procura aleatória,2,29,0.3282,0.602
+Procura aleatória,2,30,0.2502,0.602
+Procura aleatória,2,31,0.4637,0.602
+Procura aleatória,2,32,0.3304,0.602
+Procura aleatória,2,33,0.1233,0.602
+Procura aleatória,2,34,0.1669,0.602
+Procura aleatória,2,35,0.0804,0.602
+Procura aleatória,2,36,0.4694,0.602
+Procura aleatória,2,37,0.3392,0.602
+Procura aleatória,2,38,0.2897,0.602
+Procura aleatória,2,39,-0.0287,0.602
+Procura aleatória,2,40,0.5054,0.602
+Procura aleatória,2,41,0.2002,0.602
+Procura aleatória,2,42,0.102,0.602
+Procura aleatória,2,43,0.2306,0.602
+Procura aleatória,2,44,0.148,0.602
+Procura aleatória,2,45,0.0392,0.602
+Procura aleatória,2,46,0.1527,0.602
+Procura aleatória,2,47,0.1316,0.602
+Procura aleatória,2,48,0.1596,0.602
+Procura aleatória,3,1,0.3907,0.3907
+Procura aleatória,3,2,0.3397,0.3907
+Procura aleatória,3,3,0.273,0.3907
+Procura aleatória,3,4,0.0676,0.3907
+Procura aleatória,3,5,0.064,0.3907
+Procura aleatória,3,6,0.2444,0.3907
+Procura aleatória,3,7,0.3137,0.3907
+Procura aleatória,3,8,0.3355,0.3907
+Procura aleatória,3,9,0.577,0.577
+Procura aleatória,3,10,0.3012,0.577
+Procura aleatória,3,11,0.0154,0.577
+Procura aleatória,3,12,0.3275,0.577
+Procura aleatória,3,13,0.5669,0.577
+Procura aleatória,3,14,0.6213,0.6213
+Procura aleatória,3,15,0.1145,0.6213
+Procura aleatória,3,16,0.0493,0.6213
+Procura aleatória,3,17,-0.0343,0.6213
+Procura aleatória,3,18,0.0706,0.6213
+Procura aleatória,3,19,0.5039,0.6213
+Procura aleatória,3,20,0.6235,0.6235
+Procura aleatória,3,21,0.1537,0.6235
+Procura aleatória,3,22,0.1706,0.6235
+Procura aleatória,3,23,0.3326,0.6235
+Procura aleatória,3,24,0.151,0.6235
+Procura aleatória,3,25,0.0404,0.6235
+Procura aleatória,3,26,0.3071,0.6235
+Procura aleatória,3,27,0.1468,0.6235
+Procura aleatória,3,28,0.6049,0.6235
+Procura aleatória,3,29,0.5748,0.6235
+Procura aleatória,3,30,0.1877,0.6235
+Procura aleatória,3,31,0.298,0.6235
+Procura aleatória,3,32,-0.1596,0.6235
+Procura aleatória,3,33,0.577,0.6235
+Procura aleatória,3,34,0.6422,0.6422
+Procura aleatória,3,35,0.0824,0.6422
+Procura aleatória,3,36,0.0542,0.6422
+Procura aleatória,3,37,0.3944,0.6422
+Procura aleatória,3,38,0.2576,0.6422
+Procura aleatória,3,39,0.012,0.6422
+Procura aleatória,3,40,0.1483,0.6422
+Procura aleatória,3,41,0.1946,0.6422
+Procura aleatória,3,42,0.0951,0.6422
+Procura aleatória,3,43,0.2346,0.6422
+Procura aleatória,3,44,-0.024,0.6422
+Procura aleatória,3,45,0.3277,0.6422
+Procura aleatória,3,46,0.14,0.6422
+Procura aleatória,3,47,0.1512,0.6422
+Procura aleatória,3,48,0.0846,0.6422
+Procura aleatória,4,1,0.3907,0.3907
+Procura aleatória,4,2,0.2669,0.3907
+Procura aleatória,4,3,0.2277,0.3907
+Procura aleatória,4,4,0.1218,0.3907
+Procura aleatória,4,5,0.1596,0.3907
+Procura aleatória,4,6,0.0404,0.3907
+Procura aleatória,4,7,0.0385,0.3907
+Procura aleatória,4,8,0.3581,0.3907
+Procura aleatória,4,9,0.0554,0.3907
+Procura aleatória,4,10,0.0456,0.3907
+Procura aleatória,4,11,0.1243,0.3907
+Procura aleatória,4,12,0.3586,0.3907
+Procura aleatória,4,13,-0.0157,0.3907
+Procura aleatória,4,14,0.227,0.3907
+Procura aleatória,4,15,0.1275,0.3907
+Procura aleatória,4,16,0.0983,0.3907
+Procura aleatória,4,17,-0.0588,0.3907
+Procura aleatória,4,18,0.1257,0.3907
+Procura aleatória,4,19,0.1583,0.3907
+Procura aleatória,4,20,0.3473,0.3907
+Procura aleatória,4,21,0.0703,0.3907
+Procura aleatória,4,22,-0.1402,0.3907
+Procura aleatória,4,23,0.1292,0.3907
+Procura aleatória,4,24,0.7561,0.7561
+Procura aleatória,4,25,0.2659,0.7561
+Procura aleatória,4,26,0.2196,0.7561
+Procura aleatória,4,27,0.0439,0.7561
+Procura aleatória,4,28,0.3475,0.7561
+Procura aleatória,4,29,0.562,0.7561
+Procura aleatória,4,30,0.2284,0.7561
+Procura aleatória,4,31,0.0941,0.7561
+Procura aleatória,4,32,0.1343,0.7561
+Procura aleatória,4,33,-0.1137,0.7561
+Procura aleatória,4,34,0.1213,0.7561
+Procura aleatória,4,35,0.3172,0.7561
+Procura aleatória,4,36,-0.0892,0.7561
+Procura aleatória,4,37,0.048,0.7561
+Procura aleatória,4,38,-0.0522,0.7561
+Procura aleatória,4,39,0.1047,0.7561
+Procura aleatória,4,40,0.0203,0.7561
+Procura aleatória,4,41,0.0201,0.7561
+Procura aleatória,4,42,0.2657,0.7561
+Procura aleatória,4,43,0.0963,0.7561
+Procura aleatória,4,44,0.5517,0.7561
+Procura aleatória,4,45,0.0561,0.7561
+Procura aleatória,4,46,0.511,0.7561
+Procura aleatória,4,47,0.151,0.7561
+Procura aleatória,4,48,0.3199,0.7561
+Procura aleatória,5,1,0.3907,0.3907
+Procura aleatória,5,2,0.4309,0.4309
+Procura aleatória,5,3,0.0694,0.4309
+Procura aleatória,5,4,0.3132,0.4309
+Procura aleatória,5,5,0.2169,0.4309
+Procura aleatória,5,6,0.3167,0.4309
+Procura aleatória,5,7,0.0324,0.4309
+Procura aleatória,5,8,0.5792,0.5792
+Procura aleatória,5,9,0.0434,0.5792
+Procura aleatória,5,10,0.0877,0.5792
+Procura aleatória,5,11,0.2868,0.5792
+Procura aleatória,5,12,-0.0172,0.5792
+Procura aleatória,5,13,0.2777,0.5792
+Procura aleatória,5,14,0.5826,0.5826
+Procura aleatória,5,15,0.1029,0.5826
+Procura aleatória,5,16,0.1875,0.5826
+Procura aleatória,5,17,0.1527,0.5826
+Procura aleatória,5,18,0.2373,0.5826
+Procura aleatória,5,19,0.176,0.5826
+Procura aleatória,5,20,0.073,0.5826
+Procura aleatória,5,21,0.0071,0.5826
+Procura aleatória,5,22,0.2451,0.5826
+Procura aleatória,5,23,0.2299,0.5826
+Procura aleatória,5,24,0.2439,0.5826
+Procura aleatória,5,25,0.1025,0.5826
+Procura aleatória,5,26,0.4164,0.5826
+Procura aleatória,5,27,0.2635,0.5826
+Procura aleatória,5,28,0.1542,0.5826
+Procura aleatória,5,29,0.0039,0.5826
+Procura aleatória,5,30,0.1164,0.5826
+Procura aleatória,5,31,0.2814,0.5826
+Procura aleatória,5,32,0.1779,0.5826
+Procura aleatória,5,33,-0.0463,0.5826
+Procura aleatória,5,34,0.1892,0.5826
+Procura aleatória,5,35,0.1586,0.5826
+Procura aleatória,5,36,0.1583,0.5826
+Procura aleatória,5,37,0.19,0.5826
+Procura aleatória,5,38,0.2373,0.5826
+Procura aleatória,5,39,0.0277,0.5826
+Procura aleatória,5,40,0.1426,0.5826
+Procura aleatória,5,41,0.1103,0.5826
+Procura aleatória,5,42,0.1868,0.5826
+Procura aleatória,5,43,0.1407,0.5826
+Procura aleatória,5,44,0.1145,0.5826
+Procura aleatória,5,45,0.2395,0.5826
+Procura aleatória,5,46,0.3674,0.5826
+Procura aleatória,5,47,0.1328,0.5826
+Procura aleatória,5,48,-0.1375,0.5826
+Hill climbing (1.ª escolha),1,1,0.3907,0.3907
+Hill climbing (1.ª escolha),1,2,0.335,0.3907
+Hill climbing (1.ª escolha),1,3,0.1848,0.3907
+Hill climbing (1.ª escolha),1,4,0.3608,0.3907
+Hill climbing (1.ª escolha),1,5,0.3779,0.3907
+Hill climbing (1.ª escolha),1,6,0.399,0.399
+Hill climbing (1.ª escolha),1,7,0.3581,0.399
+Hill climbing (1.ª escolha),1,8,0.1654,0.399
+Hill climbing (1.ª escolha),1,9,0.3412,0.399
+Hill climbing (1.ª escolha),1,10,0.3841,0.399
+Hill climbing (1.ª escolha),1,11,0.4657,0.4657
+Hill climbing (1.ª escolha),1,12,0.4559,0.4657
+Hill climbing (1.ª escolha),1,13,0.3846,0.4657
+Hill climbing (1.ª escolha),1,14,0.2608,0.4657
+Hill climbing (1.ª escolha),1,15,0.3995,0.4657
+Hill climbing (1.ª escolha),1,16,0.3632,0.4657
+Hill climbing (1.ª escolha),1,17,0.4525,0.4657
+Hill climbing (1.ª escolha),1,18,0.4569,0.4657
+Hill climbing (1.ª escolha),1,19,0.4613,0.4657
+Hill climbing (1.ª escolha),1,20,0.4544,0.4657
+Hill climbing (1.ª escolha),1,21,0.474,0.474
+Hill climbing (1.ª escolha),1,22,0.6184,0.6184
+Hill climbing (1.ª escolha),1,23,0.6267,0.6267
+Hill climbing (1.ª escolha),1,24,0.5961,0.6267
+Hill climbing (1.ª escolha),1,25,0.6267,0.6267
+Hill climbing (1.ª escolha),1,26,0.6113,0.6267
+Hill climbing (1.ª escolha),1,27,0.723,0.723
+Hill climbing (1.ª escolha),1,28,0.5885,0.723
+Hill climbing (1.ª escolha),1,29,0.7064,0.723
+Hill climbing (1.ª escolha),1,30,0.3468,0.723
+Hill climbing (1.ª escolha),1,31,0.7314,0.7314
+Hill climbing (1.ª escolha),1,32,0.499,0.7314
+Hill climbing (1.ª escolha),1,33,0.7314,0.7314
+Hill climbing (1.ª escolha),1,34,0.3363,0.7314
+Hill climbing (1.ª escolha),1,35,0.7314,0.7314
+Hill climbing (1.ª escolha),1,36,0.7314,0.7314
+Hill climbing (1.ª escolha),1,37,0.41,0.7314
+Hill climbing (1.ª escolha),1,38,0.7507,0.7507
+Hill climbing (1.ª escolha),1,39,0.7841,0.7841
+Hill climbing (1.ª escolha),1,40,0.3613,0.7841
+Hill climbing (1.ª escolha),1,41,0.7757,0.7841
+Hill climbing (1.ª escolha),1,42,0.6025,0.7841
+Hill climbing (1.ª escolha),1,43,0.3581,0.7841
+Hill climbing (1.ª escolha),1,44,0.7581,0.7841
+Hill climbing (1.ª escolha),1,45,0.7841,0.7841
+Hill climbing (1.ª escolha),1,46,0.7841,0.7841
+Hill climbing (1.ª escolha),1,47,0.7699,0.7841
+Hill climbing (1.ª escolha),1,48,0.6152,0.7841
+Hill climbing (1.ª escolha),2,1,0.3907,0.3907
+Hill climbing (1.ª escolha),2,2,0.3779,0.3907
+Hill climbing (1.ª escolha),2,3,0.3608,0.3907
+Hill climbing (1.ª escolha),2,4,0.399,0.399
+Hill climbing (1.ª escolha),2,5,0.2297,0.399
+Hill climbing (1.ª escolha),2,6,0.3581,0.399
+Hill climbing (1.ª escolha),2,7,0.4184,0.4184
+Hill climbing (1.ª escolha),2,8,0.41,0.4184
+Hill climbing (1.ª escolha),2,9,0.335,0.4184
+Hill climbing (1.ª escolha),2,10,0.474,0.474
+Hill climbing (1.ª escolha),2,11,0.3679,0.474
+Hill climbing (1.ª escolha),2,12,0.4627,0.474
+Hill climbing (1.ª escolha),2,13,0.4907,0.4907
+Hill climbing (1.ª escolha),2,14,0.3279,0.4907
+Hill climbing (1.ª escolha),2,15,0.4824,0.4907
+Hill climbing (1.ª escolha),2,16,0.4863,0.4907
+Hill climbing (1.ª escolha),2,17,0.4907,0.4907
+Hill climbing (1.ª escolha),2,18,0.499,0.499
+Hill climbing (1.ª escolha),2,19,0.499,0.499
+Hill climbing (1.ª escolha),2,20,0.635,0.635
+Hill climbing (1.ª escolha),2,21,0.1821,0.635
+Hill climbing (1.ª escolha),2,22,0.5453,0.635
+Hill climbing (1.ª escolha),2,23,0.2522,0.635
+Hill climbing (1.ª escolha),2,24,0.635,0.635
+Hill climbing (1.ª escolha),2,25,0.5725,0.635
+Hill climbing (1.ª escolha),2,26,0.6029,0.635
+Hill climbing (1.ª escolha),2,27,0.6179,0.635
+Hill climbing (1.ª escolha),2,28,0.5922,0.635
+Hill climbing (1.ª escolha),2,29,0.6267,0.635
+Hill climbing (1.ª escolha),2,30,0.6196,0.635
+Hill climbing (1.ª escolha),2,31,0.5299,0.635
+Hill climbing (1.ª escolha),2,32,0.6267,0.635
+Hill climbing (1.ª escolha),2,33,0.598,0.635
+Hill climbing (1.ª escolha),2,34,0.4154,0.635
+Hill climbing (1.ª escolha),2,35,0.7064,0.7064
+Hill climbing (1.ª escolha),2,36,0.5968,0.7064
+Hill climbing (1.ª escolha),2,37,0.748,0.748
+Hill climbing (1.ª escolha),2,38,0.7581,0.7581
+Hill climbing (1.ª escolha),2,39,0.6963,0.7581
+Hill climbing (1.ª escolha),2,40,0.5699,0.7581
+Hill climbing (1.ª escolha),2,41,0.3725,0.7581
+Hill climbing (1.ª escolha),2,42,0.7326,0.7581
+Hill climbing (1.ª escolha),2,43,0.487,0.7581
+Hill climbing (1.ª escolha),2,44,0.3586,0.7581
+Hill climbing (1.ª escolha),2,45,0.7581,0.7581
+Hill climbing (1.ª escolha),2,46,0.5824,0.7581
+Hill climbing (1.ª escolha),2,47,0.6301,0.7581
+Hill climbing (1.ª escolha),2,48,0.7647,0.7647
+Hill climbing (1.ª escolha),3,1,0.3907,0.3907
+Hill climbing (1.ª escolha),3,2,0.335,0.3907
+Hill climbing (1.ª escolha),3,3,0.1848,0.3907
+Hill climbing (1.ª escolha),3,4,0.3848,0.3907
+Hill climbing (1.ª escolha),3,5,0.2966,0.3907
+Hill climbing (1.ª escolha),3,6,0.0304,0.3907
+Hill climbing (1.ª escolha),3,7,0.7581,0.7581
+Hill climbing (1.ª escolha),3,8,0.5382,0.7581
+Hill climbing (1.ª escolha),3,9,0.7581,0.7581
+Hill climbing (1.ª escolha),3,10,0.7522,0.7581
+Hill climbing (1.ª escolha),3,11,0.7647,0.7647
+Hill climbing (1.ª escolha),3,12,0.7564,0.7647
+Hill climbing (1.ª escolha),3,13,0.6233,0.7647
+Hill climbing (1.ª escolha),3,14,0.6218,0.7647
+Hill climbing (1.ª escolha),3,15,0.5324,0.7647
+Hill climbing (1.ª escolha),3,16,0.7841,0.7841
+Hill climbing (1.ª escolha),3,17,0.6025,0.7841
+Hill climbing (1.ª escolha),3,18,0.5392,0.7841
+Hill climbing (1.ª escolha),3,19,0.5255,0.7841
+Hill climbing (1.ª escolha),3,20,0.3801,0.7841
+Hill climbing (1.ª escolha),3,21,0.3159,0.7841
+Hill climbing (1.ª escolha),3,22,0.7757,0.7841
+Hill climbing (1.ª escolha),3,23,0.3532,0.7841
+Hill climbing (1.ª escolha),3,24,0.7728,0.7841
+Hill climbing (1.ª escolha),3,25,0.7713,0.7841
+Hill climbing (1.ª escolha),3,26,0.7841,0.7841
+Hill climbing (1.ª escolha),3,27,0.7841,0.7841
+Hill climbing (1.ª escolha),3,28,0.6039,0.7841
+Hill climbing (1.ª escolha),3,29,0.699,0.7841
+Hill climbing (1.ª escolha),3,30,0.0743,0.7841
+Hill climbing (1.ª escolha),3,31,-0.037,0.7841
+Hill climbing (1.ª escolha),3,32,0.0743,0.7841
+Hill climbing (1.ª escolha),3,33,0.0713,0.7841
+Hill climbing (1.ª escolha),3,34,0.0689,0.7841
+Hill climbing (1.ª escolha),3,35,0.0939,0.7841
+Hill climbing (1.ª escolha),3,36,0.0939,0.7841
+Hill climbing (1.ª escolha),3,37,0.0605,0.7841
+Hill climbing (1.ª escolha),3,38,0.1245,0.7841
+Hill climbing (1.ª escolha),3,39,0.0757,0.7841
+Hill climbing (1.ª escolha),3,40,0.0387,0.7841
+Hill climbing (1.ª escolha),3,41,0.1245,0.7841
+Hill climbing (1.ª escolha),3,42,0.0995,0.7841
+Hill climbing (1.ª escolha),3,43,0.176,0.7841
+Hill climbing (1.ª escolha),3,44,0.1451,0.7841
+Hill climbing (1.ª escolha),3,45,0.176,0.7841
+Hill climbing (1.ª escolha),3,46,0.1534,0.7841
+Hill climbing (1.ª escolha),3,47,0.1439,0.7841
+Hill climbing (1.ª escolha),3,48,0.1426,0.7841
+Hill climbing (1.ª escolha),4,1,0.3907,0.3907
+Hill climbing (1.ª escolha),4,2,0.238,0.3907
+Hill climbing (1.ª escolha),4,3,0.4657,0.4657
+Hill climbing (1.ª escolha),4,4,0.4358,0.4657
+Hill climbing (1.ª escolha),4,5,0.474,0.474
+Hill climbing (1.ª escolha),4,6,0.4696,0.474
+Hill climbing (1.ª escolha),4,7,0.2681,0.474
+Hill climbing (1.ª escolha),4,8,0.4681,0.474
+Hill climbing (1.ª escolha),4,9,0.6267,0.6267
+Hill climbing (1.ª escolha),4,10,0.5946,0.6267
+Hill climbing (1.ª escolha),4,11,0.5559,0.6267
+Hill climbing (1.ª escolha),4,12,0.598,0.6267
+Hill climbing (1.ª escolha),4,13,0.748,0.748
+Hill climbing (1.ª escolha),4,14,0.748,0.748
+Hill climbing (1.ª escolha),4,15,0.4267,0.748
+Hill climbing (1.ª escolha),4,16,0.7225,0.748
+Hill climbing (1.ª escolha),4,17,0.3635,0.748
+Hill climbing (1.ª escolha),4,18,0.7196,0.748
+Hill climbing (1.ª escolha),4,19,0.7064,0.748
+Hill climbing (1.ª escolha),4,20,0.7564,0.7564
+Hill climbing (1.ª escolha),4,21,0.7647,0.7647
+Hill climbing (1.ª escolha),4,22,0.5324,0.7647
+Hill climbing (1.ª escolha),4,23,0.6233,0.7647
+Hill climbing (1.ª escolha),4,24,0.3725,0.7647
+Hill climbing (1.ª escolha),4,25,0.3846,0.7647
+Hill climbing (1.ª escolha),4,26,0.7581,0.7647
+Hill climbing (1.ª escolha),4,27,0.5449,0.7647
+Hill climbing (1.ª escolha),4,28,0.5794,0.7647
+Hill climbing (1.ª escolha),4,29,0.7647,0.7647
+Hill climbing (1.ª escolha),4,30,0.399,0.7647
+Hill climbing (1.ª escolha),4,31,0.752,0.7647
+Hill climbing (1.ª escolha),4,32,0.7841,0.7841
+Hill climbing (1.ª escolha),4,33,0.7728,0.7841
+Hill climbing (1.ª escolha),4,34,0.7841,0.7841
+Hill climbing (1.ª escolha),4,35,0.3801,0.7841
+Hill climbing (1.ª escolha),4,36,0.6025,0.7841
+Hill climbing (1.ª escolha),4,37,0.7757,0.7841
+Hill climbing (1.ª escolha),4,38,0.5392,0.7841
+Hill climbing (1.ª escolha),4,39,0.6039,0.7841
+Hill climbing (1.ª escolha),4,40,0.699,0.7841
+Hill climbing (1.ª escolha),4,41,0.3159,0.7841
+Hill climbing (1.ª escolha),4,42,0.7713,0.7841
+Hill climbing (1.ª escolha),4,43,0.7581,0.7841
+Hill climbing (1.ª escolha),4,44,0.7841,0.7841
+Hill climbing (1.ª escolha),4,45,0.5255,0.7841
+Hill climbing (1.ª escolha),4,46,0.3532,0.7841
+Hill climbing (1.ª escolha),4,47,0.2625,0.7841
+Hill climbing (1.ª escolha),4,48,0.2625,0.7841
+Hill climbing (1.ª escolha),5,1,0.3907,0.3907
+Hill climbing (1.ª escolha),5,2,0.7581,0.7581
+Hill climbing (1.ª escolha),5,3,0.3725,0.7581
+Hill climbing (1.ª escolha),5,4,0.7647,0.7647
+Hill climbing (1.ª escolha),5,5,0.3725,0.7647
+Hill climbing (1.ª escolha),5,6,0.7841,0.7841
+Hill climbing (1.ª escolha),5,7,0.7581,0.7841
+Hill climbing (1.ª escolha),5,8,0.3159,0.7841
+Hill climbing (1.ª escolha),5,9,0.7728,0.7841
+Hill climbing (1.ª escolha),5,10,0.5255,0.7841
+Hill climbing (1.ª escolha),5,11,0.3532,0.7841
+Hill climbing (1.ª escolha),5,12,0.5392,0.7841
+Hill climbing (1.ª escolha),5,13,0.7713,0.7841
+Hill climbing (1.ª escolha),5,14,0.3801,0.7841
+Hill climbing (1.ª escolha),5,15,0.7757,0.7841
+Hill climbing (1.ª escolha),5,16,0.6039,0.7841
+Hill climbing (1.ª escolha),5,17,0.6025,0.7841
+Hill climbing (1.ª escolha),5,18,0.7841,0.7841
+Hill climbing (1.ª escolha),5,19,0.7841,0.7841
+Hill climbing (1.ª escolha),5,20,0.699,0.7841
+Hill climbing (1.ª escolha),5,21,0.3208,0.7841
+Hill climbing (1.ª escolha),5,22,0.2973,0.7841
+Hill climbing (1.ª escolha),5,23,0.3299,0.7841
+Hill climbing (1.ª escolha),5,24,0.0757,0.7841
+Hill climbing (1.ª escolha),5,25,0.277,0.7841
+Hill climbing (1.ª escolha),5,26,0.3637,0.7841
+Hill climbing (1.ª escolha),5,27,0.3721,0.7841
+Hill climbing (1.ª escolha),5,28,0.2853,0.7841
+Hill climbing (1.ª escolha),5,29,0.3676,0.7841
+Hill climbing (1.ª escolha),5,30,0.3645,0.7841
+Hill climbing (1.ª escolha),5,31,0.3748,0.7841
+Hill climbing (1.ª escolha),5,32,0.3748,0.7841
+Hill climbing (1.ª escolha),5,33,0.549,0.7841
+Hill climbing (1.ª escolha),5,34,0.549,0.7841
+Hill climbing (1.ª escolha),5,35,0.5196,0.7841
+Hill climbing (1.ª escolha),5,36,0.3775,0.7841
+Hill climbing (1.ª escolha),5,37,0.549,0.7841
+Hill climbing (1.ª escolha),5,38,0.3691,0.7841
+Hill climbing (1.ª escolha),5,39,0.549,0.7841
+Hill climbing (1.ª escolha),5,40,0.7814,0.7841
+Hill climbing (1.ª escolha),5,41,0.7814,0.7841
+Hill climbing (1.ª escolha),5,42,0.7701,0.7841
+Hill climbing (1.ª escolha),5,43,0.752,0.7841
+Hill climbing (1.ª escolha),5,44,0.5132,0.7841
+Hill climbing (1.ª escolha),5,45,0.7554,0.7841
+Hill climbing (1.ª escolha),5,46,0.3973,0.7841
+Hill climbing (1.ª escolha),5,47,0.3765,0.7841
+Hill climbing (1.ª escolha),5,48,0.7814,0.7841
+Simulated annealing,1,1,0.3907,0.3907
+Simulated annealing,1,2,0.7581,0.7581
+Simulated annealing,1,3,0.3725,0.7581
+Simulated annealing,1,4,0.35,0.7581
+Simulated annealing,1,5,0.1108,0.7581
+Simulated annealing,1,6,0.1941,0.7581
+Simulated annealing,1,7,0.2167,0.7581
+Simulated annealing,1,8,0.1593,0.7581
+Simulated annealing,1,9,0.2245,0.7581
+Simulated annealing,1,10,0.4559,0.7581
+Simulated annealing,1,11,0.3618,0.7581
+Simulated annealing,1,12,0.3924,0.7581
+Simulated annealing,1,13,0.4034,0.7581
+Simulated annealing,1,14,0.3216,0.7581
+Simulated annealing,1,15,0.325,0.7581
+Simulated annealing,1,16,0.3632,0.7581
+Simulated annealing,1,17,0.4118,0.7581
+Simulated annealing,1,18,0.3725,0.7581
+Simulated annealing,1,19,0.4127,0.7581
+Simulated annealing,1,20,0.3912,0.7581
+Simulated annealing,1,21,0.3912,0.7581
+Simulated annealing,1,22,0.2252,0.7581
+Simulated annealing,1,23,0.3664,0.7581
+Simulated annealing,1,24,0.348,0.7581
+Simulated annealing,1,25,0.1311,0.7581
+Simulated annealing,1,26,0.3314,0.7581
+Simulated annealing,1,27,0.3164,0.7581
+Simulated annealing,1,28,0.2953,0.7581
+Simulated annealing,1,29,0.3635,0.7581
+Simulated annealing,1,30,0.3679,0.7581
+Simulated annealing,1,31,0.3429,0.7581
+Simulated annealing,1,32,0.3238,0.7581
+Simulated annealing,1,33,0.3551,0.7581
+Simulated annealing,1,34,0.3439,0.7581
+Simulated annealing,1,35,0.3635,0.7581
+Simulated annealing,1,36,0.3385,0.7581
+Simulated annealing,1,37,0.5632,0.7581
+Simulated annealing,1,38,0.5493,0.7581
+Simulated annealing,1,39,0.5686,0.7581
+Simulated annealing,1,40,0.1951,0.7581
+Simulated annealing,1,41,0.5713,0.7581
+Simulated annealing,1,42,0.2007,0.7581
+Simulated annealing,1,43,0.5713,0.7581
+Simulated annealing,1,44,0.5686,0.7581
+Simulated annealing,1,45,0.5299,0.7581
+Simulated annealing,1,46,0.599,0.7581
+Simulated annealing,1,47,0.599,0.7581
+Simulated annealing,1,48,0.5186,0.7581
+Simulated annealing,2,1,0.3907,0.3907
+Simulated annealing,2,2,0.3608,0.3907
+Simulated annealing,2,3,0.3777,0.3907
+Simulated annealing,2,4,0.3777,0.3907
+Simulated annealing,2,5,0.4944,0.4944
+Simulated annealing,2,6,0.5451,0.5451
+Simulated annealing,2,7,0.5475,0.5475
+Simulated annealing,2,8,0.1377,0.5475
+Simulated annealing,2,9,0.5392,0.5475
+Simulated annealing,2,10,0.5407,0.5475
+Simulated annealing,2,11,0.5436,0.5475
+Simulated annealing,2,12,0.5436,0.5475
+Simulated annealing,2,13,0.3561,0.5475
+Simulated annealing,2,14,0.5436,0.5475
+Simulated annealing,2,15,0.4569,0.5475
+Simulated annealing,2,16,0.5309,0.5475
+Simulated annealing,2,17,0.5963,0.5963
+Simulated annealing,2,18,0.4088,0.5963
+Simulated annealing,2,19,0.5963,0.5963
+Simulated annealing,2,20,0.1654,0.5963
+Simulated annealing,2,21,0.5963,0.5963
+Simulated annealing,2,22,0.4088,0.5963
+Simulated annealing,2,23,0.2071,0.5963
+Simulated annealing,2,24,0.5963,0.5963
+Simulated annealing,2,25,0.5963,0.5963
+Simulated annealing,2,26,0.5576,0.5963
+Simulated annealing,2,27,0.1848,0.5963
+Simulated annealing,2,28,0.3912,0.5963
+Simulated annealing,2,29,0.5963,0.5963
+Simulated annealing,2,30,0.5963,0.5963
+Simulated annealing,2,31,0.2363,0.5963
+Simulated annealing,2,32,0.5711,0.5963
+Simulated annealing,2,33,0.3591,0.5963
+Simulated annealing,2,34,0.2451,0.5963
+Simulated annealing,2,35,0.5963,0.5963
+Simulated annealing,2,36,0.6017,0.6017
+Simulated annealing,2,37,0.5375,0.6017
+Simulated annealing,2,38,0.5868,0.6017
+Simulated annealing,2,39,0.5017,0.6017
+Simulated annealing,2,40,0.5502,0.6017
+Simulated annealing,2,41,0.61,0.61
+Simulated annealing,2,42,0.701,0.701
+Simulated annealing,2,43,0.701,0.701
+Simulated annealing,2,44,0.6772,0.701
+Simulated annealing,2,45,0.6951,0.701
+Simulated annealing,2,46,0.6799,0.701
+Simulated annealing,2,47,0.6578,0.701
+Simulated annealing,2,48,0.3674,0.701
+Simulated annealing,3,1,0.3907,0.3907
+Simulated annealing,3,2,0.4267,0.4267
+Simulated annealing,3,3,0.414,0.4267
+Simulated annealing,3,4,0.3779,0.4267
+Simulated annealing,3,5,0.2966,0.4267
+Simulated annealing,3,6,0.2816,0.4267
+Simulated annealing,3,7,0.2816,0.4267
+Simulated annealing,3,8,0.2676,0.4267
+Simulated annealing,3,9,0.6767,0.6767
+Simulated annealing,3,10,0.3593,0.6767
+Simulated annealing,3,11,0.4632,0.6767
+Simulated annealing,3,12,0.6767,0.6767
+Simulated annealing,3,13,0.2676,0.6767
+Simulated annealing,3,14,0.2858,0.6767
+Simulated annealing,3,15,0.713,0.713
+Simulated annealing,3,16,0.713,0.713
+Simulated annealing,3,17,0.7581,0.7581
+Simulated annealing,3,18,0.7522,0.7581
+Simulated annealing,3,19,0.7439,0.7581
+Simulated annealing,3,20,0.713,0.7581
+Simulated annealing,3,21,0.7522,0.7581
+Simulated annealing,3,22,0.4877,0.7581
+Simulated annealing,3,23,0.7522,0.7581
+Simulated annealing,3,24,0.5127,0.7581
+Simulated annealing,3,25,0.5127,0.7581
+Simulated annealing,3,26,0.0713,0.7581
+Simulated annealing,3,27,0.4767,0.7581
+Simulated annealing,3,28,0.4542,0.7581
+Simulated annealing,3,29,0.7522,0.7581
+Simulated annealing,3,30,0.3194,0.7581
+Simulated annealing,3,31,0.5387,0.7581
+Simulated annealing,3,32,0.7422,0.7581
+Simulated annealing,3,33,0.5855,0.7581
+Simulated annealing,3,34,0.7422,0.7581
+Simulated annealing,3,35,0.3605,0.7581
+Simulated annealing,3,36,0.7029,0.7581
+Simulated annealing,3,37,0.7532,0.7581
+Simulated annealing,3,38,0.7338,0.7581
+Simulated annealing,3,39,0.7532,0.7581
+Simulated annealing,3,40,0.3436,0.7581
+Simulated annealing,3,41,0.7272,0.7581
+Simulated annealing,3,42,0.4836,0.7581
+Simulated annealing,3,43,0.7078,0.7581
+Simulated annealing,3,44,0.5017,0.7581
+Simulated annealing,3,45,0.7272,0.7581
+Simulated annealing,3,46,0.7466,0.7581
+Simulated annealing,3,47,0.3605,0.7581
+Simulated annealing,3,48,0.6238,0.7581
+Simulated annealing,4,1,0.3907,0.3907
+Simulated annealing,4,2,0.1848,0.3907
+Simulated annealing,4,3,0.4657,0.4657
+Simulated annealing,4,4,0.2167,0.4657
+Simulated annealing,4,5,0.3777,0.4657
+Simulated annealing,4,6,0.3608,0.4657
+Simulated annealing,4,7,0.348,0.4657
+Simulated annealing,4,8,0.3216,0.4657
+Simulated annealing,4,9,0.3706,0.4657
+Simulated annealing,4,10,0.3706,0.4657
+Simulated annealing,4,11,0.3936,0.4657
+Simulated annealing,4,12,0.377,0.4657
+Simulated annealing,4,13,0.4816,0.4816
+Simulated annealing,4,14,0.4816,0.4816
+Simulated annealing,4,15,0.5277,0.5277
+Simulated annealing,4,16,0.1542,0.5277
+Simulated annealing,4,17,0.5277,0.5277
+Simulated annealing,4,18,0.4816,0.5277
+Simulated annealing,4,19,0.1625,0.5277
+Simulated annealing,4,20,0.486,0.5277
+Simulated annealing,4,21,0.4564,0.5277
+Simulated annealing,4,22,0.0282,0.5277
+Simulated annealing,4,23,0.4912,0.5277
+Simulated annealing,4,24,0.4103,0.5277
+Simulated annealing,4,25,0.4826,0.5277
+Simulated annealing,4,26,0.5635,0.5635
+Simulated annealing,4,27,0.427,0.5635
+Simulated annealing,4,28,0.5657,0.5657
+Simulated annealing,4,29,0.438,0.5657
+Simulated annealing,4,30,0.5657,0.5657
+Simulated annealing,4,31,0.6233,0.6233
+Simulated annealing,4,32,0.4191,0.6233
+Simulated annealing,4,33,0.6233,0.6233
+Simulated annealing,4,34,0.4515,0.6233
+Simulated annealing,4,35,0.202,0.6233
+Simulated annealing,4,36,0.585,0.6233
+Simulated annealing,4,37,0.4191,0.6233
+Simulated annealing,4,38,0.5657,0.6233
+Simulated annealing,4,39,0.6039,0.6233
+Simulated annealing,4,40,0.6287,0.6287
+Simulated annealing,4,41,0.5988,0.6287
+Simulated annealing,4,42,0.4738,0.6287
+Simulated annealing,4,43,0.6287,0.6287
+Simulated annealing,4,44,0.2338,0.6287
+Simulated annealing,4,45,0.6287,0.6287
+Simulated annealing,4,46,0.5387,0.6287
+Simulated annealing,4,47,0.6159,0.6287
+Simulated annealing,4,48,0.5904,0.6287
+Simulated annealing,5,1,0.3907,0.3907
+Simulated annealing,5,2,0.3608,0.3907
+Simulated annealing,5,3,0.3662,0.3907
+Simulated annealing,5,4,0.3549,0.3907
+Simulated annealing,5,5,0.3549,0.3907
+Simulated annealing,5,6,0.35,0.3907
+Simulated annealing,5,7,0.0755,0.3907
+Simulated annealing,5,8,0.3306,0.3907
+Simulated annealing,5,9,0.3306,0.3907
+Simulated annealing,5,10,0.2924,0.3907
+Simulated annealing,5,11,0.3118,0.3907
+Simulated annealing,5,12,0.2537,0.3907
+Simulated annealing,5,13,0.35,0.3907
+Simulated annealing,5,14,0.2919,0.3907
+Simulated annealing,5,15,0.0748,0.3907
+Simulated annealing,5,16,0.2471,0.3907
+Simulated annealing,5,17,0.277,0.3907
+Simulated annealing,5,18,0.2993,0.3907
+Simulated annealing,5,19,0.1331,0.3907
+Simulated annealing,5,20,0.274,0.3907
+Simulated annealing,5,21,0.4213,0.4213
+Simulated annealing,5,22,0.4502,0.4502
+Simulated annealing,5,23,0.4515,0.4515
+Simulated annealing,5,24,0.4365,0.4515
+Simulated annealing,5,25,0.3243,0.4515
+Simulated annealing,5,26,0.4238,0.4515
+Simulated annealing,5,27,0.6949,0.6949
+Simulated annealing,5,28,0.6659,0.6949
+Simulated annealing,5,29,0.6865,0.6949
+Simulated annealing,5,30,0.7265,0.7265
+Simulated annealing,5,31,0.7375,0.7375
+Simulated annealing,5,32,0.7542,0.7542
+Simulated annealing,5,33,0.7625,0.7625
+Simulated annealing,5,34,0.7282,0.7625
+Simulated annealing,5,35,0.7542,0.7625
+Simulated annealing,5,36,0.3946,0.7625
+Simulated annealing,5,37,0.3145,0.7625
+Simulated annealing,5,38,0.5478,0.7625
+Simulated annealing,5,39,0.6929,0.7625
+Simulated annealing,5,40,0.6865,0.7625
+Simulated annealing,5,41,0.7191,0.7625
+Simulated annealing,5,42,0.5387,0.7625
+Simulated annealing,5,43,0.2821,0.7625
+Simulated annealing,5,44,0.7625,0.7625
+Simulated annealing,5,45,0.3865,0.7625
+Simulated annealing,5,46,0.5784,0.7625
+Simulated annealing,5,47,0.3365,0.7625
+Simulated annealing,5,48,0.7275,0.7625
+Algoritmo genético,1,1,0.3907,0.3907
+Algoritmo genético,1,2,0.4961,0.4961
+Algoritmo genético,1,3,0.577,0.577
+Algoritmo genético,1,4,0.3257,0.577
+Algoritmo genético,1,5,-0.0248,0.577
+Algoritmo genético,1,6,0.113,0.577
+Algoritmo genético,1,7,0.338,0.577
+Algoritmo genético,1,8,0.151,0.577
+Algoritmo genético,1,9,0.5547,0.577
+Algoritmo genético,1,10,0.0304,0.577
+Algoritmo genético,1,11,0.151,0.577
+Algoritmo genético,1,12,0.5696,0.577
+Algoritmo genético,1,13,0.123,0.577
+Algoritmo genético,1,14,0.3547,0.577
+Algoritmo genético,1,15,0.1078,0.577
+Algoritmo genético,1,16,0.151,0.577
+Algoritmo genético,1,17,0.1534,0.577
+Algoritmo genético,1,18,0.2007,0.577
+Algoritmo genético,1,19,0.5434,0.577
+Algoritmo genético,1,20,0.6838,0.6838
+Algoritmo genético,1,21,0.577,0.6838
+Algoritmo genético,1,22,0.2985,0.6838
+Algoritmo genético,1,23,0.5311,0.6838
+Algoritmo genético,1,24,0.5547,0.6838
+Algoritmo genético,1,25,0.2676,0.6838
+Algoritmo genético,1,26,0.5564,0.6838
+Algoritmo genético,1,27,0.7186,0.7186
+Algoritmo genético,1,28,0.5576,0.7186
+Algoritmo genético,1,29,0.6385,0.7186
+Algoritmo genético,1,30,0.3547,0.7186
+Algoritmo genético,1,31,0.2571,0.7186
+Algoritmo genético,1,32,0.162,0.7186
+Algoritmo genético,1,33,0.3801,0.7186
+Algoritmo genético,1,34,0.6456,0.7186
+Algoritmo genético,1,35,0.5836,0.7186
+Algoritmo genético,1,36,0.6887,0.7186
+Algoritmo genético,1,37,0.6152,0.7186
+Algoritmo genético,1,38,0.3265,0.7186
+Algoritmo genético,1,39,0.3382,0.7186
+Algoritmo genético,1,40,0.6838,0.7186
+Algoritmo genético,1,41,0.7424,0.7424
+Algoritmo genético,1,42,0.6578,0.7424
+Algoritmo genético,1,43,0.7581,0.7581
+Algoritmo genético,1,44,0.3559,0.7581
+Algoritmo genético,1,45,0.6882,0.7581
+Algoritmo genético,1,46,0.3846,0.7581
+Algoritmo genético,1,47,0.7689,0.7689
+Algoritmo genético,1,48,0.7581,0.7689
+Algoritmo genético,2,1,0.3907,0.3907
+Algoritmo genético,2,2,0.0451,0.3907
+Algoritmo genético,2,3,0.015,0.3907
+Algoritmo genético,2,4,0.436,0.436
+Algoritmo genético,2,5,0.0828,0.436
+Algoritmo genético,2,6,0.3228,0.436
+Algoritmo genético,2,7,-0.0779,0.436
+Algoritmo genético,2,8,0.2034,0.436
+Algoritmo genético,2,9,0.2564,0.436
+Algoritmo genético,2,10,0.3252,0.436
+Algoritmo genético,2,11,0.0868,0.436
+Algoritmo genético,2,12,0.4993,0.4993
+Algoritmo genético,2,13,0.1066,0.4993
+Algoritmo genético,2,14,0.3623,0.4993
+Algoritmo genético,2,15,0.151,0.4993
+Algoritmo genético,2,16,0.2762,0.4993
+Algoritmo genético,2,17,0.6007,0.6007
+Algoritmo genético,2,18,0.626,0.626
+Algoritmo genético,2,19,0.3902,0.626
+Algoritmo genético,2,20,0.3301,0.626
+Algoritmo genético,2,21,0.3147,0.626
+Algoritmo genético,2,22,0.5404,0.626
+Algoritmo genético,2,23,0.4527,0.626
+Algoritmo genético,2,24,0.4083,0.626
+Algoritmo genético,2,25,0.0162,0.626
+Algoritmo genético,2,26,0.5049,0.626
+Algoritmo genético,2,27,0.4078,0.626
+Algoritmo genético,2,28,0.626,0.626
+Algoritmo genético,2,29,0.6343,0.6343
+Algoritmo genético,2,30,0.589,0.6343
+Algoritmo genético,2,31,0.4826,0.6343
+Algoritmo genético,2,32,0.2282,0.6343
+Algoritmo genético,2,33,0.626,0.6343
+Algoritmo genético,2,34,0.2282,0.6343
+Algoritmo genético,2,35,0.7392,0.7392
+Algoritmo genético,2,36,0.6096,0.7392
+Algoritmo genético,2,37,0.7392,0.7392
+Algoritmo genético,2,38,0.5203,0.7392
+Algoritmo genético,2,39,0.4527,0.7392
+Algoritmo genético,2,40,0.7603,0.7603
+Algoritmo genético,2,41,0.4027,0.7603
+Algoritmo genético,2,42,0.7169,0.7603
+Algoritmo genético,2,43,0.2434,0.7603
+Algoritmo genético,2,44,0.7603,0.7603
+Algoritmo genético,2,45,0.7169,0.7603
+Algoritmo genético,2,46,0.5586,0.7603
+Algoritmo genético,2,47,0.5963,0.7603
+Algoritmo genético,2,48,0.626,0.7603
+Algoritmo genético,3,1,0.3907,0.3907
+Algoritmo genético,3,2,0.112,0.3907
+Algoritmo genético,3,3,0.2752,0.3907
+Algoritmo genético,3,4,0.3025,0.3907
+Algoritmo genético,3,5,0.3328,0.3907
+Algoritmo genético,3,6,0.1963,0.3907
+Algoritmo genético,3,7,0.311,0.3907
+Algoritmo genético,3,8,-0.0446,0.3907
+Algoritmo genético,3,9,0.3358,0.3907
+Algoritmo genético,3,10,0.2777,0.3907
+Algoritmo genético,3,11,0.2885,0.3907
+Algoritmo genético,3,12,0.4279,0.4279
+Algoritmo genético,3,13,0.2765,0.4279
+Algoritmo genético,3,14,0.3772,0.4279
+Algoritmo genético,3,15,0.3306,0.4279
+Algoritmo genético,3,16,0.2218,0.4279
+Algoritmo genético,3,17,0.3772,0.4279
+Algoritmo genético,3,18,0.3907,0.4279
+Algoritmo genético,3,19,0.3502,0.4279
+Algoritmo genético,3,20,0.336,0.4279
+Algoritmo genético,3,21,0.3137,0.4279
+Algoritmo genético,3,22,0.4574,0.4574
+Algoritmo genético,3,23,0.4225,0.4574
+Algoritmo genético,3,24,0.4279,0.4574
+Algoritmo genético,3,25,0.4037,0.4574
+Algoritmo genético,3,26,0.4574,0.4574
+Algoritmo genético,3,27,0.3635,0.4574
+Algoritmo genético,3,28,0.3848,0.4574
+Algoritmo genético,3,29,0.3723,0.4574
+Algoritmo genético,3,30,0.1441,0.4574
+Algoritmo genético,3,31,0.4299,0.4574
+Algoritmo genético,3,32,0.4789,0.4789
+Algoritmo genético,3,33,0.4574,0.4789
+Algoritmo genético,3,34,0.6657,0.6657
+Algoritmo genético,3,35,0.5093,0.6657
+Algoritmo genético,3,36,0.6221,0.6657
+Algoritmo genético,3,37,0.5564,0.6657
+Algoritmo genético,3,38,0.2221,0.6657
+Algoritmo genético,3,39,0.6657,0.6657
+Algoritmo genético,3,40,0.6895,0.6895
+Algoritmo genético,3,41,0.261,0.6895
+Algoritmo genético,3,42,0.3525,0.6895
+Algoritmo genético,3,43,0.5093,0.6895
+Algoritmo genético,3,44,0.6895,0.6895
+Algoritmo genético,3,45,0.7145,0.7145
+Algoritmo genético,3,46,0.4983,0.7145
+Algoritmo genético,3,47,0.6419,0.7145
+Algoritmo genético,3,48,0.6718,0.7145
+Algoritmo genético,4,1,0.3907,0.3907
+Algoritmo genético,4,2,0.1422,0.3907
+Algoritmo genético,4,3,0.4748,0.4748
+Algoritmo genético,4,4,0.587,0.587
+Algoritmo genético,4,5,0.0167,0.587
+Algoritmo genético,4,6,0.1549,0.587
+Algoritmo genético,4,7,0.4414,0.587
+Algoritmo genético,4,8,0.0667,0.587
+Algoritmo genético,4,9,0.5294,0.587
+Algoritmo genético,4,10,0.2806,0.587
+Algoritmo genético,4,11,0.4596,0.587
+Algoritmo genético,4,12,0.5473,0.587
+Algoritmo genético,4,13,0.3659,0.587
+Algoritmo genético,4,14,0.5897,0.5897
+Algoritmo genético,4,15,0.6047,0.6047
+Algoritmo genético,4,16,0.4542,0.6047
+Algoritmo genético,4,17,0.4194,0.6047
+Algoritmo genético,4,18,0.624,0.624
+Algoritmo genético,4,19,0.624,0.624
+Algoritmo genético,4,20,0.3946,0.624
+Algoritmo genético,4,21,0.5542,0.624
+Algoritmo genético,4,22,0.6047,0.624
+Algoritmo genético,4,23,0.7814,0.7814
+Algoritmo genético,4,24,0.5819,0.7814
+Algoritmo genético,4,25,0.4245,0.7814
+Algoritmo genético,4,26,0.624,0.7814
+Algoritmo genético,4,27,0.6047,0.7814
+Algoritmo genético,4,28,0.4632,0.7814
+Algoritmo genético,4,29,0.5542,0.7814
+Algoritmo genético,4,30,0.7564,0.7814
+Algoritmo genético,4,31,0.3598,0.7814
+Algoritmo genético,4,32,0.5853,0.7814
+Algoritmo genético,4,33,0.624,0.7814
+Algoritmo genético,4,34,0.7814,0.7814
+Algoritmo genético,4,35,0.5081,0.7814
+Algoritmo genético,4,36,0.5542,0.7814
+Algoritmo genético,4,37,0.524,0.7814
+Algoritmo genético,4,38,0.752,0.7814
+Algoritmo genético,4,39,0.624,0.7814
+Algoritmo genético,4,40,0.6157,0.7814
+Algoritmo genético,4,41,0.3973,0.7814
+Algoritmo genético,4,42,0.7564,0.7814
+Algoritmo genético,4,43,0.7365,0.7814
+Algoritmo genético,4,44,0.7757,0.7814
+Algoritmo genético,4,45,0.7647,0.7814
+Algoritmo genético,4,46,0.7701,0.7814
+Algoritmo genético,4,47,0.4475,0.7814
+Algoritmo genético,4,48,0.7701,0.7814
+Algoritmo genético,5,1,0.3907,0.3907
+Algoritmo genético,5,2,0.6189,0.6189
+Algoritmo genético,5,3,0.0904,0.6189
+Algoritmo genético,5,4,0.1936,0.6189
+Algoritmo genético,5,5,-0.0804,0.6189
+Algoritmo genético,5,6,0.1093,0.6189
+Algoritmo genético,5,7,0.5936,0.6189
+Algoritmo genético,5,8,-0.0561,0.6189
+Algoritmo genético,5,9,0.0603,0.6189
+Algoritmo genético,5,10,0.613,0.6189
+Algoritmo genético,5,11,0.7147,0.7147
+Algoritmo genético,5,12,0.3652,0.7147
+Algoritmo genético,5,13,0.151,0.7147
+Algoritmo genético,5,14,0.5794,0.7147
+Algoritmo genético,5,15,0.7311,0.7311
+Algoritmo genético,5,16,0.4672,0.7311
+Algoritmo genético,5,17,0.598,0.7311
+Algoritmo genético,5,18,0.5904,0.7311
+Algoritmo genético,5,19,0.7034,0.7311
+Algoritmo genético,5,20,0.1534,0.7311
+Algoritmo genético,5,21,0.2779,0.7311
+Algoritmo genético,5,22,0.3049,0.7311
+Algoritmo genético,5,23,0.7311,0.7311
+Algoritmo genético,5,24,0.3105,0.7311
+Algoritmo genético,5,25,0.7439,0.7439
+Algoritmo genético,5,26,0.7439,0.7439
+Algoritmo genético,5,27,0.627,0.7439
+Algoritmo genético,5,28,0.3512,0.7439
+Algoritmo genético,5,29,0.5882,0.7439
+Algoritmo genético,5,30,0.4238,0.7439
+Algoritmo genético,5,31,0.7228,0.7439
+Algoritmo genético,5,32,0.6025,0.7439
+Algoritmo genético,5,33,0.7022,0.7439
+Algoritmo genético,5,34,0.6113,0.7439
+Algoritmo genético,5,35,0.7522,0.7522
+Algoritmo genético,5,36,0.4488,0.7522
+Algoritmo genético,5,37,0.6284,0.7522
+Algoritmo genético,5,38,0.4152,0.7522
+Algoritmo genético,5,39,0.7522,0.7522
+Algoritmo genético,5,40,0.7355,0.7522
+Algoritmo genético,5,41,0.7022,0.7522
+Algoritmo genético,5,42,0.6804,0.7522
+Algoritmo genético,5,43,0.7478,0.7522
+Algoritmo genético,5,44,0.7522,0.7522
+Algoritmo genético,5,45,0.6843,0.7522
+Algoritmo genético,5,46,0.6034,0.7522
+Algoritmo genético,5,47,0.7716,0.7716
+Algoritmo genético,5,48,0.7522,0.7716

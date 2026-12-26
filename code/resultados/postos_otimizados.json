@@ -1,33 +1,33 @@
 {
   "mapa_edificio|cacador,cacador": {
-    "f_teste": 0.397,
-    "f_treino": 0.4877,
+    "f_teste": 0.4385,
+    "f_treino": 0.5338,
     "postos": {
       "D1": "B1",
       "D2": "C7"
     }
   },
   "mapa_edificio|cacador,cacador,cacador,cacador": {
-    "f_teste": 0.9033,
-    "f_treino": 0.9,
+    "f_teste": 0.9333,
+    "f_treino": 0.9167,
     "postos": {
-      "D1": "Sv1",
-      "D2": "Sv2",
+      "D1": "C1",
+      "D2": "P2",
       "D3": "Sv3",
       "D4": "Sv4"
     }
   },
   "mapa_edificio|misto,misto": {
-    "f_teste": 0.4165,
-    "f_treino": 0.462,
+    "f_teste": 0.4997,
+    "f_treino": 0.5321,
     "postos": {
       "D1": "B1",
       "D2": "Sv4"
     }
   },
   "mapa_edificio|misto,misto,cacador,vigilante": {
-    "f_teste": 0.7826,
-    "f_treino": 0.7091,
+    "f_teste": 0.8081,
+    "f_treino": 0.7841,
     "postos": {
       "D1": "P1",
       "D2": "B2",
@@ -36,8 +36,8 @@
     }
   },
   "mapa_edificio|misto,misto,misto,misto": {
-    "f_teste": 0.9218,
-    "f_treino": 0.975,
+    "f_teste": 0.9855,
+    "f_treino": 1.0,
     "postos": {
       "D1": "C1",
       "D2": "Sv4",
@@ -46,11 +46,11 @@
     }
   },
   "mapa_edificio|misto,vigilante": {
-    "f_teste": 0.1008,
-    "f_treino": 0.1225,
+    "f_teste": 0.1204,
+    "f_treino": 0.1672,
     "postos": {
       "D1": "C3",
-      "D2": "C5"
+      "D2": "Sv2"
     }
   }
 }
