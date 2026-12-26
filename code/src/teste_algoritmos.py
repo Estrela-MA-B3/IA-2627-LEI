@@ -678,6 +678,47 @@ def testar_minimax():
     assert not falhas, f"Testes do Minimax falharam: {falhas}"
 
 
+def testar_metaheuristicas():
+    import random as _rnd
+    from otimizacao import simulated_annealing, algoritmo_genetico
+    titulo("8. META-HEURÍSTICAS (SIMULATED ANNEALING E ALGORITMO GENÉTICO)")
+    g = Grafo.carregar(MAPA_EDIFICIO)
+    inicio = {"D1": "Sv1", "D2": "Sv2", "D3": "Sv3", "D4": "Sv4"}
+    alvo = {"D1": "P1", "D2": "B2", "D3": "C3", "D4": "C5"}
+
+    # Função objetivo sintética rápida: recompensa proximidade a `alvo` (máximo = 1.0)
+    from simulador import Simulacao, Config
+    sim_ref = Simulacao(Grafo.carregar(MAPA_EDIFICIO), Config(), seed=0)
+    def f_sint(postos):
+        d_tot = sum(sim_ref.distancia(postos[d], alvo[d]) for d in alvo)
+        return 1.0 / (1.0 + d_tot / 40.0)
+
+    def valido(hist, orc):
+        return (len(hist) == orc and all(
+            set(p) == set(inicio) and len(set(p.values())) == len(inicio)
+            and all(n in g.nos for n in p.values()) for p, _ in hist))
+
+    h_sa = simulated_annealing(f_sint, g, inicio, 40, _rnd.Random(42))
+    h_ag = algoritmo_genetico(f_sint, g, inicio, 40, _rnd.Random(42))
+    h_sa16 = simulated_annealing(f_sint, g, inicio, 16, _rnd.Random(7))
+    h_ag16 = algoritmo_genetico(f_sint, g, inicio, 16, _rnd.Random(7))
+
+    v = [
+        ("SA respeita orçamento (40) e mantém postos válidos sem duplicados", valido(h_sa, 40)),
+        ("SA melhora sobre o estado inicial na função objetivo sintética",
+         max(val for _, val in h_sa) > h_sa[0][1]),
+        ("SA funciona com orçamento reduzido (16, igual ao LLM)", valido(h_sa16, 16)),
+        ("AG respeita orçamento (40) e mantém postos válidos sem duplicados", valido(h_ag, 40)),
+        ("AG melhora sobre o estado inicial com torneio, cruzamento, mutação e elitismo",
+         max(val for _, val in h_ag) > h_ag[0][1]),
+        ("AG funciona com orçamento reduzido (16, igual ao LLM)", valido(h_ag16, 16)),
+    ]
+    for nome, ok in v:
+        print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")
+    falhas = [n for n, ok in v if not ok]
+    assert not falhas, f"Testes das meta-heurísticas falharam: {falhas}"
+
+
 if __name__ == "__main__":
     testar_grafo()
     comparar_algoritmos()
@@ -685,4 +726,5 @@ if __name__ == "__main__":
     testar_estrategia()
     testar_llm()
     testar_minimax()
+    testar_metaheuristicas()
     print("\nTodos os testes passaram.")

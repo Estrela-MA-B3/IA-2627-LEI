@@ -19,7 +19,9 @@ conhecem) e o simulador. Durante a missão, os drones continuam a decidir sem ce
 
 import csv
 import json
+import math
 import os
+import random
 import statistics
 
 from grafo import Grafo
@@ -97,6 +99,133 @@ def hill_climbing(mapa, drones, inicio, seeds=SEEDS_TREINO, max_iter=30, registo
         atual, valor = melhor, melhor_valor
         registo(f"    iteração {it + 1}: f = {valor:.3f}  postos = {atual}")
     return atual, valor, len(cache)
+
+
+def simulated_annealing(f, grafo, inicio, orcamento, rng,
+                        temp_inicial=0.25, temp_final=0.005):
+    """Arrefecimento Simulado (Ficha 5) sob orçamento fixo de avaliações.
+
+    Aceita sempre melhorias (Δf >= 0) e aceita piorias com probabilidade
+    P = exp(Δf / T), enquanto T arrefece geometricamente de temp_inicial até temp_final.
+    Devolve historico = [(postos, valor), ...] com até `orcamento` avaliações.
+    """
+    atual, valor = dict(inicio), f(inicio)
+    historico = [(dict(atual), valor)]
+    vistos = {tuple(sorted(atual.items()))}
+    if orcamento <= 1:
+        return historico
+    fator = (temp_final / temp_inicial) ** (1.0 / max(1, orcamento - 1))
+    temp = temp_inicial
+
+    while len(historico) < orcamento:
+        opcoes = list(vizinhos(grafo, atual))
+        if not opcoes:
+            break
+        novos = [c for c in opcoes if tuple(sorted(c.items())) not in vistos]
+        cand = rng.choice(novos if novos else opcoes)
+        vistos.add(tuple(sorted(cand.items())))
+        v = f(cand)
+        historico.append((dict(cand), v))
+        delta = v - valor
+        if delta >= 0 or (temp > 1e-12 and rng.random() < math.exp(delta / temp)):
+            atual, valor = cand, v
+        temp *= fator
+    return historico[:orcamento]
+
+
+def algoritmo_genetico(f, grafo, inicio, orcamento, rng,
+                       tam_pop=None, torneio_k=3,
+                       taxa_cruzamento=0.8, taxa_mutacao=0.35):
+    """Algoritmo Genético (Ficha 9) sob orçamento fixo de avaliações.
+
+    - Genoma: atribuição de nós distintos aos drones (sem repetições).
+    - Seleção por torneio (k indivíduos), cruzamento sem duplicados (corte + preenchimento),
+      mutação (troca de postos ou passo para vizinho adjacente) e elitismo (melhor passa direto).
+    Devolve historico = [(postos, valor), ...] com até `orcamento` avaliações.
+    """
+    ids = sorted(inicio)
+    nos = sorted(grafo.nos)
+    n_drones = len(ids)
+    if tam_pop is None:
+        tam_pop = max(4, min(8, orcamento // 3))
+    tam_pop = max(2, min(tam_pop, orcamento))
+
+    historico = []
+    vistos = set()
+
+    def avaliar_ind(postos):
+        vistos.add(tuple(sorted(postos.items())))
+        v = f(postos)
+        historico.append((dict(postos), v))
+        return v
+
+    def aleatorio():
+        return dict(zip(ids, rng.sample(nos, n_drones)))
+
+    def selecionar(pop):
+        amostra = rng.sample(pop, min(torneio_k, len(pop)))
+        return max(amostra, key=lambda ind: ind[1])[0]
+
+    def cruzar(p1, p2):
+        if n_drones <= 1 or rng.random() >= taxa_cruzamento:
+            return dict(p1)
+        corte = rng.randint(1, n_drones - 1)
+        filho = {d: p1[d] for d in ids[:corte]}
+        usados = set(filho.values())
+        for d in ids[corte:]:
+            if p2[d] not in usados:
+                filho[d] = p2[d]
+                usados.add(p2[d])
+            else:
+                cand_p2 = [p2[x] for x in ids if p2[x] not in usados]
+                livres = cand_p2 or [n for n in nos if n not in usados]
+                escolhido = rng.choice(livres)
+                filho[d] = escolhido
+                usados.add(escolhido)
+        return filho
+
+    def mutar(postos):
+        if rng.random() >= taxa_mutacao:
+            return postos
+        novo = dict(postos)
+        if n_drones > 1 and rng.random() < 0.5:          # mutação por troca (Swap Mutation)
+            a, b = rng.sample(ids, 2)
+            novo[a], novo[b] = novo[b], novo[a]
+        else:                                            # perturbação local no grafo
+            d = rng.choice(ids)
+            ocupados = set(novo.values())
+            viz = [v for v, _ in grafo.vizinhos(novo[d]) if v not in ocupados]
+            livres = viz or [n for n in nos if n not in ocupados]
+            if livres:
+                novo[d] = rng.choice(livres)
+        return novo
+
+    # 1. População inicial (inclui `inicio` para comparação justa com os outros métodos)
+    pop = [(dict(inicio), avaliar_ind(inicio))]
+    while len(pop) < tam_pop and len(historico) < orcamento:
+        cand = aleatorio()
+        for _ in range(20):
+            if tuple(sorted(cand.items())) not in vistos:
+                break
+            cand = aleatorio()
+        pop.append((cand, avaliar_ind(cand)))
+
+    # 2. Gerações com elitismo (1 elite passa direto sem gastar avaliação)
+    while len(historico) < orcamento:
+        elite = max(pop, key=lambda ind: ind[1])
+        nova_pop = [elite]
+        while len(nova_pop) < tam_pop and len(historico) < orcamento:
+            filho = None
+            for _ in range(15):
+                cand = mutar(cruzar(selecionar(pop), selecionar(pop)))
+                if tuple(sorted(cand.items())) not in vistos:
+                    filho = cand
+                    break
+            if filho is None:
+                filho = mutar(aleatorio())
+            nova_pop.append((filho, avaliar_ind(filho)))
+        pop = nova_pop
+    return historico[:orcamento]
 
 
 def otimizar(mapa, drones, registo=print, historico=None):

@@ -25,7 +25,8 @@ import statistics
 
 from grafo import Grafo
 from simulador import Simulacao, Config
-from otimizacao import avaliar, vizinhos, chave, SEEDS_TREINO, SEEDS_TESTE, FICHEIRO_HISTORICO
+from otimizacao import (avaliar, vizinhos, chave, simulated_annealing, algoritmo_genetico,
+                        SEEDS_TREINO, SEEDS_TESTE, FICHEIRO_HISTORICO)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(AQUI, "..", "resultados")
@@ -93,7 +94,7 @@ def hill_climbing_primeira_escolha(f, grafo, inicio, orcamento, rng):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Comparação justa: LLM vs. procura aleatória vs. hill climbing")
+    p = argparse.ArgumentParser(description="Comparação justa: LLM vs. aleatória vs. HC vs. SA vs. AG")
     p.add_argument("--orcamento", type=int, default=None, help="avaliações por corrida (por omissão: as do LLM)")
     p.add_argument("--repeticoes", type=int, default=5)
     args = p.parse_args()
@@ -125,6 +126,10 @@ def main():
                                                                      orcamento, random.Random(100 + r))))
         corridas.append(("Hill climbing (1.ª escolha)", r,
                          hill_climbing_primeira_escolha(f, grafo, inicio, orcamento, random.Random(200 + r))))
+        corridas.append(("Simulated annealing", r,
+                         simulated_annealing(f, grafo, inicio, orcamento, random.Random(300 + r))))
+        corridas.append(("Algoritmo genético", r,
+                         algoritmo_genetico(f, grafo, inicio, orcamento, random.Random(400 + r))))
         print(f"  repetição {r + 1}/{args.repeticoes} feita")
 
     linhas, finais = [], {}
@@ -158,11 +163,16 @@ def grafico(linhas, orcamento):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import graficos as G                               # mesmo estilo e paleta dos outros gráficos
-    cores = {"Procura aleatória": "#257de0", "Hill climbing (1.ª escolha)": "#f47230"}
+    cores = {
+        "Procura aleatória": "#257de0",
+        "Hill climbing (1.ª escolha)": "#f47230",
+        "Simulated annealing": "#2ca02c",
+        "Algoritmo genético": "#9467bd",
+    }
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     metodos = list(dict.fromkeys(l["metodo"] for l in linhas))
     for metodo in metodos:
-        cor = G.COR["LLM"] if metodo.startswith("LLM") else cores[metodo]
+        cor = G.COR["LLM"] if metodo.startswith("LLM") else cores.get(metodo, "#555555")
         reps = sorted({l["repeticao"] for l in linhas if l["metodo"] == metodo})
         curvas = [[l["melhor_ate_aqui"] for l in linhas if l["metodo"] == metodo and l["repeticao"] == r]
                   for r in reps]
