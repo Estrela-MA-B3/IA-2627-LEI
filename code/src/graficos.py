@@ -90,9 +90,14 @@ def h1_estrategias(sims):
     if not g:
         return
     nomes = list(g)
-    cores = [COR["Referência"] if n == "Referência" else COR["Original"] if n == "Original" else "#9c9c9c"
-             for n in nomes]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    cores = [
+        COR["Referência"] if n == "Referência" else
+        COR["Original"] if n == "Original" else
+        COR["extra"] if "Minimax" in n else
+        COR["LLM"] if "LLM" in n else "#9c9c9c"
+        for n in nomes
+    ]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4), sharey=True)
     barras_ic(a1, nomes, [[l["taxa_captura"] for l in g[n]] for n in nomes], "taxa_captura", cores, percent=True)
     a1.set_title("Taxa de captura")
     barras_ic(a2, nomes, [[l["valor_roubado"] for l in g[n]] for n in nomes], "valor_roubado", cores)
@@ -166,14 +171,19 @@ def h4_heuristicas(heur, sims):
     for h in heur:
         algs.setdefault(h["algoritmo"], []).append(h["expandidos"])
     nomes = list(algs)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw={"width_ratios": [1.6, 1]})
-    cores = ["#9c9c9c" if "Gulosa" in n or "Uniforme" in n else COR["Referência"] for n in nomes]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={"width_ratios": [1.6, 1]})
+    cores = [
+        "#9c9c9c" if "Gulosa" in n or "Uniforme" in n else
+        COR["extra"] if "tempo relaxado" in n else COR["Referência"]
+        for n in nomes
+    ]
     barras_ic(a1, nomes, [algs[n] for n in nomes], "expandidos", cores)
     a1.set_title(f"Nós expandidos por procura ({len(algs[nomes[0]])} pares ao acaso)")
     g = grupos(sims, "heuristicas_sim")
     if g:
         hs = list(g)
-        barras_ic(a2, hs, [[l["nos_expandidos"] for l in g[h]] for h in hs], "nos_expandidos", [COR["Original"]] * len(hs))
+        cores_s = [COR["extra"] if h == "tempo_relaxado" else COR["Original"] for h in hs]
+        barras_ic(a2, hs, [[l["nos_expandidos"] for l in g[h]] for h in hs], "nos_expandidos", cores_s)
         a2.set_title("Nós expandidos por simulação")
     fig.suptitle("H4: impacto da heurística no esforço de procura (média e IC 95%)", x=0.01, ha="left",
                  color=TEXTO, fontsize=12, fontweight="bold")
@@ -185,7 +195,8 @@ def h5_perfis(intrusos):
     if not ls:
         return
     fig, ax = plt.subplots(figsize=(7, 3.4))
-    perfis = ("ganancioso", "cauteloso")
+    perfis = [p for p in ("ganancioso", "cauteloso", "evasivo")
+              if any(i["condicao"].endswith("|" + p) for i in ls)]
     largura = 0.36
     for k, estrategia in enumerate(("Referência", "Original")):
         valores = []
@@ -273,8 +284,41 @@ def otimizacao_postos():
     guardar(fig, "otimizacao_postos.png")
 
 
+def minimax_offline(mm):
+    if not mm:
+        return
+    profs = sorted({int(r["profundidade"]) for r in mm})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.5, 3.5))
+    cores_m = {"Minimax": COR["Referência"], "Alfa-Beta": COR["extra"]}
+    medias_nos = {}
+    for alg in ("Minimax", "Alfa-Beta"):
+        nos = [statistics.mean(r["nos_avaliados"] for r in mm if int(r["profundidade"]) == p and r["algoritmo"] == alg)
+               for p in profs]
+        tms = [statistics.mean(r["tempo_ms"] for r in mm if int(r["profundidade"]) == p and r["algoritmo"] == alg)
+               for p in profs]
+        medias_nos[alg] = nos
+        a1.plot(profs, nos, marker="o", color=cores_m[alg], label=alg)
+        a2.plot(profs, tms, marker="o", color=cores_m[alg], label=alg)
+    for i, p in enumerate(profs):
+        red = 1.0 - medias_nos["Alfa-Beta"][i] / max(1e-9, medias_nos["Minimax"][i])
+        a1.annotate(f"-{red:.0%}", (p, medias_nos["Alfa-Beta"][i]), xytext=(0, -14),
+                    textcoords="offset points", ha="center", fontsize=8.5, color=COR["extra"])
+    a1.set_yscale("log")
+    a2.set_yscale("log")
+    a1.set_title("Nós avaliados por decisão (escala log)")
+    a2.set_title("Tempo médio por decisão (ms, escala log)")
+    for ax in (a1, a2):
+        ax.set_xticks(profs)
+        ax.set_xlabel("profundidade máxima da árvore")
+        ax.legend(loc="upper left")
+    fig.suptitle("Procura competitiva: Minimax puro vs. cortes Alfa-Beta (teste offline)",
+                 x=0.01, ha="left", color=TEXTO, fontsize=12, fontweight="bold")
+    guardar(fig, "minimax_offline.png")
+
+
 def main():
     sims, intrusos, heur = ler("simulacoes.csv"), ler("intrusos.csv"), ler("heuristicas.csv")
+    mm = ler("minimax_offline.csv")
     if not sims and not ler("historico_otimizacao.csv"):
         print("Não há resultados: corre primeiro  python3 src/experiencias.py")
         return
@@ -284,6 +328,7 @@ def main():
     h3_frotas(sims)
     h4_heuristicas(heur, sims)
     h5_perfis(intrusos)
+    minimax_offline(mm)
     mapa_capturas(intrusos)
     otimizacao_postos()
 
