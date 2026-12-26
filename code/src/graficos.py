@@ -281,8 +281,9 @@ def otimizacao_postos():
             ys.append(melhor)
         cor = COR["LLM"] if "LLM" in metodo else list(COR.values())[k % 2]
         ax.step(xs, ys, where="post", color=cor, label=metodo)
-        ax.annotate(f"{ys[-1]:.2f}", (xs[-1], ys[-1]), xytext=(5, 0), textcoords="offset points",
-                    va="center", fontsize=9, color=TEXTO)
+        ax.annotate(f"{ys[-1]:.2f}", (xs[-1], ys[-1]), xytext=(5, 4 if "LLM" in metodo else 0),
+                    textcoords="offset points", va="center", fontsize=9, color=TEXTO,
+                    bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.85})
     ax.set_xlabel("estados avaliados (cada um = 40 simulações de treino)")
     ax.set_ylabel("melhor f até aqui (captura − fração roubada)")
     ax.legend(loc="lower right")

@@ -45,7 +45,7 @@ class Config:
     pulsos_por_porcento_mover: int = 1
     pulsos_por_porcento_vigiar: int = 3
     pulsos_captura: int = 1                  # a captura ocupa o drone durante 1 pulso
-    # Heurística do A* dos drones: "portas_abertas" (problema relaxado, tabela pré-calculada),
+    # Heurística do A* dos drones: "portas_abertas", "tempo_relaxado" (dominante em pulsos),
     # "linha_reta" (precisa de coordenadas) ou "nula" (o A* fica igual ao Custo Uniforme).
     heuristica: str = "portas_abertas"
     detecao_adjacente: bool = False          # True: avistamento a 1 aresta aberta (captura só no mesmo nó)
@@ -577,6 +577,8 @@ class Simulacao:
         if self.cfg.heuristica == "nula":
             return lambda n: 0.0
         if self.cfg.heuristica == "linha_reta":
+            if not self.g.tem_coordenadas():
+                raise ValueError(f"A heurística em linha reta precisa de coordenadas; o mapa {self.g.nome!r} não as tem")
             return lambda n: self.g.distancia_em_linha_reta(n, destino) / velocidade
         if self.cfg.heuristica == "tempo_relaxado":
             tabela = self._tempos_todos_pares(velocidade)[destino]

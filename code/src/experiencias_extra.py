@@ -68,7 +68,9 @@ def _correr_otim_rep(tarefa):
         return cache[k]
 
     fn = _resolver_fn(nome_fn)
-    rng = random.Random(100 * rep + abs(hash(nome_metodo)) % 97)
+    offsets = {"Procura aleatória": 100, "Hill climbing (1.ª escolha)": 200,
+               "Simulated annealing": 300, "Algoritmo genético": 400}
+    rng = random.Random(offsets.get(nome_metodo, 500) + rep - 1)
     hist = _chamar_otimizador(
         fn, f=f, grafo=grafo, nos=nos, ids=ids,
         inicio=inicio, orcamento=orcamento, rng=rng,
@@ -218,21 +220,23 @@ def gerar_graficos(linhas_a, orcamento, linhas_b, raios):
     }
     fig, ax = plt.subplots(figsize=(8.2, 4.5))
     xs = list(range(1, orcamento + 1))
-    for metodo, cor in cores.items():
+    for idx, (metodo, cor) in enumerate(cores.items()):
         reps = sorted({l["repeticao"] for l in linhas_a if l["metodo"] == metodo})
         curvas = [
             [l["melhor_ate_aqui"] for l in linhas_a if l["metodo"] == metodo and l["repeticao"] == r]
             for r in reps
         ]
         media = [statistics.mean(c[i] for c in curvas) for i in range(orcamento)]
-        ax.step(xs, media, where="post", color=cor, lw=2.0, label=f"{metodo} (média de {len(reps)})")
-        ax.fill_between(
-            xs,
-            [min(c[i] for c in curvas) for i in range(orcamento)],
-            [max(c[i] for c in curvas) for i in range(orcamento)],
-            step="post", color=cor, alpha=0.10, lw=0,
-        )
-        ax.annotate(f"{media[-1]:.2f}", (xs[-1], media[-1]), xytext=(5, 0),
+        ax.step(xs, media, where="post", color=cor, lw=2.1, label=f"{metodo} (média de {len(reps)})")
+        if len(curvas) > 1:
+            for ponto in (16, orcamento):
+                if ponto <= orcamento:
+                    vals_p = [c[ponto - 1] for c in curvas]
+                    ep = statistics.stdev(vals_p) / (len(vals_p) ** 0.5)
+                    dx = (idx - 1.5) * 0.25
+                    ax.errorbar(ponto + dx, media[ponto - 1], yerr=ep, fmt="o", markersize=3.8,
+                                color=cor, elinewidth=1.2, capsize=2.8, alpha=0.85, zorder=4)
+        ax.annotate(f"{media[-1]:.2f}", (xs[-1], media[-1]), xytext=(8, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=cor, fontweight="bold")
 
     ax.axvline(16, color="#888888", ls=":", lw=1.2)
@@ -248,7 +252,7 @@ def gerar_graficos(linhas_a, orcamento, linhas_b, raios):
     ax.set_ylabel("melhor f até aqui")
     ax.set_xlim(1, orcamento + 4.5)
     ax.legend(loc="lower right", fontsize=8.2)
-    ax.set_title(f"Extra A: escalabilidade das meta-heurísticas até {orcamento} avaliações (faixa = mín.–máx.)", loc="left")
+    ax.set_title(f"Extra A: escalabilidade das meta-heurísticas até {orcamento} avaliações (barras = ±1 EP em 16 e {orcamento})", loc="left")
     G.guardar(fig, "escalabilidade_metaheuristicas.png")
 
     # Gráfico Extra B: sensibilidade ao raio de comunicação (Base vs. Tático)

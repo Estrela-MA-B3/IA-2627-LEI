@@ -20,7 +20,7 @@ Todos recebem os mesmos parâmetros e devolvem o mesmo formato, para se poderem 
 
 Procura não informada: DFS, BFS, Custo Uniforme, Aprofundamento Iterativo, Bidirecional.
 Procura informada:     Gulosa (Greedy), A*.
-Heurísticas:           nula (referência), linha reta, portas abertas (problema relaxado).
+Heurísticas:           nula (referência), linha reta, portas abertas e tempo relaxado (dominante).
 """
 
 import heapq
@@ -245,6 +245,8 @@ def iterative_deepening_search(grafo, inicio, destino, velocidade,
     exponencial quando NÃO há solução (numa grelha 6x6 demora mais de um minuto).
     Serve para a comparação de algoritmos, não para usar dentro do simulador.
     """
+    if inicio != destino and not grafo.acessivel(destino, fechados):
+        return None, None, 0
     total_expandidos = 0
     # Um caminho sem repetir nós tem no máximo (número de nós - 1) passos
     for limite in range(len(grafo.nos)):
@@ -368,7 +370,7 @@ def a_star_search(grafo, inicio, destino, velocidade, heuristica,
 
     É ÓTIMA se a heurística for admissível (nunca sobrestima o custo real).
     Com a poda por dominância (por causa da bateria), precisa de uma heurística
-    CONSISTENTE; as três heurísticas deste módulo são.
+    CONSISTENTE; as quatro heurísticas deste módulo são.
     """
     if inicio != destino and not grafo.acessivel(destino, fechados):
         return None, None, 0
