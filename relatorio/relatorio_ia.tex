@@ -4,6 +4,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[portuguese]{babel}
+\addto\captionsportuguese{\renewcommand{\contentsname}{Índice}}
+\usepackage{microtype}
+\usepackage[font=small, labelfont=bf, skip=6pt]{caption}
 \usepackage{graphicx}
 \usepackage{placeins}
 \usepackage{eurosym}
@@ -29,6 +32,9 @@
     pdfauthor={IA-GRUPO[G]}
 }
 
+\setlength{\emergencystretch}{2em}
+\hyphenation{boot-strap bench-mark off-line on-line}
+
 \begin{document}
 
 % ======================================================================
@@ -43,7 +49,7 @@
     \vspace{1.2cm}
     {\large Inteligência Artificial --- Ano Letivo 2026/2027 \par}
     \vspace{2.2cm}
-    {\LARGE \bfseries \color{accent} Perseguição, Interceção e Coordenação em Ambientes Dinâmicos \par}
+    {\LARGE \bfseries Perseguição, Interceção e Coordenação em Ambientes Dinâmicos \par}
     \vspace{0.6cm}
     {\large Relatório Final do Trabalho Prático \par}
     \vspace{2.5cm}
@@ -67,8 +73,8 @@
 % AVALIAÇÃO PELOS PARES (1.ª PÁGINA APÓS A CAPA)
 % ======================================================================
 \thispagestyle{plain}
+\phantomsection
 \section*{Avaliação pelos Pares (\texttt{DELTA})}
-\addcontentsline{toc}{section}{Avaliação pelos Pares}
 
 Em conformidade com as diretrizes da unidade curricular, apresenta-se na tabela seguinte a distribuição do parâmetro \texttt{DELTA} acordada por todos os elementos do grupo IA-GRUPO[G], verificando-se que o somatório das contribuições relativas é nulo ($\sum \text{DELTA} = 0{,}00$).
 
@@ -79,12 +85,12 @@ Em conformidade com as diretrizes da unidade curricular, apresenta-se na tabela 
         \toprule
         \textbf{Elemento} & \textbf{Número Mecanográfico} & \textbf{DELTA} \\
         \midrule
-        {[Nome Completo do Elemento 1]} & {[Axxxxx]} & {[0.00]} \\
-        {[Nome Completo do Elemento 2]} & {[Axxxxx]} & {[0.00]} \\
-        {[Nome Completo do Elemento 3]} & {[Axxxxx]} & {[0.00]} \\
-        {[Nome Completo do Elemento 4]} & {[Axxxxx]} & {[0.00]} \\
+        {[Nome Completo do Elemento 1]} & {[Axxxxx]} & {[0,00]} \\
+        {[Nome Completo do Elemento 2]} & {[Axxxxx]} & {[0,00]} \\
+        {[Nome Completo do Elemento 3]} & {[Axxxxx]} & {[0,00]} \\
+        {[Nome Completo do Elemento 4]} & {[Axxxxx]} & {[0,00]} \\
         \midrule
-        \textbf{Total} & & \textbf{0.00} \\
+        \textbf{Total} & & \textbf{0,00} \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -97,15 +103,15 @@ Em conformidade com as diretrizes da unidade curricular, apresenta-se na tabela 
 % ======================================================================
 % RESUMO E ÍNDICE
 % ======================================================================
+\phantomsection
 \section*{Resumo}
-\addcontentsline{toc}{section}{Resumo}
 
 Este relatório apresenta a conceção, implementação e validação experimental de um sistema multiagente de perseguição, interceção e coordenação de drones num edifício dinâmico sujeito a intrusões. O ambiente é modelado como um grafo não dirigido com portas e barreiras que abrem e fecham estocasticamente, garantindo sempre uma rota de evacuação, estações de recarga sujeitas a indisponibilidade temporária e observabilidade estritamente local.
 
 Foram implementados e comparados sete algoritmos de procura clássica, quatro heurísticas admissíveis e consistentes (incluindo uma heurística de tempo discreto relaxado dominante), procura competitiva com Minimax e cortes Alfa-Beta em \emph{benchmark} offline, otimização offline de postos por procura local e meta-heurísticas (\emph{Hill Climbing}, \emph{Simulated Annealing} e Algoritmo Genético) e integração crítica com um modelo de linguagem local (\texttt{llama3.2:3b} via Ollama). A avaliação empírica abrange 4300 simulações emparelhadas (3700 nas hipóteses principais H1--H5 e 600 na análise de sensibilidade à comunicação), com 0 mortes de drones e 0 violações da rota de fuga. A estratégia original de postos otimizados com interceção eleva a taxa de captura de 54\% para 87\% ($p = 1{,}1 \times 10^{-12}$) e reduz o valor roubado de 1251\,€ para 199\,€, revelando o estudo de ablação que o ganho provém essencialmente do posicionamento preventivo nos gargalos do edifício.
 
-\vspace{0.5cm}
-{\small\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+{\hypersetup{linkcolor=black}\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 % ======================================================================
@@ -163,7 +169,7 @@ O estado local de um drone é $\epsilon = (N, \hat{F}, B)$, com $N \in N_{\text{
 \paragraph{Intruso.}
 O estado de um intruso é $\epsilon = (N, \hat{F}, \hat{M}, Q)$, onde $\hat{M}$ é o subgrafo descoberto e $Q \ge 0$ o valor roubado (€). Inicia numa entrada $Ses_l$ aleatória com $Q = 0$ e $\hat{M}_0$ contendo $Ses_l$ e os seus vizinhos. O operador \textbf{Mover($N_i, N_f$)} exige adjacência em $\hat{M}$ e expande $\hat{M}'$ com os vizinhos de $N_f$; \textbf{Recolher bens($Sv_i$)} soma o valor a $Q$ em $1$ pulso e converte $Sv_i$ em sala sem bens. Os dois perfis comportamentais são:
 \begin{itemize}
-    \item \textbf{Ganancioso:} foge apenas quando atinge $Q \ge Q_{\min} = 1500\,\text{€}$ (limiar absoluto, pois desconhece o valor total do edifício) ou quando esgota salas e fronteira em $\hat{M}$.
+    \item \textbf{Ganancioso:} foge apenas quando atinge $Q \ge Q_{\min} = 1500$\,€ (limiar absoluto, pois desconhece o valor total do edifício) ou quando esgota salas e fronteira em $\hat{M}$.
     \item \textbf{Cauteloso:} foge imediatamente assim que rouba qualquer bem ($Q > 0$) ou avista um drone no mesmo nó.
 \end{itemize}
 
@@ -172,7 +178,7 @@ O estado de um intruso é $\epsilon = (N, \hat{F}, \hat{M}, Q)$, onde $\hat{M}$ 
 A simulação decorre até 180 pulsos (ou até não existirem intrusos ativos/por entrar) com os seguintes parâmetros por omissão:
 \begin{itemize}
     \item \textbf{Portas e barreiras:} mudam de estado com probabilidade $0{,}10$ (portas) e $0{,}02$ (barreiras) por pulso. Uma porta nunca fecha com um agente no seu interior e só pode fechar se continuar a existir um caminho real de qualquer nó acessível até pelo menos uma saída (\emph{garantia de rota de fuga}). Um agente deteta imediatamente (0 pulsos) uma porta fechada adjacente antes de iniciar a aresta; se fechar durante o trânsito, regressa à origem gastando o dobro do tempo e bateria.
-    \item \textbf{Estações de recarga e gestão de bateria:} cada estação fica indisponível com probabilidade $0{,}01$ por pulso durante 30 pulsos. Um drone entra em recarga quando $B \le 15\%$ ou quando $B \le \text{gasto}(N \to R) + 2 \times \max_{v}\text{consumo}(N, v) + 5\%$ (margem de segurança de um passo mais 5\% de reserva). Sem caminho conhecido até uma estação, aplica estimativa otimista e pousa sem gastar bateria até reabertura.
+    \item \textbf{Estações de recarga e gestão de bateria:} cada estação fica indisponível com probabilidade $0{,}01$ por pulso durante 30 pulsos. Um drone entra em recarga quando $B \le 15\%$ ou quando $B \le \text{gasto}(N \to R) + \allowbreak 2 \times \max_{v}\text{consumo}(N, v) + 5\%$ (margem de segurança de um passo mais 5\% de reserva). Sem caminho conhecido até uma estação, aplica estimativa otimista e pousa sem gastar bateria até reabertura.
     \item \textbf{Comunicação e frota:} dois drones comunicam se a distância no grafo (com portas abertas) for $\le R = 15\,\text{m}$. A troca é \emph{síncrona e simétrica} (fotografia no início do pulso, propagando no máximo 1 salto por pulso independentemente da ordem dos IDs) e partilha portas, estações, avistamentos (incluindo observação negativa), capturas, salas vazias e disponibilidade dos drones, prevalecendo sempre o registo mais recente. Os custos operacionais por pulso ativo são 1 (vigilante, $1{,}5\,\text{m/s}$), 2 (misto, $2{,}0\,\text{m/s}$) e 3 (caçador, $3{,}0\,\text{m/s}$).
 \end{itemize}
 
@@ -187,7 +193,7 @@ A arquitetura do software separa de forma modular o modelo do grafo (\texttt{gra
 
 Seguindo o enunciado, portas e barreiras foram modeladas como \textbf{nós} do conjunto $A \subseteq N$, e os corredores igualmente como nós (pois um corredor liga múltiplas salas, enquanto uma aresta liga exatamente dois nós). Considerou-se a alternativa de modelar portas como atributos de arestas, mas esta foi rejeitada por não permitir representar a ocupação física de uma passagem nem o bloqueio de uma porta sem duplicar o estado em várias ligações.
 
-O mapa principal (\texttt{mapa\_edificio.json}) contém 30 nós e 36 arestas com coordenadas euclidianas que garantem $\text{dist}(u,v) \ge \|u - v\|_2$, preservando a admissibilidade da distância em linha reta. As 4 salas com bens somam $3400\,\text{€}$ (\texttt{Sv1}: 400\,€, \texttt{Sv2}: 900\,€, \texttt{Sv3}: 600\,€, \texttt{Sv4}: 1500\,€), sendo a barreira \texttt{B1} o gargalo central do corredor principal. Uma decisão crítica foi alinhar o custo de aresta na procura e na simulação para $\lceil d/v \rceil$ pulsos inteiros (com consumo de 1\% por pulso): isto assegura que o caminho ótimo devolvido pelo A* coincide exatamente com o caminho mais rápido e económico na execução real. A taxa inicial de 1\% a cada 5 pulsos foi abandonada porque nenhum drone necessitava de recarregar em 180 pulsos, impedindo de testar a gestão energética.
+O mapa principal (\texttt{mapa\_edificio.json}) contém 30 nós e 36 arestas com coordenadas euclidianas que garantem $\text{dist}(u,v) \ge \|u - v\|_2$, preservando a admissibilidade da distância em linha reta. As 4 salas com bens somam 3400\,€ (\texttt{Sv1}: 400\,€, \texttt{Sv2}: 900\,€, \texttt{Sv3}: 600\,€, \texttt{Sv4}: 1500\,€), sendo a barreira \texttt{B1} o gargalo central do corredor principal. Uma decisão crítica foi alinhar o custo de aresta na procura e na simulação para $\lceil d/v \rceil$ pulsos inteiros (com consumo de 1\% por pulso): isto assegura que o caminho ótimo devolvido pelo A* coincide exatamente com o caminho mais rápido e económico na execução real. A taxa inicial de 1\% a cada 5 pulsos foi abandonada porque nenhum drone necessitava de recarregar em 180 pulsos, impedindo de testar a gestão energética.
 
 \subsection{Procura Clássica, Heurísticas e Poda por Dominância}
 
@@ -234,13 +240,14 @@ Todas as experiências principais (H1--H5, 3700 simulações) e a análise de se
 
 \subsection{H1: Estratégia Original, Referência e Estudo de Ablação}
 
-A Tabela~\ref{tab:h1} sintetiza os resultados de H1 na frota base (2 mistos, 1 caçador, 1 vigilante). A estratégia original supera a referência em todas as métricas: aumenta a taxa de captura em $+33\,\text{p.p.}$ ($p = 1{,}1 \times 10^{-12}$), reduz o valor roubado em $-1052\,\text{€}$ ($p = 1{,}1 \times 10^{-12}$) e baixa o custo operacional em $-284$ ($p = 2{,}9 \times 10^{-14}$), pois as missões terminam mais depressa.
+A Tabela~\ref{tab:h1} sintetiza os resultados de H1 na frota base (2 mistos, 1 caçador, 1 vigilante). A estratégia original supera a referência em todas as métricas: aumenta a taxa de captura em $+33\,\text{p.p.}$ ($p = 1{,}1 \times 10^{-12}$), reduz o valor roubado em $-1052$\,€ ($p = 1{,}1 \times 10^{-12}$) e baixa o custo operacional em $-284$ ($p = 2{,}9 \times 10^{-14}$), pois as missões terminam mais depressa.
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{Resultados de H1 e estudo de ablação (100 \emph{seeds}, média e IC 95\%).}
     \label{tab:h1}
-    \small
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lcccc}
         \toprule
         \textbf{Condição} & \textbf{Captura} & \textbf{Roubado (€)} & \textbf{Custo Op.} & \textbf{Distância (m)} \\
@@ -266,41 +273,45 @@ O estudo de ablação limpa revela uma conclusão crucial sobre a nossa implemen
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{h1_estrategias.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{h1_estrategias.png}
     \caption{Comparação de H1 e estudo de ablação das estratégias de coordenação.}
     \label{fig:h1}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{mapa_capturas.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{mapa_capturas.png}
     \caption{Distribuição espacial das capturas (concentração em \texttt{Sv3}, \texttt{P1}, \texttt{C7} e \texttt{B2} na estratégia original).}
     \label{fig:mapa}
 \end{figure}
 
+\FloatBarrier
 \subsection{H2: Efeito do Dinamismo das Portas e Barreiras}
 
 Variando a probabilidade de mudança das portas de $p = 0{,}00$ (estático) até $p = 0{,}30$ (com $p_{\text{barreira}} = p/5$), confirma-se H2 na estratégia original: os replaneamentos sobem de $3{,}0$ para $8{,}9$ ($+5{,}9$, $p = 4{,}9 \times 10^{-18}$), a taxa de captura desce de 89\% para 81\% ($-8\,\text{p.p.}$, $p = 2{,}2 \times 10^{-4}$) e o valor roubado aumenta de 52\,€ para 525\,€ ($p = 3{,}8 \times 10^{-8}$). Na estratégia de referência, os replaneamentos também aumentam ($4{,}2 \to 7{,}0$, $p = 3{,}5 \times 10^{-15}$), mas a taxa de captura mantém-se estagnada num patamar baixo (57\% $\to$ 55\%, $p = 0{,}4$). A estratégia original mantém uma vantagem significativa nos dois extremos ($+32\,\text{p.p.}$ em $p=0{,}00$ e $+26\,\text{p.p.}$ em $p=0{,}30$, $p < 10^{-9}$).
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{h2_dinamica.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{h2_dinamica.png}
     \caption{Impacto do dinamismo das portas na taxa de captura e no esforço de replaneamento.}
     \label{fig:h2}
 \end{figure}
 
+\FloatBarrier
 \subsection{H3: Composição e Tamanho da Frota}
 
 A Tabela~\ref{tab:h3} evidencia o compromisso entre eficácia e custo operacional em seis configurações de frota. Passar de \texttt{2 mistos} (71\%, custo 298) para a frota \texttt{base (2M+C+V)} (87\%, custo 372) traz $+16\,\text{p.p.}$ de captura ($p = 1{,}1 \times 10^{-5}$). Substituir o vigilante e o caçador por \texttt{4 mistos} atinge 99\% de captura (4\,€ roubados) com custo 462, dominando \texttt{4 caçadores} (93\%, custo 605, $p = 9{,}2 \times 10^{-14}$ face à base). Conclui-se que, neste ambiente, a capacidade de captura aliada ao custo moderado dos drones mistos oferece a melhor fronteira de Pareto.
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{Resultados de H3 por composição de frota (estratégia Original vs. Referência, 100 \emph{seeds}).}
     \label{tab:h3}
     \small
-    \begin{tabular}{lccc|ccc}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lcccccc}
         \toprule
-        & \multicolumn{3}{c|}{\textbf{Referência}} & \multicolumn{3}{c}{\textbf{Original}} \\
+        & \multicolumn{3}{c}{\textbf{Referência}} & \multicolumn{3}{c}{\textbf{Original}} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7}
         \textbf{Frota} & \textbf{Captura} & \textbf{Roub. (€)} & \textbf{Custo} & \textbf{Captura} & \textbf{Roub. (€)} & \textbf{Custo} \\
         \midrule
         misto + vigilante & 45\% & 1776 & 322 & 53\% & 1404 & 241 \\
@@ -315,11 +326,12 @@ A Tabela~\ref{tab:h3} evidencia o compromisso entre eficácia e custo operaciona
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{h3_frotas_custo_captura.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{h3_frotas_custo_captura.png}
     \caption{Compromisso entre custo operacional e taxa de captura nas seis frotas avaliadas.}
     \label{fig:h3}
 \end{figure}
 
+\FloatBarrier
 \subsection{H4: Impacto das Heurísticas no A*}
 
 Fora da simulação (300 pares aleatórios com 0 a 3 portas fechadas), confirma-se a cadeia teórica de dominância: Custo Uniforme e A* ($h=0$) expandem $14{,}1$ nós (100\% ótimos); \texttt{linha\_reta} reduz para $7{,}0$; \texttt{portas\_abertas} para $5{,}7$; e \texttt{tempo\_relaxado} para $5{,}4$ nós ($-0{,}23$ nós face a \texttt{portas\_abertas}, $p = 6{,}8 \times 10^{-7}$). A procura Gulosa expande $5{,}3$ nós, mas falha a otimalidade em 9\% dos casos (91\% ótimos). Contabilizando o pré-cálculo de Dijkstra por procura, \texttt{portas\_abertas} e \texttt{tempo\_relaxado} sobem para $35{,}7$ e $35{,}4$ nós — o que justifica o pré-cálculo único por simulação na arquitetura do motor.
@@ -328,31 +340,34 @@ Dentro da simulação, todas as heurísticas mantêm exatamente a mesma taxa de 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{h4_heuristicas.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{h4_heuristicas.png}
     \caption{Esforço computacional das heurísticas do A* fora e dentro da simulação.}
     \label{fig:h4}
 \end{figure}
 
+\FloatBarrier
 \subsection{H5: Perfis de Intruso (Ganancioso vs. Cauteloso)}
 
 Na estratégia de referência, o perfil cauteloso foge significativamente mais vezes do que o ganancioso (69\% vs. 30\%, $+1{,}2$ fugidos por missão, $p = 2{,}8 \times 10^{-17}$), mas leva muito menos valor (271\,€ por intruso fugido vs. 1527\,€; valor roubado médio por simulação de 558\,€ vs. 1374\,€, $p = 2{,}9 \times 10^{-17}$). Com a estratégia original, a cobertura otimizada dos gargalos neutraliza ambos os perfis: as taxas de captura convergem para 96\% (ganancioso) e 95\% (cauteloso), sem diferença significativa em fugas ($p = 0{,}083$) nem em valor roubado (165\,€ vs. 174\,€, $p = 0{,}32$).
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{h5_perfis.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{h5_perfis.png}
     \caption{Taxa de fuga dos perfis ganancioso e cauteloso nas estratégias de referência e original.}
     \label{fig:h5}
 \end{figure}
 
+\FloatBarrier
 \subsection{Procura Competitiva Offline: Minimax vs. Cortes Alfa-Beta}
 
 Em 25 cenários aleatórios sobre a planta do edifício (0 a 2 portas fechadas), verificou-se \textbf{100\% de equivalência de valor} entre Minimax puro e cortes Alfa-Beta em todas as profundidades testadas (Tabela~\ref{tab:mm}). A poda reduz exponencialmente o esforço de procura, alcançando $-92\%$ nós avaliados e uma aceleração de $8{,}4\times$ na profundidade 6.
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{\emph{Benchmark} offline de Minimax puro vs. cortes Alfa-Beta (25 cenários).}
     \label{tab:mm}
-    \small
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
     \begin{tabular}{cccccc}
         \toprule
         \textbf{Prof.} & \textbf{Minimax (nós)} & \textbf{Alfa-Beta (nós)} & \textbf{Redução} & \textbf{Cortes (média)} & \textbf{Tempo MM / AB (ms)} \\
@@ -366,22 +381,24 @@ Em 25 cenários aleatórios sobre a planta do edifício (0 a 2 portas fechadas),
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{minimax_offline.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{minimax_offline.png}
     \caption{Ganhos de eficiência dos cortes Alfa-Beta em função da profundidade da árvore.}
     \label{fig:mm}
 \end{figure}
 
+\FloatBarrier
 \subsection{Otimização de Postos: Meta-heurísticas e LLM (16 e 48 Avaliações)}
 
 O \emph{Hill Climbing} de maior declive com 2 reinícios avaliou 142 estados, atingindo $f_{\text{treino}} = 0{,}784$ e $f_{\text{teste}} = 0{,}808$. Com um orçamento reduzido de 16 avaliações, o \texttt{llama3.2:3b} alcançou $f_{\text{treino}} = 0{,}769$ e $f_{\text{teste}} = 0{,}800$ (0 respostas sintaticamente inválidas, mas 20 propostas repetidas que obrigaram a 8 recursos aleatórios, consumindo $392{,}9\,\text{s}$ em CPU).
 
 Na comparação justa a 16 avaliações (5 repetições com \emph{seeds} determinísticas), o LLM lidera ($0{,}769$), seguido por \emph{Hill Climbing} 1.\textsuperscript{a} escolha ($0{,}656$), Algoritmo Genético ($0{,}629$), Procura Aleatória ($0{,}547$) e \emph{Simulated Annealing} ($0{,}531$). Quando o orçamento triplica para 48 avaliações (Experiência Extra A, Tabela~\ref{tab:extra_a}), o \emph{Hill Climbing} 1.\textsuperscript{a} escolha atinge a melhor média e menor variância ($f_{\text{teste}} = 0{,}801 \pm 0{,}011$), enquanto o \emph{Simulated Annealing} (melhor $f_{\text{teste}} = 0{,}858$) e o Algoritmo Genético (melhor $f_{\text{teste}} = 0{,}853$) conseguem escapar aos ótimos locais do HC e descobrir configurações superiores em corridas individuais. Note-se que SA e AG calibram a taxa de arrefecimento e o tamanho da população ao orçamento total, explicando as pequenas diferenças na passagem pela avaliação 16 entre corridas de 16 e de 48 avaliações (\emph{Exploration vs. Exploitation}).
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{Escalabilidade das meta-heurísticas até 48 avaliações (Extra A, 5 repetições).}
     \label{tab:extra_a}
-    \small
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
     \begin{tabular}{lcccc}
         \toprule
         \textbf{Método} & \textbf{$f_{\text{treino}}$ @16} & \textbf{$f_{\text{treino}}$ @48} & \textbf{$f_{\text{teste}}$ @48} & \textbf{Melhor $f_{\text{teste}}$} \\
@@ -396,21 +413,21 @@ Na comparação justa a 16 avaliações (5 repetições com \emph{seeds} determi
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{otimizacao_postos.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{otimizacao_postos.png}
     \caption{Convergência do Hill Climbing de maior declive face à procura guiada por LLM.}
     \label{fig:otim}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{comparacao_procuras.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{comparacao_procuras.png}
     \caption{Desempenho comparativo dos cinco métodos sob orçamento fixo de 16 avaliações.}
     \label{fig:comp16}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{escalabilidade_metaheuristicas.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{escalabilidade_metaheuristicas.png}
     \caption{Curvas de convergência das meta-heurísticas até 48 avaliações face às referências HC e LLM.}
     \label{fig:extra_a}
 \end{figure}
@@ -422,7 +439,7 @@ Para diagnosticar por que razão a interceção não acrescentou captura em H1, 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth, height=0.40\textheight, keepaspectratio]{sensibilidade_comunicacao.png}
+    \includegraphics[width=0.95\textwidth, height=0.35\textheight, keepaspectratio]{sensibilidade_comunicacao.png}
     \caption{Invariância da estratégia original face ao alargamento do raio de comunicação.}
     \label{fig:extra_b}
 \end{figure}
@@ -448,10 +465,12 @@ O trabalho cumpriu integralmente os objetivos propostos, demonstrando a eficáci
 \paragraph{Limitações identificadas e trabalho futuro.}
 \begin{itemize}
     \item \textbf{Propriedade emergente dos postos em portas/barreiras:} o otimizador colocou \texttt{D1} em \texttt{P1} e \texttt{D2} em \texttt{B2}, tirando partido da regra que impede o fecho de uma porta ocupada. Em trabalho futuro, importa avaliar a restrição do espaço de postos apenas a salas e corredores, medindo o impacto na captura.
-    \item \textbf{Sensores de maior alcance e coordenação tática:} a introdução de sensores de deteção à distância (ex.: câmaras de corredor ou deteção a 1 aresta) criaria margem temporal real para a interceção antecipada e para o papel do drone vigilante.
     \item \textbf{Procura competitiva multiagente em tempo contínuo:} estender o Minimax offline para variantes com custos reais de aresta, velocidades heterogéneas e incerteza estocástica (\emph{Expectimax} ou MCTS).
     \item \textbf{Escalabilidade espacial e LLMs:} testar edifícios multipiso com centenas de nós (onde a diferença entre \texttt{tempo\_relaxado} e \texttt{linha\_reta} se amplia) e avaliar modelos locais maiores com memória explícita de estados proibidos para eliminar repetições na procura de postos.
 \end{itemize}
+
+\paragraph{Alternativa de modelação e perspetiva futura: alargamento da observabilidade dos drones.}
+Os resultados da ablação em H1 e da análise de sensibilidade à comunicação (Extra~B) mostram que, sob deteção estritamente no mesmo nó, a interceção antecipada não acrescenta ganho aos postos otimizados ($p = 1$), uma vez que os drones capazes de capturar detetam o intruso apenas no instante da captura. Uma alternativa de modelação promissora em trabalho futuro consiste em alargar o grau de observabilidade parcial apenas do lado dos drones --- dotando-os de sensores de proximidade a 1--2 arestas abertas (ou integrando sensores fixos de movimento nos corredores) --- enquanto os intrusos mantêm deteção local, em conjunto com alcance de comunicação suficiente para propagar alertas. Como principal vantagem, este regime criaria uma janela temporal real entre o avistamento e o contacto físico sem desencadear a fuga precoce dos intrusos cautelosos que ocorreria numa deteção à distância simétrica, ativando efetivamente a interceção antecipada e valorizando o papel cooperativo do drone vigilante. Optou-se por não adotar esta alteração na versão atual para manter fidelidade à formulação definida inicialmente, preservar a comparabilidade controlada de H1--H5 e evitar ajustar as regras do ambiente para forçar ganhos artificiais na ablação. Contudo, para que esta extensão represente uma melhoria real e não introduza regressões nem complexidade excessiva, terá de acautelar quatro aspetos: (i)~\emph{risco de engodo e aumento de custos}, pois alertas precoces podem atrair drones para fora de gargalos críticos (\texttt{P1}, \texttt{B2} ou \texttt{Sv3}) e abrir caminho a outros intrusos, elevando o consumo energético e o custo operacional caso não existam critérios claros sobre quando abandonar o posto; (ii)~\emph{dependência de comunicação}, exigindo maior raio $R$ ou retransmissão multi-salto para que os alertas não fiquem retidos localmente; (iii)~\emph{realismo e parametrização}, incorporando custos e probabilidades de falha nos sensores (à semelhança das estações de recarga) e re-otimizando os postos para o novo regime; e (iv)~\emph{equilíbrio experimental}, garantindo que a vantagem sensorial dos drones não anula a capacidade de distinguir comportamentos de intrusos em H5.
 
 % ======================================================================
 % 6. CÓDIGO DE CONDUTA E USO RESPONSÁVEL DE IA
@@ -465,6 +484,8 @@ Em conformidade com as diretrizes de uso responsável de ferramentas de Intelig�
 % ======================================================================
 % REFERÊNCIAS
 % ======================================================================
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
 \begin{thebibliography}{9}
     \bibitem{rn2020} S. Russell e P. Norvig, \emph{Artificial Intelligence: A Modern Approach}, 4.\textsuperscript{a} ed., Pearson, 2020.
     \bibitem{uc_ia} Equipa Docente de Inteligência Artificial, \emph{Enunciado do Trabalho Prático, Diapositivos das Aulas Teóricas e Fichas Práticas (TP1--TP9)}, Departamento de Informática, Universidade do Minho, 2026/2027.
