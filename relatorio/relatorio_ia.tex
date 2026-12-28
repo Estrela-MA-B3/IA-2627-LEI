@@ -4,6 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[portuguese]{babel}
+\addto\captionsportuguese{\renewcommand{\contentsname}{Índice}}
 \usepackage{microtype}
 \usepackage[font=small, labelfont=bf, skip=6pt]{caption}
 \usepackage{graphicx}
@@ -48,7 +49,7 @@
     \vspace{1.2cm}
     {\large Inteligência Artificial --- Ano Letivo 2026/2027 \par}
     \vspace{2.2cm}
-    {\LARGE \bfseries \color{accent} Perseguição, Interceção e Coordenação em Ambientes Dinâmicos \par}
+    {\LARGE \bfseries Perseguição, Interceção e Coordenação em Ambientes Dinâmicos \par}
     \vspace{0.6cm}
     {\large Relatório Final do Trabalho Prático \par}
     \vspace{2.5cm}
@@ -74,7 +75,6 @@
 \thispagestyle{plain}
 \phantomsection
 \section*{Avaliação pelos Pares (\texttt{DELTA})}
-\addcontentsline{toc}{section}{Avaliação pelos Pares}
 
 Em conformidade com as diretrizes da unidade curricular, apresenta-se na tabela seguinte a distribuição do parâmetro \texttt{DELTA} acordada por todos os elementos do grupo IA-GRUPO[G], verificando-se que o somatório das contribuições relativas é nulo ($\sum \text{DELTA} = 0{,}00$).
 
@@ -105,14 +105,13 @@ Em conformidade com as diretrizes da unidade curricular, apresenta-se na tabela 
 % ======================================================================
 \phantomsection
 \section*{Resumo}
-\addcontentsline{toc}{section}{Resumo}
 
 Este relatório apresenta a conceção, implementação e validação experimental de um sistema multiagente de perseguição, interceção e coordenação de drones num edifício dinâmico sujeito a intrusões. O ambiente é modelado como um grafo não dirigido com portas e barreiras que abrem e fecham estocasticamente, garantindo sempre uma rota de evacuação, estações de recarga sujeitas a indisponibilidade temporária e observabilidade estritamente local.
 
 Foram implementados e comparados sete algoritmos de procura clássica, quatro heurísticas admissíveis e consistentes (incluindo uma heurística de tempo discreto relaxado dominante), procura competitiva com Minimax e cortes Alfa-Beta em \emph{benchmark} offline, otimização offline de postos por procura local e meta-heurísticas (\emph{Hill Climbing}, \emph{Simulated Annealing} e Algoritmo Genético) e integração crítica com um modelo de linguagem local (\texttt{llama3.2:3b} via Ollama). A avaliação empírica abrange 4300 simulações emparelhadas (3700 nas hipóteses principais H1--H5 e 600 na análise de sensibilidade à comunicação), com 0 mortes de drones e 0 violações da rota de fuga. A estratégia original de postos otimizados com interceção eleva a taxa de captura de 54\% para 87\% ($p = 1{,}1 \times 10^{-12}$) e reduz o valor roubado de 1251\,€ para 199\,€, revelando o estudo de ablação que o ganho provém essencialmente do posicionamento preventivo nos gargalos do edifício.
 
-\vspace{0.5cm}
-{\small\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+{\hypersetup{linkcolor=black}\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 % ======================================================================
