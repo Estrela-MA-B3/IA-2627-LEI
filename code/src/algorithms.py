@@ -21,6 +21,7 @@ Todos recebem os mesmos parâmetros e devolvem o mesmo formato, para se poderem 
 Procura não informada: DFS, BFS, Custo Uniforme, Aprofundamento Iterativo, Bidirecional.
 Procura informada:     Gulosa (Greedy), A*.
 Heurísticas:           nula (referência), linha reta, portas abertas e tempo relaxado (dominante).
+Procura competitiva:   Minimax, Alfa-Beta, Alfa-Beta com tabela e Expectiminimax dinâmico.
 """
 
 import heapq
@@ -529,20 +530,13 @@ def _distancias_locais(grafo):
     return dist
 
 
-def minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist=None,
-                       profundidade=4, maximizador=True,
-                       fechados=frozenset(), usar_poda=True):
-    """Minimax com profundidade limitada e cortes alfa-beta (perseguição-evasão).
-
-    MAX = drone (quer capturar o intruso e afastá-lo das saídas).
-    MIN = intruso (quer fugir por uma saída e afastar-se do drone).
-    Devolve (melhor_no, valor, nos_avaliados, cortes).
-    Com usar_poda=False corre Minimax puro (para provar equivalência e medir cortes).
-    """
+def _minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist,
+                        profundidade, maximizador, fechados, usar_poda, usar_tabela):
     if dist is None:
         dist = _distancias_locais(grafo)
     saidas_set = set(saidas)
-    stats = [0, 0]   # [nos_avaliados, cortes]
+    stats = [0, 0, 0]   # [nós avaliados, cortes, acertos da tabela]
+    tabela = {}
 
     def d_entre(a, b):
         v = dist.get(a, {}).get(b, 500.0)
@@ -566,9 +560,29 @@ def minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist=None,
         stats[0] += 1
         if prof == 0 or pd == pi or pi in saidas_set:
             return None, avaliar(pd, pi, prof)
+
+        chave = (pd, pi, prof, eh_max)
+        alpha_inicial, beta_inicial = alfa, beta
+        entrada = tabela.get(chave) if usar_tabela else None
+        jogada_guardada = None
+        if entrada is not None:
+            jogada_guardada, valor_guardado, limite = entrada
+            stats[2] += 1
+            if limite == "exato":
+                return jogada_guardada, valor_guardado
+            if limite == "inferior":
+                alfa = max(alfa, valor_guardado)
+            else:
+                beta = min(beta, valor_guardado)
+            if beta <= alfa:
+                stats[1] += 1
+                return jogada_guardada, valor_guardado
+
         if eh_max:
-            # Ordenação de jogadas (mais perto do intruso primeiro) potencia os cortes
             opcoes = sorted(jogadas_validas(pd), key=lambda n: (d_entre(n, pi), n))
+            if jogada_guardada in opcoes:
+                opcoes.remove(jogada_guardada)
+                opcoes.insert(0, jogada_guardada)
             melhor_no, melhor_val = opcoes[0], -INFINITO
             for n in opcoes:
                 _, val = rec(n, pi, prof - 1, False, alfa, beta)
@@ -579,9 +593,11 @@ def minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist=None,
                     if beta <= alfa:
                         stats[1] += 1
                         break
-            return melhor_no, melhor_val
         else:
             opcoes = sorted(jogadas_validas(pi), key=lambda n: (dist_saida(n) - d_entre(pd, n), n))
+            if jogada_guardada in opcoes:
+                opcoes.remove(jogada_guardada)
+                opcoes.insert(0, jogada_guardada)
             melhor_no, melhor_val = opcoes[0], INFINITO
             for n in opcoes:
                 _, val = rec(pd, n, prof - 1, True, alfa, beta)
@@ -592,7 +608,172 @@ def minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist=None,
                     if beta <= alfa:
                         stats[1] += 1
                         break
-            return melhor_no, melhor_val
+        if usar_tabela:
+            if melhor_val <= alpha_inicial:
+                limite = "superior"
+            elif melhor_val >= beta_inicial:
+                limite = "inferior"
+            else:
+                limite = "exato"
+            tabela[chave] = (melhor_no, melhor_val, limite)
+        return melhor_no, melhor_val
 
     jogada, valor = rec(pos_drone, pos_intruso, profundidade, maximizador, -INFINITO, INFINITO)
-    return jogada, valor, stats[0], stats[1]
+    return jogada, valor, *stats
+
+
+def minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist=None,
+                       profundidade=4, maximizador=True,
+                       fechados=frozenset(), usar_poda=True):
+    """Minimax clássico com cortes alfa-beta e ordenação geométrica básica.
+
+    Devolve (melhor_no, valor, nós_avaliados, cortes). Com usar_poda=False corre
+    Minimax puro, para provar equivalência e medir os cortes.
+    """
+    return _minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist,
+                               profundidade, maximizador, fechados, usar_poda, False)[:4]
+
+
+def minimax_alpha_beta_tt(grafo, pos_drone, pos_intruso, saidas, dist=None,
+                          profundidade=4, maximizador=True, fechados=frozenset()):
+    """Alfa-beta com tabela de transposições e melhor jogada guardada primeiro.
+
+    Devolve (melhor_no, valor, nós_avaliados, cortes, acertos_tabela). A tabela é
+    local à procura e guarda limites exatos/inferiores/superiores para reutilizar
+    estados alcançados por ordens de jogadas diferentes.
+    """
+    return _minimax_alpha_beta(grafo, pos_drone, pos_intruso, saidas, dist,
+                               profundidade, maximizador, fechados, True, True)
+
+
+def expectiminimax_dinamico(grafo, pos_drone, pos_intruso, saidas, dist=None,
+                            profundidade=2, maximizador=True, fechados=frozenset(),
+                            prob_mudar_porta=0.10, prob_mudar_barreira=0.02):
+    """Expectiminimax offline com atualizações independentes e probabilísticas das portas.
+
+    Entre decisões alternadas, cada porta/barreira não ocupada pode alternar o estado
+    de forma independente. Enumeram-se exatamente os resultados possíveis; cada fecho
+    que eliminaria todas as rotas dos nós acessíveis até uma saída é revertido (a
+    salvaguarda do simulador).
+
+    Devolve (melhor_no, valor_esperado, nós_avaliados, estados_de_sorte). A procura é
+    exponencial no número de portas/barreiras, pelo que se recomenda profundidade 2–3
+    e mapas pequenos para os benchmarks offline.
+    """
+    if profundidade < 0:
+        raise ValueError("A profundidade não pode ser negativa")
+    if not 0 <= prob_mudar_porta <= 1 or not 0 <= prob_mudar_barreira <= 1:
+        raise ValueError("As probabilidades de mudança têm de estar entre 0 e 1")
+    if not saidas:
+        raise ValueError("Expectiminimax requer pelo menos uma saída")
+
+    saidas_set = set(saidas)
+    portas = sorted(n.id for n in grafo.nos.values() if n.abre_e_fecha())
+    if not set(fechados) <= set(portas):
+        raise ValueError("`fechados` contém nós que não são portas ou barreiras")
+    probabilidades = {
+        p: (prob_mudar_barreira if grafo.nos[p].tipo == "barreira" else prob_mudar_porta)
+        for p in portas
+    }
+    if dist is None:
+        dist = _distancias_locais(grafo)
+    stats = [0, 0]   # [nós avaliados, estados de sorte expandidos]
+    cache_sorte = {}
+
+    def d_entre(a, b):
+        valor = dist.get(a, {}).get(b, 500.0)
+        return 500.0 if valor == INFINITO else float(valor)
+
+    def dist_saida(no):
+        return min((d_entre(no, s) for s in saidas_set), default=500.0)
+
+    def avaliar(pd, pi, prof):
+        if pd == pi:
+            return 1000.0 + prof
+        if pi in saidas_set:
+            return -1000.0 - prof
+        return dist_saida(pi) - 1.5 * d_entre(pd, pi)
+
+    def tem_rota_para_saidas(fechados_estado):
+        alcancaveis = set(saidas_set) - set(fechados_estado)
+        pilha = list(alcancaveis)
+        while pilha:
+            no = pilha.pop()
+            for vizinho, _ in grafo.vizinhos(no):
+                if vizinho not in fechados_estado and vizinho not in alcancaveis:
+                    alcancaveis.add(vizinho)
+                    pilha.append(vizinho)
+        return all(n in alcancaveis for n in grafo.nos if n not in fechados_estado)
+
+    def estados_apos_mudancas(fechados_estado, pd, pi):
+        chave = (fechados_estado, pd, pi)
+        if chave in cache_sorte:
+            return cache_sorte[chave]
+
+        ocupados = {pd, pi}
+        resultados = {}
+
+        def enumerar(indice, estado, probabilidade):
+            if indice == len(portas):
+                resultados[estado] = resultados.get(estado, 0.0) + probabilidade
+                return
+
+            porta = portas[indice]
+            chance = 0.0 if porta in ocupados else probabilidades[porta]
+            enumerar(indice + 1, estado, probabilidade * (1.0 - chance))
+            if chance:
+                novo = set(estado)
+                if porta in novo:
+                    novo.remove(porta)
+                else:
+                    novo.add(porta)
+                novo_estado = frozenset(novo)
+                if not tem_rota_para_saidas(novo_estado):
+                    novo_estado = estado
+                enumerar(indice + 1, novo_estado, probabilidade * chance)
+
+        enumerar(0, fechados_estado, 1.0)
+        saida = tuple(sorted(resultados.items(), key=lambda item: tuple(sorted(item[0]))))
+        cache_sorte[chave] = saida
+        return saida
+
+    def jogadas_validas(no, fechados_estado):
+        vizinhos = [v for v, _ in grafo.vizinhos(no) if v not in fechados_estado]
+        return sorted(vizinhos) + [no]
+
+    def valor_esperado(pd, pi, prof, eh_max, fechados_estado):
+        if prof <= 1 or pd == pi or pi in saidas_set:
+            return rec(pd, pi, prof - 1, not eh_max, fechados_estado)
+        estados = estados_apos_mudancas(fechados_estado, pd, pi)
+        stats[1] += len(estados)
+        return sum(probabilidade * rec(pd, pi, prof - 1, not eh_max, estado)
+                   for estado, probabilidade in estados)
+
+    def rec(pd, pi, prof, eh_max, fechados_estado):
+        stats[0] += 1
+        if prof == 0 or pd == pi or pi in saidas_set:
+            return avaliar(pd, pi, prof)
+        posicao = pd if eh_max else pi
+        opcoes = jogadas_validas(posicao, fechados_estado)
+        melhor_val = -INFINITO if eh_max else INFINITO
+        melhor_no = opcoes[0]
+        for no in opcoes:
+            novo_pd, novo_pi = (no, pi) if eh_max else (pd, no)
+            valor = valor_esperado(novo_pd, novo_pi, prof, eh_max, fechados_estado)
+            if (eh_max and valor > melhor_val) or (not eh_max and valor < melhor_val):
+                melhor_no, melhor_val = no, valor
+        return melhor_val
+
+    if profundidade == 0:
+        return None, avaliar(pos_drone, pos_intruso, 0), 1, 0
+
+    # A jogada escolhida na raiz tem de ser devolvida juntamente com a sua expectativa.
+    opcoes = jogadas_validas(pos_drone if maximizador else pos_intruso, frozenset(fechados))
+    melhor_no = opcoes[0]
+    melhor_val = -INFINITO if maximizador else INFINITO
+    for no in opcoes:
+        pd, pi = (no, pos_intruso) if maximizador else (pos_drone, no)
+        valor = valor_esperado(pd, pi, profundidade, maximizador, frozenset(fechados))
+        if (maximizador and valor > melhor_val) or (not maximizador and valor < melhor_val):
+            melhor_no, melhor_val = no, valor
+    return melhor_no, melhor_val, stats[0], stats[1]

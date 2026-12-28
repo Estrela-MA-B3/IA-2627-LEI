@@ -295,9 +295,14 @@ def minimax_offline(mm):
         return
     profs = sorted({int(r["profundidade"]) for r in mm})
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.5, 3.5))
-    cores_m = {"Minimax": COR["Referência"], "Alfa-Beta": COR["extra"]}
+    cores_m = {
+        "Minimax": COR["Referência"],
+        "Alfa-Beta": COR["extra"],
+        "Alfa-Beta TT": "#c45a9a",
+    }
+    algoritmos = [alg for alg in cores_m if any(r["algoritmo"] == alg for r in mm)]
     medias_nos = {}
-    for alg in ("Minimax", "Alfa-Beta"):
+    for alg in algoritmos:
         nos = [statistics.mean(r["nos_avaliados"] for r in mm if int(r["profundidade"]) == p and r["algoritmo"] == alg)
                for p in profs]
         tms = [statistics.mean(r["tempo_ms"] for r in mm if int(r["profundidade"]) == p and r["algoritmo"] == alg)
@@ -306,9 +311,14 @@ def minimax_offline(mm):
         a1.plot(profs, nos, marker="o", color=cores_m[alg], label=alg)
         a2.plot(profs, tms, marker="o", color=cores_m[alg], label=alg)
     for i, p in enumerate(profs):
-        red = 1.0 - medias_nos["Alfa-Beta"][i] / max(1e-9, medias_nos["Minimax"][i])
-        a1.annotate(f"-{red:.0%}", (p, medias_nos["Alfa-Beta"][i]), xytext=(0, -14),
-                    textcoords="offset points", ha="center", fontsize=8.5, color=COR["extra"])
+        if "Minimax" not in medias_nos:
+            continue
+        for alg in ("Alfa-Beta", "Alfa-Beta TT"):
+            if alg not in medias_nos:
+                continue
+            red = 1.0 - medias_nos[alg][i] / max(1e-9, medias_nos["Minimax"][i])
+            a1.annotate(f"-{red:.0%}", (p, medias_nos[alg][i]), xytext=(0, -14),
+                        textcoords="offset points", ha="center", fontsize=8.5, color=cores_m[alg])
     a1.set_yscale("log")
     a1.set_ylim(bottom=5)
     a2.set_yscale("log")
@@ -318,7 +328,7 @@ def minimax_offline(mm):
         ax.set_xticks(profs)
         ax.set_xlabel("profundidade máxima da árvore")
         ax.legend(loc="upper left")
-    fig.suptitle("Procura competitiva: Minimax puro vs. cortes Alfa-Beta (teste offline)",
+    fig.suptitle("Procura competitiva: Minimax, Alfa-Beta e tabela de transposições (offline)",
                  x=0.01, ha="left", color=TEXTO, fontsize=12, fontweight="bold")
     guardar(fig, "minimax_offline.png")
 

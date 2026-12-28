@@ -669,8 +669,9 @@ def testar_llm():
 
 
 def testar_minimax():
-    from algorithms import minimax_alpha_beta
-    titulo("7. PROCURA COMPETITIVA (MINIMAX E ALFA-BETA)")
+    from algorithms import (minimax_alpha_beta, minimax_alpha_beta_tt,
+                            expectiminimax_dinamico)
+    titulo("7. PROCURA COMPETITIVA (MINIMAX, ALFA-BETA E EXPECTIMINIMAX)")
     g = Grafo.carregar(MAPA_EDIFICIO)
     saidas = g.nos_do_tipo(ENTRADA_SAIDA)
     v = []
@@ -699,6 +700,28 @@ def testar_minimax():
     # Respeita portas conhecidas como fechadas (F̂)
     jog_f, _, _, _ = minimax_alpha_beta(g, "C4", "C5", saidas, profundidade=3, fechados={"B1"})
     v.append(("respeita F̂: nunca escolhe uma porta conhecida como fechada", jog_f != "B1"))
+
+    # A tabela de transposições mantém o valor ótimo e reutiliza estados em mapas cíclicos.
+    g_aneis = Grafo.carregar(MAPA_ANEIS)
+    saidas_aneis = g_aneis.nos_do_tipo(ENTRADA_SAIDA)
+    base = minimax_alpha_beta(g_aneis, "Ses1", "Sv2", saidas_aneis, profundidade=6)
+    tt = minimax_alpha_beta_tt(g_aneis, "Ses1", "Sv2", saidas_aneis, profundidade=6)
+    v.append(("Alfa-Beta + tabela: mesmo valor e reutiliza estados",
+              math.isclose(base[1], tt[1]) and tt[4] > 0 and tt[2] <= base[2]))
+
+    # Com portas estáticas (p=0), Expectiminimax reduz-se ao valor do Minimax.
+    base = minimax_alpha_beta(g, "Ses1", "Sv1", saidas, profundidade=2)
+    estatico = expectiminimax_dinamico(
+        g, "Ses1", "Sv1", saidas, profundidade=2,
+        prob_mudar_porta=0, prob_mudar_barreira=0)
+    v.append(("Expectiminimax com p=0 equivale ao Minimax", math.isclose(base[1], estatico[1])))
+
+    # Com portas dinâmicas, a procura avalia estados de sorte e devolve valor finito.
+    dinamico = expectiminimax_dinamico(
+        g, "Ses1", "Sv1", saidas, profundidade=2,
+        prob_mudar_porta=0.1, prob_mudar_barreira=0.02)
+    v.append(("Expectiminimax dinâmico expande resultados de portas e avalia expectativa",
+              math.isfinite(dinamico[1]) and dinamico[3] > 0))
 
     for nome, ok in v:
         print(f"  [{'OK' if ok else 'FALHOU'}] {nome}")

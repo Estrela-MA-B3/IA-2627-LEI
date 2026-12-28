@@ -6,7 +6,7 @@ Um simulador em que uma frota de **drones** tenta capturar **intrusos** dentro d
 edifício cujas **portas e barreiras abrem e fecham** ao longo do tempo. Os drones
 planeiam rotas com algoritmos de procura (DFS, BFS, Custo Uniforme, A\*, ...),
 comunicam entre si e voltam a planear quando o edifício muda; o projeto inclui ainda
-procura competitiva (Minimax com cortes Alfa-Beta em benchmark e na evasão), otimização
+procura competitiva (Minimax/Alfa-Beta na evasão e variantes avaliadas offline), otimização
 de postos (Hill Climbing, Simulated Annealing e Algoritmo Genético) e integração crítica
 com LLM local (Ollama).
 
@@ -25,7 +25,7 @@ com LLM local (Ollama).
 code/
 ├── src/
 │   ├── grafo.py                # o edifício como grafo (nós, arestas, portas)
-│   ├── algorithms.py           # procura clássica, 4 heurísticas e Minimax com cortes Alfa-Beta
+│   ├── algorithms.py           # procura clássica, heurísticas e procura competitiva
 │   ├── agentes.py              # drones (vigilante, caçador, misto) e intrusos (ganancioso, cauteloso)
 │   ├── simulador.py            # motor da simulação, pulso a pulso (+ estratégia de referência)
 │   ├── estrategias.py          # estratégias de coordenação (original e variantes de ablação)
@@ -34,7 +34,7 @@ code/
 │   ├── llm.py                  # cliente do Ollama (JSON estruturado, temperatura 0, num_ctx, cache) e prompts
 │   ├── otimizar_postos_llm.py  # procura de postos guiada pelo LLM e análise preliminar (--analisar / --so-analisar)
 │   ├── comparar_procuras.py    # comparação justa (16 avaliações): LLM, Aleatória, HC 1.ª escolha, SA e AG
-│   ├── experiencias.py         # H1–H5 + heurísticas offline + Minimax offline: 3700 simulações, CSV e estatística
+│   ├── experiencias.py         # H1–H5 + heurísticas e algoritmos competitivos offline: CSV e estatística
 │   ├── experiencias_extra.py   # experiências complementares: escalabilidade (48 aval.) e raio de comunicação (0–100 m)
 │   ├── graficos.py             # gráficos PNG a partir dos CSV
 │   ├── visual.py               # interface no terminal (mapa, painéis, cores)
@@ -51,7 +51,7 @@ code/
 │   ├── simulacoes.csv, intrusos.csv, heuristicas.csv, minimax_offline.csv
 │   ├── historico_otimizacao.csv, comparacao_procuras.csv
 │   ├── escalabilidade_metaheuristicas.csv, sensibilidade_comunicacao.csv
-│   ├── resumo_experiencias.md          # H1–H5 e Minimax offline (IC 95% e Wilcoxon)
+│   ├── resumo_experiencias.md          # H1–H5 e benchmarks competitivos offline
 │   ├── resumo_experiencias_extra.md    # escalabilidade das meta-heurísticas e raio de comunicação
 │   ├── analise_llm.md                  # análise gerada pelo llama3.2:3b (para verificação crítica)
 │   └── graficos/                       # 11 gráficos PNG para o relatório
@@ -138,8 +138,17 @@ meta-heurísticas (Simulated Annealing e Algoritmo Genético).
 
 - **Procura clássica:** DFS, BFS, Custo Uniforme, Aprofundamento Iterativo, Bidirecional, Gulosa e A\*.
 - **Heurísticas admissíveis/consistentes:** `nula` (referência), `linha_reta`, `portas_abertas` (distância relaxada) e `tempo_relaxado` (tempo discreto relaxado em pulsos, dominante sobre `portas_abertas`).
-- **Procura competitiva:** Minimax e Minimax com cortes Alfa-Beta (equivalência de valor 100% verificada); a fuga também usa Minimax para escolher movimentos evasivos perante drones próximos.
+- **Procura competitiva:** Minimax e Alfa-Beta são a referência; Alfa-Beta com tabela de transposições/move ordering e Expectiminimax com portas dinâmicas são comparados apenas offline. A simulação continua a usar Minimax com Alfa-Beta na evasão.
 - **Procura local e meta-heurísticas:** Hill Climbing (maior declive e 1.ª escolha), Simulated Annealing e Algoritmo Genético (seleção por torneio, cruzamento sem duplicados, mutação e elitismo).
+
+O Alfa-Beta existente já ordenava as jogadas por uma heurística geométrica simples. A
+variante `minimax_alpha_beta_tt` acrescenta uma tabela de transposições com limites
+alfa-beta e tenta primeiro a melhor jogada guardada. `expectiminimax_dinamico` avalia
+alterações independentes de portas e barreiras com probabilidades próprias, rejeitando
+estados que violem a garantia de rota de evacuação. Como enumera combinações de estados
+das portas, o Expectiminimax é medido à profundidade 2 no mapa pequeno `mapa_teste`;
+Minimax, Alfa-Beta e Alfa-Beta TT são comparados em estados emparelhados no mapa do
+edifício. Ambos os algoritmos novos permanecem fora da simulação ao vivo.
 
 ### Estratégias de coordenação
 
@@ -188,7 +197,7 @@ python3 src/experiencias_extra.py    # experiências complementares A (48 aval.)
 | H3 — composição e tamanho da frota: compromisso entre captura e custo operacional | `h3_frotas_custo_captura.png` |
 | H4 — heurísticas do A\* (`nula`, `linha_reta`, `portas_abertas`, `tempo_relaxado`) dentro e fora da simulação | `h4_heuristicas.png` |
 | H5 — perfis de intruso (`ganancioso` vs. `cauteloso`) | `h5_perfis.png` |
-| Procura competitiva offline: Minimax puro vs. cortes Alfa-Beta (profundidades 2, 4 e 6) | `minimax_offline.png` |
+| Procura competitiva offline: Minimax, Alfa-Beta, tabela de transposições e Expectiminimax com portas dinâmicas | `minimax_offline.png` e `resumo_experiencias.md` |
 | Distribuição espacial das capturas no edifício | `mapa_capturas.png` |
 | Evolução da procura de postos: Hill Climbing vs. LLM | `otimizacao_postos.png` |
 | Comparação justa (16 avaliações): LLM, Aleatória, HC (1.ª escolha), SA e AG | `comparacao_procuras.png` |

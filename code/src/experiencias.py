@@ -166,8 +166,9 @@ def experiencia_heuristicas(n_casos=300, seed=7):
 
 
 def experiencia_minimax(n_casos=25, profundidades=(2, 4, 6), seed=7):
-    """Experiência offline: Minimax puro vs. Alfa-Beta por profundidade (justifica prof=4)."""
-    from algorithms import minimax_alpha_beta
+    """Compara os métodos estáticos em estados emparelhados e o Expectiminimax num mapa pequeno."""
+    from algorithms import (minimax_alpha_beta, minimax_alpha_beta_tt,
+                            expectiminimax_dinamico)
     g = Grafo.carregar(MAPA)
     sim = Simulacao(Grafo.carregar(MAPA), Config(drones=[], intrusos=[]), seed=0)
     saidas = sim.saidas
@@ -187,13 +188,44 @@ def experiencia_minimax(n_casos=25, profundidades=(2, 4, 6), seed=7):
             _, v_ab, n_ab, c_ab = minimax_alpha_beta(g, pd, pi, saidas, sim._dist,
                                                      profundidade=prof, fechados=fechados, usar_poda=True)
             ms_ab = (time.perf_counter() - t1) * 1000
+            t2 = time.perf_counter()
+            _, v_tt, n_tt, c_tt, hits_tt = minimax_alpha_beta_tt(
+                g, pd, pi, saidas, sim._dist, profundidade=prof, fechados=fechados)
+            ms_tt = (time.perf_counter() - t2) * 1000
             equiv = int(math.isclose(v_mm, v_ab, abs_tol=1e-6))
-            linhas.append({"caso": caso, "profundidade": prof, "algoritmo": "Minimax",
-                           "nos_avaliados": n_mm, "cortes": 0, "tempo_ms": round(ms_mm, 4),
-                           "equivalente": equiv})
-            linhas.append({"caso": caso, "profundidade": prof, "algoritmo": "Alfa-Beta",
-                           "nos_avaliados": n_ab, "cortes": c_ab, "tempo_ms": round(ms_ab, 4),
-                           "equivalente": equiv})
+            linhas.append({"caso": caso, "mapa": g.nome, "profundidade": prof, "algoritmo": "Minimax",
+                           "nos_avaliados": n_mm, "cortes": 0, "hits_tabela": 0,
+                           "estados_sorte": 0, "tempo_ms": round(ms_mm, 4),
+                           "equivalente": equiv, "valor_esperado": ""})
+            linhas.append({"caso": caso, "mapa": g.nome, "profundidade": prof, "algoritmo": "Alfa-Beta",
+                           "nos_avaliados": n_ab, "cortes": c_ab, "hits_tabela": 0,
+                           "estados_sorte": 0, "tempo_ms": round(ms_ab, 4),
+                           "equivalente": equiv, "valor_esperado": ""})
+            linhas.append({"caso": caso, "mapa": g.nome, "profundidade": prof, "algoritmo": "Alfa-Beta TT",
+                           "nos_avaliados": n_tt, "cortes": c_tt, "hits_tabela": hits_tt,
+                           "estados_sorte": 0, "tempo_ms": round(ms_tt, 4),
+                           "equivalente": int(math.isclose(v_mm, v_tt, abs_tol=1e-6)),
+                           "valor_esperado": ""})
+
+    mapa_expecti = os.path.join(AQUI, "..", "mapas", "mapa_teste.json")
+    g_ex = Grafo.carregar(mapa_expecti)
+    sim_ex = Simulacao(Grafo.carregar(mapa_expecti), Config(drones=[], intrusos=[]), seed=0)
+    rng_ex = random.Random(seed + 1)
+    portas_ex = sorted(g_ex.portas_e_barreiras())
+    for caso in range(min(n_casos, 10)):
+        fechados_ex = frozenset(rng_ex.sample(portas_ex, rng_ex.randint(0, 1)))
+        livres_ex = [n for n in sorted(g_ex.nos) if n not in fechados_ex]
+        pd_ex, pi_ex = rng_ex.sample(livres_ex, 2)
+        t0 = time.perf_counter()
+        _, valor_esperado, n_ex, estados_sorte = expectiminimax_dinamico(
+            g_ex, pd_ex, pi_ex, sim_ex.saidas, profundidade=2, fechados=fechados_ex,
+            prob_mudar_porta=0.10, prob_mudar_barreira=0.02)
+        ms_ex = (time.perf_counter() - t0) * 1000
+        linhas.append({"caso": caso, "mapa": g_ex.nome, "profundidade": 2,
+                       "algoritmo": "Expectiminimax", "nos_avaliados": n_ex,
+                       "cortes": 0, "hits_tabela": 0, "estados_sorte": estados_sorte,
+                       "tempo_ms": round(ms_ex, 4), "equivalente": "",
+                       "valor_esperado": round(valor_esperado, 6)})
     return linhas
 
 
@@ -394,6 +426,42 @@ def escrever_resumo(sims, intrusos, heur, caminho, mm=None):
             L.append(f"| {prof} | {n_mm:.1f} | {n_ab:.1f} | -{red:.0%} | {cortes:.1f} | "
                      f"{t_mm:.2f} | {t_ab:.2f} | {eq:.0%} |")
         L.append("")
+
+        linhas_tt = [r for r in mm if r["algoritmo"] == "Alfa-Beta TT"]
+        if linhas_tt:
+            L += ["### Tabela de transposições e move ordering", "",
+                  "| Profundidade | Alfa-Beta (nós) | Alfa-Beta TT (nós) | Redução vs. AB | Hits na tabela | Tempo TT (ms) | Valor equivalente |",
+                  "|---|---:|---:|---:|---:|---:|---:|"]
+            for prof in sorted({int(r["profundidade"]) for r in linhas_tt}):
+                r_ab = [r for r in mm if int(r["profundidade"]) == prof and r["algoritmo"] == "Alfa-Beta"]
+                r_tt = [r for r in linhas_tt if int(r["profundidade"]) == prof]
+                if not r_ab or not r_tt:
+                    continue
+                n_ab = statistics.mean(r["nos_avaliados"] for r in r_ab)
+                n_tt = statistics.mean(r["nos_avaliados"] for r in r_tt)
+                hits = statistics.mean(r.get("hits_tabela", 0) for r in r_tt)
+                tempo = statistics.mean(r["tempo_ms"] for r in r_tt)
+                eq = sum(r["equivalente"] for r in r_tt) / len(r_tt)
+                L.append(f"| {prof} | {n_ab:.1f} | {n_tt:.1f} | "
+                         f"-{(1.0 - n_tt / n_ab):.0%} | {hits:.1f} | {tempo:.2f} | {eq:.0%} |")
+            L.append("")
+
+        linhas_ex = [r for r in mm if r["algoritmo"] == "Expectiminimax"]
+        if linhas_ex:
+            L += ["### Expectiminimax com portas dinâmicas", "",
+                  f"Benchmark de profundidade 2 no mapa `{linhas_ex[0]['mapa']}`. "
+                  "Os valores são expectativas sob probabilidades independentes de mudança por porta; "
+                  "não são diretamente comparáveis ao valor Minimax com portas estáticas.", "",
+                  "| Profundidade | Nós de decisão | Estados de sorte | Tempo médio (ms) | Valor esperado médio |",
+                  "|---:|---:|---:|---:|---:|"]
+            for prof in sorted({int(r["profundidade"]) for r in linhas_ex}):
+                r_ex = [r for r in linhas_ex if int(r["profundidade"]) == prof]
+                valor = statistics.mean(float(r["valor_esperado"]) for r in r_ex)
+                nos_ex = statistics.mean(r["nos_avaliados"] for r in r_ex)
+                sorte = statistics.mean(r["estados_sorte"] for r in r_ex)
+                tempo = statistics.mean(r["tempo_ms"] for r in r_ex)
+                L.append(f"| {prof} | {nos_ex:.1f} | {sorte:.1f} | {tempo:.2f} | {valor:.3f} |")
+            L.append("")
     with open(caminho, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 
