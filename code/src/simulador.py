@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from agentes import (Drone, Intruso, MapaConhecido,
                      TIPOS_DRONE, PERFIS_INTRUSO, VELOCIDADES_INTRUSO)
 from algorithms import (a_star_search, uniform_cost_search, heuristica_portas_abertas,
-                        consumo_bateria, INFINITO)
+                        consumo_bateria, minimax_alpha_beta, INFINITO)
 from grafo import PORTA, SALA_BENS, ENTRADA_SAIDA, ESTACAO_RECARGA
 
 
@@ -38,6 +38,7 @@ class Config:
     limiar_recarga: int = 15                 # %
     reserva_bateria: int = 5                 # % de folga na decisão de recarregar (imprevistos pelo caminho)
     raio_comunicacao: float = 15.0           # metros, medidos no grafo
+    raio_deteccao_intruso: float = 12.0      # metros, medidos no grafo
     validade_info: int = 20                  # T_v: pulsos até uma porta "fechada" voltar a contar como aberta
     # Bateria: 1% por pulso a mover-se e 1% a cada 3 pulsos parado. Com estes valores um drone
     # que se mova sempre chega aos 15% por volta do pulso 85, e a recarga entra em jogo
@@ -83,6 +84,7 @@ class Simulacao:
         self.g = grafo
         self.cfg = config or Config()
         self.estrategia = estrategia or EstrategiaPerseguicaoDireta()
+        self.seed = seed
         self.rng = random.Random(seed)
         self.verbose = verbose
         self.pulso = 0
@@ -173,6 +175,7 @@ class Simulacao:
         # Uma porta não fecha com alguém lá dentro (ou a sair dela). Quem vai a caminho
         # de uma porta pode encontrá-la fechada quando chega, e tem de voltar para trás.
         ocupados = {a.no for a in self._agentes_ativos()}
+        alteracoes_topologia = []
         for p in self.portas:
             no = self.g.nos[p]
             prob = self.cfg.prob_mudar_porta if no.tipo == PORTA else self.cfg.prob_mudar_barreira
@@ -180,10 +183,16 @@ class Simulacao:
                 continue
             if not no.aberto:
                 self.g.definir_aberto(p, True)
+                alteracoes_topologia.append(f"{p} abre")
             elif p not in ocupados:               # não se fecha uma porta com alguém lá dentro
                 self.g.definir_aberto(p, False)
                 if not self._existe_rota_de_fuga():
                     self.g.definir_aberto(p, True)   # garantia: há sempre caminho até uma saída
+                else:
+                    alteracoes_topologia.append(f"{p} fecha")
+
+        if alteracoes_topologia:
+            self.log("topologia: " + ", ".join(alteracoes_topologia), "topologia")
 
         for e in self.estacoes:
             if e in self.indisponivel:
@@ -241,6 +250,12 @@ class Simulacao:
             self._avancar(i)
             return
 
+        ameacas = self._drones_visiveis(i)
+        if i.perfil.foge_ao_ver_drone and ameacas and not i.a_fugir:
+            i.a_fugir = True
+            i.plano = []
+            self.log(f"{i.id} deteta {ameacas[0][1]} a curta distância e foge", "avistamento")
+
         # Atualiza o valor observado no nó atual (evita ficar preso se outro intruso já o roubou)
         if i.no in i.valores_vistos:
             i.valores_vistos[i.no] = self.g.nos[i.no].valor
@@ -291,7 +306,21 @@ class Simulacao:
             return melhor
 
         if i.a_fugir:
-            return mais_proximo([s for s in self.saidas if s in i.conhecidos])
+            saidas_conhecidas = [s for s in self.saidas if s in i.conhecidos]
+            ameacas = [t for t in self._drones_visiveis(i) if t[2].no in i.conhecidos]
+            if saidas_conhecidas and ameacas:
+                _, _, drone = ameacas[0]
+                proximo, _, _, _ = minimax_alpha_beta(
+                    mapa, drone.no, i.no, saidas_conhecidas,
+                    profundidade=4, maximizador=False, fechados=fechados)
+                if proximo in mapa.nos and proximo != i.no and mapa.acessivel(proximo, fechados):
+                    i.acao = f"evasão Minimax → {proximo}"
+                    return proximo
+            if saidas_conhecidas:
+                return mais_proximo(saidas_conhecidas)
+            fronteira = [n for n in sorted(i.conhecidos)
+                         if n not in i.visitados and self.g.acessivel(n, fechados)]
+            return mais_proximo(fronteira)
         # sorted(): os conjuntos não têm ordem fixa; ordenar torna as simulações reprodutíveis
         # Só as salas onde VIU bens (o valor atual de uma sala longe não está à vista)
         salas = [n for n, valor in sorted(i.valores_vistos.items()) if valor > 0]
@@ -303,6 +332,15 @@ class Simulacao:
             i.a_fugir = True
             return mais_proximo([s for s in self.saidas if s in i.conhecidos])
         return alvo
+
+    def _drones_visiveis(self, intruso):
+        """Drones a curta distância, ordenados pela proximidade no grafo."""
+        return sorted(
+            (self._dist[intruso.no][d.no], d.id, d)
+            for d in self.drones
+            if d.vivo and not d.em_transito()
+            and self._dist[intruso.no][d.no] <= self.cfg.raio_deteccao_intruso
+        )
 
     # ------------------------------------------------------------------
     # Movimento (comum a drones e intrusos)

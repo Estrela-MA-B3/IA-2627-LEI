@@ -35,7 +35,8 @@ ESTILO_EVENTO = {
     # tipo: (símbolo, cor). Só símbolos com 1 coluna de largura (o ⚡ ocupa 2 e desalinhava).
     "entrada": ("»", "amarelo"), "roubo": ("€", "amarelo"), "fuga": ("✗", "vermelho"),
     "captura": ("✓", "verde"), "avistamento": ("◉", "ciano"), "recarga": ("↻", "azul"),
-    "morte": ("✝", "vermelho"), "estacao": ("!", "cinza"), "info": ("·", "cinza"),
+    "morte": ("✝", "vermelho"), "estacao": ("!", "cinza"),
+    "topologia": ("↕", "ciano"), "info": ("·", "cinza"),
 }
 
 EVENTOS_NO_PAINEL = 8   # quantos eventos (os mais recentes) cabem no painel da animação
@@ -158,7 +159,8 @@ class Visualizador:
         progresso = self._barra(s.pulso, s.cfg.max_pulsos, 24, "ciano")
         titulo = self.c("OMNIGUARD", "negrito") + self.c("  ·  simulação de interceção", "cinza")
         tempo = self.c("pulso ", "cinza") + self.c(f"{s.pulso:>3}", "negrito") + self.c(f" / {s.cfg.max_pulsos}", "cinza")
-        return ["", "  " + titulo + "      " + tempo + "  " + progresso]
+        contexto = self.c(f"  {s.g.nome} · {s.estrategia.nome} · seed {s.seed}", "cinza")
+        return ["", "  " + titulo + "      " + tempo + "  " + progresso, contexto]
 
     # ---------------- mapa ----------------
     def _mapa(self):
@@ -320,7 +322,8 @@ class Visualizador:
                 linhas.append(base + self.c(f"✗ fugiu pela {self.nome(i.no)} com {i.q:g} €", "vermelho"))
             else:
                 q = self.c(f"{i.q:>5g} €", "amarelo" if i.q else "cinza")
-                linhas.append(base + f"{onde:<17}" + q + "  " + self.c(i.acao or "entra", "branco"))
+                linhas.append(base + f"{onde:<17}" + q + "  "
+                              + self.c(self.traduzir(i.acao or "entra"), "branco"))
         linhas.append("")
 
         # Portas fechadas

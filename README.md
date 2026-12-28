@@ -6,7 +6,7 @@ Um simulador em que uma frota de **drones** tenta capturar **intrusos** dentro d
 edifício cujas **portas e barreiras abrem e fecham** ao longo do tempo. Os drones
 planeiam rotas com algoritmos de procura (DFS, BFS, Custo Uniforme, A\*, ...),
 comunicam entre si e voltam a planear quando o edifício muda; o projeto inclui ainda
-procura competitiva (Minimax com cortes Alfa-Beta em *benchmark* offline), otimização
+procura competitiva (Minimax com cortes Alfa-Beta em benchmark e na evasão), otimização
 de postos (Hill Climbing, Simulated Annealing e Algoritmo Genético) e integração crítica
 com LLM local (Ollama).
 
@@ -42,6 +42,7 @@ code/
 │   └── teste_algoritmos.py     # testes unitários, regressão e comparação dos algoritmos
 ├── mapas/
 │   ├── mapa_edificio.json      # edifício com 30 nós e coordenadas (por omissão)
+│   ├── mapa_aneis.json         # malha com ciclos, ligações cruzadas e saídas alternativas
 │   ├── mapa_teste.json         # mapa pequeno, usado nos testes
 │   └── mapa_armadilhas.json    # mapa que mostra quando os algoritmos não ótimos falham
 ├── resultados/
@@ -73,11 +74,24 @@ python3 src/correr_simulacao.py --animar              # animação pulso a pulso
 python3 src/correr_simulacao.py --animar --pausa 1    # mais lenta (boa para a apresentação)
 python3 src/correr_simulacao.py                       # eventos + resultado final
 python3 src/correr_simulacao.py --corridas 100        # estatísticas
+python3 src/correr_simulacao.py --mapa mapas/mapa_aneis.json
 ```
+
+Seeds recomendadas para uma apresentação reproduzível (estratégia `intercecao`):
+
+```bash
+python3 src/correr_simulacao.py --animar --pausa 0.35 --seed 15
+python3 src/correr_simulacao.py --animar --pausa 0.35 --mapa mapas/mapa_aneis.json --seed 7
+```
+
+No mapa por omissão, a seed 15 mostra recolha de bens, recarga, capturas e uma fuga
+(66 pulsos). A seed 7 no mapa em anéis mostra a topologia alternativa, recolha de bens,
+recarga, capturas e fuga (71 pulsos). O cabeçalho da animação identifica mapa, estratégia
+e seed; o painel de eventos também destaca mudanças em portas e barreiras.
 
 | Opção | O que faz |
 |---|---|
-| `--animar` | Desenha o mapa e atualiza-o em cada pulso: drones, intrusos, portas abertas/fechadas, bateria, ações e últimos eventos. |
+| `--animar` | Desenha o mapa e atualiza-o em cada pulso: drones, intrusos, portas abertas/fechadas, bateria, ações e últimos eventos, incluindo alterações da topologia. |
 | `--pausa S` | Segundos entre pulsos na animação (por omissão `0.5`). |
 | `--corridas N` | Corre `N` simulações seguidas e mostra a **média e o desvio-padrão** de cada métrica. |
 | `--seed S` | Semente aleatória (por omissão `1`). A mesma semente dá sempre a mesma simulação (verificado nos testes). |
@@ -119,12 +133,12 @@ Verifica o grafo e as regras da formulação, compara todos os algoritmos de pro
 mesmos cenários (pulsos do caminho, nós expandidos, otimalidade) e valida propriedades do
 simulador (reprodutibilidade, rota de fuga sempre garantida, bateria nunca negativa,
 comunicação síncrona/simétrica e 0 mortes de drones), além da estratégia original, da
-validação/cache do LLM, do Minimax com cortes Alfa-Beta (estudo offline) e das
+validação/cache do LLM, do Minimax com cortes Alfa-Beta (benchmark e evasão) e das
 meta-heurísticas (Simulated Annealing e Algoritmo Genético).
 
 - **Procura clássica:** DFS, BFS, Custo Uniforme, Aprofundamento Iterativo, Bidirecional, Gulosa e A\*.
 - **Heurísticas admissíveis/consistentes:** `nula` (referência), `linha_reta`, `portas_abertas` (distância relaxada) e `tempo_relaxado` (tempo discreto relaxado em pulsos, dominante sobre `portas_abertas`).
-- **Procura competitiva (offline):** Minimax e Minimax com cortes Alfa-Beta (equivalência de valor 100% verificada).
+- **Procura competitiva:** Minimax e Minimax com cortes Alfa-Beta (equivalência de valor 100% verificada); a fuga também usa Minimax para escolher movimentos evasivos perante drones próximos.
 - **Procura local e meta-heurísticas:** Hill Climbing (maior declive e 1.ª escolha), Simulated Annealing e Algoritmo Genético (seleção por torneio, cruzamento sem duplicados, mutação e elitismo).
 
 ### Estratégias de coordenação
@@ -141,6 +155,13 @@ meta-heurísticas (Simulated Annealing e Algoritmo Genético).
     antes dele;
   - não há central: cada drone corre o mesmo algoritmo determinístico de atribuição sobre
     o que sabe, partilhando observações na comunicação local.
+
+Os intrusos cautelosos iniciam a fuga quando detetam um drone dentro do raio configurável
+(`raio_deteccao_intruso`, 12 m por omissão). Durante a fuga, os intrusos usam Minimax com
+cortes Alfa-Beta para equilibrar a distância às saídas com a distância ao drone; sem uma
+ameaça próxima, escolhem a saída conhecida mais próxima. Se ainda não conhecem uma saída,
+exploram a fronteira já descoberta até encontrar uma. Os gananciosos mantêm a prioridade de
+recolher bens até atingirem o objetivo e passam então a usar a mesma resposta evasiva.
 
 Para otimizar os postos de outra frota ou mapa (demora cerca de 1–2 minutos):
 

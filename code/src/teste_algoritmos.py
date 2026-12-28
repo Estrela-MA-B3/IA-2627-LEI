@@ -51,6 +51,7 @@ PASTA_MAPAS = os.path.join(AQUI, "..", "mapas")   # code/src/ -> code/mapas/
 MAPA = os.path.join(PASTA_MAPAS, "mapa_teste.json")
 MAPA_ARMADILHAS = os.path.join(PASTA_MAPAS, "mapa_armadilhas.json")
 MAPA_EDIFICIO = os.path.join(PASTA_MAPAS, "mapa_edificio.json")
+MAPA_ANEIS = os.path.join(PASTA_MAPAS, "mapa_aneis.json")
 VELOCIDADE = 2  # metros por pulso
 
 
@@ -90,6 +91,16 @@ def testar_grafo():
         ("F̂: porta desconhecida é acessível", g.acessivel("P1")),
         ("F̂: porta conhecida fechada", not g.acessivel("P1", fechados_conhecidos={"P1"})),
         ("F̂: corredor nunca fecha", g.acessivel("C1", fechados_conhecidos={"C1"})),
+    ]
+
+    g_aneis = Grafo.carregar(MAPA_ANEIS)
+    arestas_aneis = sum(len(v) for v in g_aneis.adj.values()) // 2
+    verificacoes += [
+        ("mapa alternativo: três saídas e três salas com bens",
+         len(g_aneis.nos_do_tipo(ENTRADA_SAIDA)) == 3
+         and len(g_aneis.nos_do_tipo(SALA_BENS)) == 3),
+        ("mapa alternativo: malha com ciclos e caminhos alternativos",
+         arestas_aneis - len(g_aneis.nos) + 1 >= 5),
     ]
 
     g.definir_aberto("P1", False)
@@ -220,6 +231,8 @@ CENARIOS = [
          fechados=set(),          bateria=None, custo_otimo=16),
     dict(nome="Armadilhas (outro mapa)",   inicio="Ses1", destino="Sv1", mapa=MAPA_ARMADILHAS,
          fechados=set(),          bateria=None, custo_otimo=4),
+    dict(nome="Malha em anéis (outro mapa)", inicio="Ses1", destino="Sv1", mapa=MAPA_ANEIS,
+         fechados=set(),          bateria=None, custo_otimo=15),
     # Mapa do edifício (30 nós, com coordenadas): aqui a heurística em linha reta funciona
     dict(nome="Edifício: de ponta a ponta", inicio="Ses1", destino="Sv4", mapa=MAPA_EDIFICIO,
          fechados=set(),          bateria=None, custo_otimo=41),
@@ -467,6 +480,26 @@ def testar_correcoes():
     sim._agir_intruso(i2)
     v.append(("F1: segundo intruso na mesma sala não fica preso quando a sala é roubada",
               i2.valores_vistos["Sv2"] == 0 and (i2.em_transito() or i2.destino != "Sv2")))
+
+    # A animação identifica a corrida e mostra as alterações das portas no registo de eventos.
+    from visual import Visualizador
+    sim = Simulacao(Grafo.carregar(MAPA), Config(drones=[], intrusos=[],
+                                                 prob_mudar_porta=1, prob_mudar_barreira=1), seed=17)
+    sim._atualizar_ambiente()
+    frame = Visualizador(sim, cores=False).frame()
+    v.append(("animação: mostra mapa, estratégia, seed e mudanças na topologia",
+              "mapa_teste" in frame and "seed 17" in frame
+              and any(tipo == "topologia" for _, tipo, _ in sim.eventos)))
+
+    # Cauteloso reage antes de partilhar o nó com o drone e usa a resposta Minimax para fugir.
+    sim = Simulacao(Grafo.carregar(MAPA_ANEIS), Config(drones=["cacador"], intrusos=[]), seed=0)
+    d = sim.drones[0]
+    d.no = "C4"
+    i = Intruso(id="I10", no="P1", velocidade=2.0, perfil=PERFIS_INTRUSO["cauteloso"])
+    sim._descobrir(i, "P1")
+    sim._agir_intruso(i)
+    v.append(("evasão: intruso cauteloso foge de drone próximo por um movimento não ocupado pelo drone",
+              i.a_fugir and i.em_transito() and i.transito[0] != d.no))
 
     # F2: destino fechado devolve 0 expandidos e o drone não entra em loop de replaneamento
     g_ed = Grafo.carregar(MAPA_EDIFICIO)
